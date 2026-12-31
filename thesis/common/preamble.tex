@@ -1,0 +1,306 @@
+% Shared preamble for both language versions.
+% Each main.tex defines \thesislang (sr or en) before loading this file.
+% Styling follows common/Diplomski_TEMPLATE.docx (Univerzitet „Union“,
+% Računarski fakultet).
+
+\makeatletter
+\RequirePackage{etoolbox}
+\newcommand{\ifsr}[2]{\ifdefstring{\thesislang}{sr}{#1}{#2}}
+
+% --- Language -----------------------------------------------------------
+\ifsr{%
+  \usepackage[english,serbian,shorthands=off]{babel}%
+}{%
+  \usepackage[serbian,english,shorthands=off]{babel}%
+}
+\addto\captionsserbian{%
+  \renewcommand{\appendixname}{Prilog}%
+  \renewcommand{\abstractname}{Apstrakt}%
+}
+\usepackage{csquotes}
+% Serbian patterns split English product names badly (webho-ok, JetStre-am).
+\babelhyphenation{web-hook web-hooka web-hooku web-hookom web-hooks
+  web-hookova Jet-Stream Jet-Streama Jet-Streamu Jet-Streamom}
+
+% --- Fonts: Carlito is metric-compatible with Calibri -------------------
+% lmodern provides scalable math fonts at the template's non-standard sizes.
+\usepackage{lmodern}
+\usepackage{fontspec}
+\setmainfont{Carlito}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+% LuaTeX writes the space between two words only as a distance, and the space of
+% Carlito is so narrow that many PDF readers copy the words joined together. This
+% adds a real space character before every such distance and takes its width back,
+% so the text can be copied and searched and the layout stays the same.
+\usepackage{luacode}
+\begin{luacode*}
+local glyph_id, glue_id = node.id("glyph"), node.id("glue")
+local hlist_id, vlist_id = node.id("hlist"), node.id("vlist")
+local main_font
+
+local function space_width(f)
+  f = f and font.getfont(f)
+  -- The old math fonts have another symbol in the place of the space.
+  if not f or (f.format ~= "opentype" and f.format ~= "truetype") then return end
+  local c = f.characters[32]
+  return c and c.width
+end
+
+local function add_spaces(box)
+  local last_font
+  for n in node.traverse(box.list) do
+    if n.id == hlist_id or n.id == vlist_id then
+      add_spaces(n)
+    elseif n.id == glyph_id then
+      last_font = n.font
+    elseif n.id == glue_id and box.id == hlist_id
+        and (n.subtype == 13 or n.subtype == 14) then -- spaceskip, xspaceskip
+      local f = space_width(last_font) and last_font or main_font
+      local width = space_width(f)
+      if width then
+        local space, back = node.new("glyph"), node.new("kern", 1)
+        space.font, space.char = f, 32
+        back.kern = -width
+        box.list = node.insert_before(box.list, n, space)
+        box.list = node.insert_before(box.list, n, back)
+      end
+    end
+  end
+end
+
+luatexbase.add_to_callback("pre_shipout_filter", function(page)
+  add_spaces(page)
+  return true
+end, "thesis: real spaces")
+
+function thesis_main_font() main_font = font.current() end
+\end{luacode*}
+\AtBeginDocument{{\normalfont\directlua{thesis_main_font()}}}
+
+% --- Page layout: A4, 2.5 cm margins, page number centred in footer ------
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\pagestyle{plain}
+
+% --- Paragraphs: justified, 6 pt before, no indent, line spacing 1.08 ----
+\usepackage{setspace}
+\setstretch{1.08}
+\usepackage[skip=6pt plus 1pt]{parskip}
+% Justified text with long identifiers: allow extra stretch before overflowing.
+\setlength{\emergencystretch}{2em}
+% Never leave a single line of a paragraph alone on a page.
+\clubpenalty=10000
+\widowpenalty=10000
+% Keep the sentence that introduces a list on the same page as the list.
+\@beginparpenalty=10000
+% Keeps a paragraph on one page, for places where a figure or table at the top
+% of the next page would otherwise cut a sentence in two.
+\newenvironment{unbroken}{\par\interlinepenalty=10000\relax}{\par}
+
+% --- Headings: 16 / 14 / 12 pt bold, chapters on a new page --------------
+\usepackage{titlesec}
+\titleformat{\chapter}
+  {\normalfont\fontsize{16}{19}\selectfont\bfseries}{\thechapter}{0.6em}{}
+\titleformat{name=\chapter,numberless}
+  {\normalfont\fontsize{16}{19}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}
+  {\normalfont\fontsize{14}{17}\selectfont\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{14}\selectfont\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% --- Figures, tables, captions -------------------------------------------
+% Figure captions: 10 pt italic, centred, below. Table captions: 10 pt,
+% centred, above. Table text at most 10 pt. Numbering runs across the thesis.
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{placeins}
+\usepackage{float}
+% Let a table and the figure that belongs to it share the top of a page.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\usepackage{caption}
+\DeclareCaptionFont{tenpt}{\fontsize{10}{12}\selectfont}
+\captionsetup{font=tenpt,labelsep=period,justification=centering}
+\captionsetup[figure]{font={tenpt,it},position=bottom}
+\captionsetup[table]{position=top}
+\AtBeginEnvironment{table}{\fontsize{10}{12}\selectfont}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+
+\edef\thesis@graphicspath{%
+  \noexpand\graphicspath{%
+    {../figures/generated/diagrams/\thesislang/}%
+    {../figures/generated/charts/\thesislang/}%
+    {../figures/static/}}}
+\thesis@graphicspath
+
+% \diagram[width]{name}: a rendered Mermaid diagram, with a visible
+% placeholder when `make thesis-diagrams` has not been run yet.
+\newcommand{\diagram}[2][\linewidth]{%
+  \IfFileExists{../figures/generated/diagrams/\thesislang/#2.pdf}%
+    {\includegraphics[width=#1,height=0.6\textheight,keepaspectratio]{#2}}%
+    {\fbox{\parbox{0.8\linewidth}{\centering\ttfamily
+      missing diagram: #2 (run make thesis-diagrams)}}}%
+}
+
+% --- Footnotes: 10 pt, numbered across the thesis ------------------------
+\renewcommand{\footnotesize}{\fontsize{10}{12}\selectfont}
+\counterwithout{footnote}{chapter}
+
+% --- Equations: numbered on the right, across the thesis -----------------
+\usepackage{amsmath}
+\counterwithout{equation}{chapter}
+
+% --- Numbers and units (decimal comma in Serbian) ------------------------
+\usepackage{siunitx}
+\ifsr{\sisetup{output-decimal-marker={,},group-separator={.}}}{}
+
+% --- Code listings ---------------------------------------------------------
+\usepackage{listings}
+\lstdefinelanguage{Go}{
+  morekeywords=[1]{break,case,chan,const,continue,default,defer,else,
+    fallthrough,for,func,go,goto,if,import,interface,map,package,range,
+    return,select,struct,switch,type,var},
+  morekeywords=[2]{any,bool,byte,error,float32,float64,int,int8,int16,
+    int32,int64,rune,string,uint,uint8,uint16,uint32,uint64,uintptr},
+  morekeywords=[3]{true,false,iota,nil,append,cap,close,len,make,new,
+    panic,recover},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]`,
+}
+\lstset{
+  basicstyle=\ttfamily\fontsize{9}{11}\selectfont,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape,
+  numbers=left,
+  numberstyle=\ttfamily\fontsize{7}{9}\selectfont,
+  numbersep=6pt,
+  frame=lines,
+  captionpos=t,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=4,
+  numberbychapter=false,
+  % Without these, LuaLaTeX moves Serbian letters within the word in listings.
+  literate=
+    {č}{{č}}1 {ć}{{ć}}1 {ž}{{ž}}1 {š}{{š}}1 {đ}{{đ}}1
+    {Č}{{Č}}1 {Ć}{{Ć}}1 {Ž}{{Ž}}1 {Š}{{Š}}1 {Đ}{{Đ}}1,
+}
+\lstdefinelanguage{json}{
+  morestring=[b]",
+  literate={:}{{:}}1 {,}{{,}}1 {\{}{{\{}}1 {\}}{{\}}}1 {[}{{[}}1 {]}{{]}}1,
+}
+\ifsr{%
+  \renewcommand{\lstlistingname}{Listing}%
+  \renewcommand{\lstlistlistingname}{Spisak listinga}%
+}{%
+  \renewcommand{\lstlistlistingname}{List of Listings}%
+}
+
+% --- Front-matter lists ------------------------------------------------------
+% \frontlist{title}{command}: a list page that also appears in the contents.
+\newcommand{\frontlist}[2]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  #2%
+}
+\ifsr{\newcommand{\abbreviationsname}{Spisak skraćenica}}%
+     {\newcommand{\abbreviationsname}{List of Abbreviations}}
+
+% \abbr{ABBR}{English expansion}{Serbian expansion}, listed in
+% common/abbreviations.tex and printed with \printabbreviations.
+\usepackage{longtable}
+\newcommand{\abbr}[3]{\textbf{#1} & #2\ifsr{ (#3)}{} \\}
+\newcommand{\printabbreviations}{%
+  \chapter*{\abbreviationsname}%
+  \begin{longtable}{@{}p{2.6cm}p{\dimexpr\linewidth-2.6cm-2\tabcolsep\relax}@{}}
+  \@@input ../common/abbreviations.tex
+  \end{longtable}%
+  \addtocounter{table}{-1}%
+}
+
+% --- Bibliography: IEEE, 11 pt ---------------------------------------------
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{../common/references.bib}
+% Single spacing, so that the last entry does not get its own page.
+\renewcommand*{\bibfont}{\setstretch{1}\fontsize{11}{13}\selectfont}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+% serbian.lbx ends every year with an abbreviation dot, which the IEEE style
+% follows with a comma ("2012., str. 1--14"); print the year without it.
+\DefineBibliographyExtras{serbian}{%
+  \protected\def\mkbibdateshort#1#2#3{%
+    \iffieldundef{#3}{}{\mkbibordinal{\thefield{#3}}%
+      \iffieldundef{#2}{}{\addnbspace}}%
+    \iffieldundef{#2}{}{\mkbibordinal{\thefield{#2}}%
+      \iffieldundef{#1}{}{\addnbspace}}%
+    \iffieldbibstring{#1}{\bibstring{\thefield{#1}}}%
+    {\dateeraprintpre{#1}\mkyearzeros{\thefield{#1}}}}%
+  \protected\def\mkbibdatelong#1#2#3{%
+    \iffieldundef{#3}{}{\mkbibordinal{\thefield{#3}}%
+      \iffieldundef{#2}{}{\nobreakspace}}%
+    \iffieldundef{#2}{}{\mkbibmonth{\thefield{#2}}%
+      \iffieldundef{#1}{}{\space}}%
+    \iffieldbibstring{#1}{\bibstring{\thefield{#1}}}%
+    {\dateeraprintpre{#1}\mkyearzeros{\thefield{#1}}}}%
+}
+
+% --- Glossary and helper macros --------------------------------------------
+% \term{key}     first use: SR "srpski termin (engl. English term)", later
+%                "srpski termin"; EN always "English term".
+% \termfull{key} always the full form; \termshort{key} never adds English.
+\newcommand{\defterm}[3]{%
+  \csdef{thesis@term@sr@#1}{#2}%
+  \csdef{thesis@term@en@#1}{#3}%
+}
+\newcommand{\thesis@checkterm}[1]{%
+  \ifcsdef{thesis@term@en@#1}{}{%
+    \PackageError{thesis}{Unknown glossary term `#1'}{Add it to common/glossary.tex}}%
+}
+\newcommand{\termshort}[1]{%
+  \thesis@checkterm{#1}%
+  \ifsr{\csuse{thesis@term@sr@#1}}{\csuse{thesis@term@en@#1}}%
+}
+\newcommand{\termfull}[1]{%
+  \thesis@checkterm{#1}%
+  \ifsr{\csuse{thesis@term@sr@#1} (engl.~\csuse{thesis@term@en@#1})}%
+       {\csuse{thesis@term@en@#1}}%
+}
+\newcommand{\term}[1]{%
+  \ifcsdef{thesis@term@used@#1}%
+    {\termshort{#1}}%
+    {\global\csdef{thesis@term@used@#1}{}\termfull{#1}}%
+}
+\input{../common/glossary}
+
+% Visible drafting note; `grep -rn '\\todo' thesis/` lists what is left.
+\newcommand{\todo}[1]{\textit{[TODO: #1]}}
+
+% --- Metadata, generated results --------------------------------------------
+\input{../common/metadata}
+% Macros with measured values, generated from experiments/results.
+\InputIfFileExists{../figures/generated/results.tex}{}{}
+
+% --- Links (black text, as the template requires) ---------------------------
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdfauthor={\thesisauthor}}
+\ifsr{\hypersetup{pdftitle={\thesistitlesr}}}{\hypersetup{pdftitle={\thesistitleen}}}
+
+% Long identifiers such as \texttt{PIPELINE\_MODE} may break after underscores.
+\AtBeginDocument{%
+  \let\thesis@underscore\_%
+  \renewcommand{\_}{\thesis@underscore\allowbreak}%
+}
+\makeatother

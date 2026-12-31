@@ -1,0 +1,386 @@
+# Platform runtime. Profiles group components; a stage file in deploy/stages/
+# lists the profiles that stage needs (COMPOSE_PROFILES) and its PIPELINE_MODE.
+#   core   PostgreSQL, migrations, commerce API, merchant simulator (all stages)
+#   async  NATS JetStream and webhook dispatcher (stage 2 and later)
+#   outbox outbox relay (stage 3 and later)
+#   jobs   delivery workers (stage 5 and later)
+#   ui     Nuxt simulation dashboard
+#   tools  one-off commands (seed)
+#   load   k6 load generator (make load)
+# The obs profile lives in compose.obs.yml. Used from the repository root
+# through `make up STAGE=...`, `make seed`, and related targets.
+name: webhook-platform
+
+# Docker's json-file driver copies these labels into every log line; the
+# OpenTelemetry Collector uses them to keep this project's logs and to name
+# the service (observability/otel-collector/config.yaml).
+x-logging: &logging
+  driver: json-file
+  options:
+    labels: com.docker.compose.project,com.docker.compose.service
+    max-size: 50m
+    max-file: "3"
+
+x-go-image: &go-image
+  build:
+    context: ../..
+    dockerfile: deploy/docker/go.Dockerfile
+  image: webhook-platform/go:local
+  logging: *logging
+
+# Traces and metrics go to the collector over OTLP. TRACE_SAMPLE_RATIO=1 keeps
+# every trace (demos); lower it for benchmarks. The parent-based sampler
+# follows the decision stored with a message or job, so benchmarks that must
+# not trace at all set TRACE_SAMPLER=always_off (metrics stay on).
+# Operator token of the commerce API: the dashboard, the seed tool, and the load
+# generator use it for the routes that span merchants; merchants use their own
+# API keys. The default is for the local test environment only.
+x-api-token: &api-token ${API_OPERATOR_TOKEN:-local-operator-token-change-me}
+
+# Hosts that webhook URLs may name even though they resolve to private
+# addresses (server-side request forgery guard): the simulator.
+x-allowed-hosts: &allowed-hosts ${WEBHOOK_ALLOWED_HOSTS:-merchant-simulator}
+
+x-otel-env: &otel-env
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+  OTEL_METRIC_EXPORT_INTERVAL: ${OTEL_METRIC_EXPORT_INTERVAL:-5000}
+  OTEL_TRACES_SAMPLER: ${TRACE_SAMPLER:-parentbased_traceidratio}
+  OTEL_TRACES_SAMPLER_ARG: ${TRACE_SAMPLE_RATIO:-1}
+  OTEL_SDK_DISABLED: ${OTEL_SDK_DISABLED:-false}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    profiles: ["core"]
+    logging: *logging
+    environment:
+      POSTGRES_USER: webhooks
+      POSTGRES_PASSWORD: webhooks
+      POSTGRES_DB: webhooks
+    # Scaling runs with many workers need more than the default 100 connections.
+    command: ["postgres", "-c", "max_connections=${POSTGRES_MAX_CONNECTIONS:-100}",
+              "-c", "shared_buffers=${POSTGRES_SHARED_BUFFERS:-128MB}",
+              "-c", "max_wal_size=${POSTGRES_MAX_WAL_SIZE:-1GB}",
+              "-c", "wal_compression=${POSTGRES_WAL_COMPRESSION:-off}",
+              "-c", "autovacuum_vacuum_scale_factor=${POSTGRES_AUTOVACUUM_SCALE_FACTOR:-0.2}",
+              "-c", "autovacuum_vacuum_cost_limit=${POSTGRES_AUTOVACUUM_COST_LIMIT:-200}"]
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-15432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U webhooks -d webhooks"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    cpus: ${POSTGRES_CPUS:-2}
+    mem_limit: ${POSTGRES_MEMORY:-1g}
+    restart: unless-stopped
+
+  nats:
+    image: nats:2.12-alpine
+    profiles: ["async"]
+    logging: *logging
+    command: ["--jetstream", "--store_dir=/data", "--http_port=8222", "--server_name=nats-1"]
+    ports:
+      - "127.0.0.1:${NATS_PORT:-14222}:4222"
+      - "127.0.0.1:${NATS_MONITOR_PORT:-18222}:8222"
+    volumes:
+      - nats-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8222/healthz?js-enabled-only=true"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    cpus: ${NATS_CPUS:-1}
+    mem_limit: ${NATS_MEMORY:-512m}
+    restart: unless-stopped
+
+  # One-shot goose migration; the API starts only after it succeeds.
+  # Also usable directly: `make migrate-status`, `make migrate-down`.
+  migrate:
+    <<: *go-image
+    profiles: ["core"]
+    entrypoint: ["migrate"]
+    command: ["up"]
+    environment:
+      DATABASE_URL: postgres://webhooks:webhooks@postgres:5432/webhooks?sslmode=disable
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  commerce-api:
+    <<: *go-image
+    profiles: ["core"]
+    command: ["commerce-api"]
+    environment:
+      <<: *otel-env
+      DATABASE_URL: postgres://webhooks:webhooks@postgres:5432/webhooks?sslmode=disable
+      DB_MAX_CONNS: ${API_DB_MAX_CONNS:-20}
+      NATS_URL: nats://nats:4222
+      PIPELINE_MODE: ${PIPELINE_MODE:-sync}
+      WEBHOOK_TIMEOUT: ${WEBHOOK_TIMEOUT:-10s}
+      PUBLISH_TIMEOUT: ${PUBLISH_TIMEOUT:-5s}
+      OUTBOX_NOTIFY: ${OUTBOX_NOTIFY:-false}
+      API_OPERATOR_TOKEN: *api-token
+      WEBHOOK_ALLOWED_HOSTS: *allowed-hosts
+      FAULT_CRASH_AT: ${API_FAULT_CRASH_AT:-}
+      FAULT_CRASH_PROBABILITY: ${API_FAULT_CRASH_PROBABILITY:-1}
+      WEBHOOK_PROPAGATE_TRACE: ${WEBHOOK_PROPAGATE_TRACE:-true}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports:
+      - "127.0.0.1:${API_PORT:-18080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      # Not running in stage 1 (sync), which does not use the broker.
+      nats:
+        condition: service_healthy
+        required: false
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/readyz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    stop_grace_period: 35s
+    cpus: ${API_CPUS:-1}
+    mem_limit: ${API_MEMORY:-256m}
+    restart: unless-stopped
+
+  # Delivers webhooks for events published to NATS (asynchronous stages).
+  # Scale with `docker compose up --scale webhook-dispatcher=N`.
+  webhook-dispatcher:
+    <<: *go-image
+    profiles: ["async"]
+    command: ["webhook-dispatcher"]
+    environment:
+      <<: *otel-env
+      DATABASE_URL: postgres://webhooks:webhooks@postgres:5432/webhooks?sslmode=disable
+      DB_MAX_CONNS: ${DISPATCHER_DB_MAX_CONNS:-20}
+      NATS_URL: nats://nats:4222
+      PIPELINE_MODE: ${PIPELINE_MODE:-sync}
+      DISPATCHER_CONCURRENCY: ${DISPATCHER_CONCURRENCY:-32}
+      WEBHOOK_TIMEOUT: ${WEBHOOK_TIMEOUT:-10s}
+      INBOX_RETENTION: ${INBOX_RETENTION:-24h}
+      WEBHOOK_ALLOWED_HOSTS: *allowed-hosts
+      FAULT_CRASH_AT: ${DISPATCHER_FAULT_CRASH_AT:-}
+      FAULT_CRASH_PROBABILITY: ${DISPATCHER_FAULT_CRASH_PROBABILITY:-1}
+      WEBHOOK_PROPAGATE_TRACE: ${WEBHOOK_PROPAGATE_TRACE:-true}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8081/readyz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    stop_grace_period: 35s
+    cpus: ${DISPATCHER_CPUS:-1}
+    mem_limit: ${DISPATCHER_MEMORY:-256m}
+    restart: unless-stopped
+
+  # Publishes events from the transactional outbox to NATS (stage 3 and later).
+  # Tunables for the outbox-cost experiment: OUTBOX_POLL_INTERVAL,
+  # OUTBOX_BATCH_SIZE, OUTBOX_NOTIFY (LISTEN/NOTIFY wake-up instead of
+  # waiting for the next poll).
+  outbox-relay:
+    <<: *go-image
+    profiles: ["outbox"]
+    command: ["outbox-relay"]
+    environment:
+      <<: *otel-env
+      DATABASE_URL: postgres://webhooks:webhooks@postgres:5432/webhooks?sslmode=disable
+      DB_MAX_CONNS: ${RELAY_DB_MAX_CONNS:-5}
+      NATS_URL: nats://nats:4222
+      PIPELINE_MODE: ${PIPELINE_MODE:-outbox}
+      OUTBOX_BATCH_SIZE: ${OUTBOX_BATCH_SIZE:-100}
+      OUTBOX_POLL_INTERVAL: ${OUTBOX_POLL_INTERVAL:-100ms}
+      OUTBOX_NOTIFY: ${OUTBOX_NOTIFY:-false}
+      OUTBOX_RETENTION: ${OUTBOX_RETENTION:-1h}
+      FAULT_CRASH_AT: ${RELAY_FAULT_CRASH_AT:-}
+      FAULT_CRASH_PROBABILITY: ${RELAY_FAULT_CRASH_PROBABILITY:-1}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8082/readyz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    stop_grace_period: 35s
+    cpus: ${RELAY_CPUS:-1}
+    mem_limit: ${RELAY_MEMORY:-256m}
+    restart: unless-stopped
+
+  # Sends durable delivery jobs with retries (stage 5 and later). Scale with
+  # `--scale delivery-worker=N`; replicas share the job table. Tunables for the
+  # retry-strategies and worker-reliability experiments: RETRY_STRATEGY
+  # (fixed, exponential, exponential-jitter), RETRY_BASE, RETRY_MAX,
+  # DELIVERY_MAX_ATTEMPTS, RETRY_HONOR_RETRY_AFTER, WORKER_LEASE. For scaling
+  # and tenant-isolation (stage 6): WORKER_CONCURRENCY, WORKER_DB_MAX_CONNS,
+  # WORKER_CPUS, ISOLATION_MODE (none, concurrency, fair),
+  # MERCHANT_MAX_IN_FLIGHT, METRICS_PER_MERCHANT, WORKER_WAKE_ON_FREE,
+  # WORKER_LOG_CLAIMS. ENDPOINT_RECOVERY_RATE (requests/s per worker, 0: off)
+  # limits sends to an endpoint for ENDPOINT_RECOVERY_WINDOW after it failed.
+  delivery-worker:
+    <<: *go-image
+    profiles: ["jobs"]
+    command: ["delivery-worker"]
+    environment:
+      <<: *otel-env
+      DATABASE_URL: postgres://webhooks:webhooks@postgres:5432/webhooks?sslmode=disable&synchronous_commit=${WORKER_SYNCHRONOUS_COMMIT:-on}
+      DB_MAX_CONNS: ${WORKER_DB_MAX_CONNS:-10}
+      PIPELINE_MODE: ${PIPELINE_MODE:-durable-jobs}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-32}
+      WORKER_POLL_INTERVAL: ${WORKER_POLL_INTERVAL:-100ms}
+      WORKER_LEASE: ${WORKER_LEASE:-30s}
+      WEBHOOK_TIMEOUT: ${WEBHOOK_TIMEOUT:-10s}
+      WEBHOOK_PROPAGATE_TRACE: ${WEBHOOK_PROPAGATE_TRACE:-true}
+      RETRY_STRATEGY: ${RETRY_STRATEGY:-exponential-jitter}
+      RETRY_BASE: ${RETRY_BASE:-1s}
+      RETRY_MAX: ${RETRY_MAX:-1m}
+      DELIVERY_MAX_ATTEMPTS: ${DELIVERY_MAX_ATTEMPTS:-8}
+      RETRY_HONOR_RETRY_AFTER: ${RETRY_HONOR_RETRY_AFTER:-true}
+      DELIVERY_RETENTION: ${DELIVERY_RETENTION:-168h}
+      INBOX_RETENTION: ${INBOX_RETENTION:-24h}
+      ISOLATION_MODE: ${ISOLATION_MODE:-none}
+      MERCHANT_MAX_IN_FLIGHT: ${MERCHANT_MAX_IN_FLIGHT:-4}
+      METRICS_PER_MERCHANT: ${METRICS_PER_MERCHANT:-false}
+      WORKER_WAKE_ON_FREE: ${WORKER_WAKE_ON_FREE:-true}
+      WORKER_LOG_CLAIMS: ${WORKER_LOG_CLAIMS:-false}
+      ENDPOINT_RECOVERY_RATE: ${ENDPOINT_RECOVERY_RATE:-0}
+      ENDPOINT_RECOVERY_WINDOW: ${ENDPOINT_RECOVERY_WINDOW:-30s}
+      WEBHOOK_ALLOWED_HOSTS: *allowed-hosts
+      FAULT_CRASH_AT: ${WORKER_FAULT_CRASH_AT:-}
+      FAULT_CRASH_PROBABILITY: ${WORKER_FAULT_CRASH_PROBABILITY:-1}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8083/readyz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    stop_grace_period: 35s
+    cpus: ${WORKER_CPUS:-1}
+    mem_limit: ${WORKER_MEMORY:-256m}
+    restart: unless-stopped
+
+  merchant-simulator:
+    <<: *go-image
+    profiles: ["core"]
+    command: ["merchant-simulator"]
+    environment:
+      <<: *otel-env
+      SIMULATOR_HISTORY: ${SIMULATOR_HISTORY:-1000}
+      SIMULATOR_STATE_FILE: /data/receivers.json
+      # Append-only log of every request (GET /control/receipts), used by
+      # tools/reconcile. POST /control/reset empties it.
+      SIMULATOR_RECEIPTS_FILE: /data/receipts.jsonl
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports:
+      - "127.0.0.1:${SIMULATOR_PORT:-18090}:8090"
+    volumes:
+      - simulator-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8090/healthz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    cpus: ${SIMULATOR_CPUS:-1}
+    mem_limit: ${SIMULATOR_MEMORY:-256m}
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../../web
+    image: webhook-platform/web:local
+    profiles: ["ui"]
+    logging: *logging
+    environment:
+      NUXT_API_BASE: http://commerce-api:8080
+      NUXT_API_TOKEN: *api-token
+      NUXT_SIMULATOR_BASE: http://merchant-simulator:8090
+      # Simulator base URL as the commerce API reaches it; used for new endpoint URLs.
+      NUXT_PUBLIC_WEBHOOK_TARGET_URL: http://merchant-simulator:8090
+    ports:
+      - "127.0.0.1:${WEB_PORT:-13000}:3000"
+    depends_on:
+      commerce-api:
+        condition: service_healthy
+      merchant-simulator:
+        condition: service_healthy
+    restart: unless-stopped
+
+  seed:
+    <<: *go-image
+    profiles: ["tools"]
+    command: ["seed"]
+    environment:
+      API_URL: http://commerce-api:8080
+      API_TOKEN: *api-token
+      SIMULATOR_URL: http://merchant-simulator:8090
+      WEBHOOK_TARGET_URL: http://merchant-simulator:8090
+      SEED_MERCHANTS: ${SEED_MERCHANTS:-4}
+      SEED_ENDPOINTS: ${SEED_ENDPOINTS:-1}
+    depends_on:
+      commerce-api:
+        condition: service_healthy
+      merchant-simulator:
+        condition: service_healthy
+
+  # Per-ID reconciliation of an experiment run (tools/reconcile), e.g.
+  # docker compose run --rm --no-deps reconcile -since 2026-12-21T10:00:00Z
+  reconcile:
+    <<: *go-image
+    profiles: ["tools"]
+    entrypoint: ["reconcile"]
+    environment:
+      DATABASE_URL: postgres://webhooks:webhooks@postgres:5432/webhooks?sslmode=disable
+      SIMULATOR_URL: http://merchant-simulator:8090
+
+  # k6 load generator, run on demand by `make load` against the running stage.
+  # Metrics go to the OpenTelemetry Collector (VictoriaMetrics, prefix k6_);
+  # the end-of-test summary is written to load/results/<stage>/.
+  k6:
+    image: grafana/k6:2.4.0
+    profiles: ["load"]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /load
+    environment:
+      API_URL: http://commerce-api:8080
+      API_TOKEN: *api-token
+      PIPELINE_MODE: ${PIPELINE_MODE:-sync}
+      K6_NO_USAGE_REPORT: "true"
+      K6_OTEL_SERVICE_NAME: k6
+      K6_OTEL_METRIC_PREFIX: k6_
+      K6_OTEL_EXPORTER_PROTOCOL: http/protobuf
+      K6_OTEL_HTTP_EXPORTER_ENDPOINT: otel-collector:4318
+      K6_OTEL_HTTP_EXPORTER_INSECURE: "true"
+      K6_OTEL_EXPORT_INTERVAL: 5s
+    volumes:
+      - ../../load:/load
+    cpus: ${K6_CPUS:-2}
+    logging: *logging
+
+volumes:
+  postgres-data:
+  nats-data:
+  simulator-data:

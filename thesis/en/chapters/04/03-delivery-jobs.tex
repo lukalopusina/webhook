@@ -1,0 +1,126 @@
+\section{Delivery Jobs}
+\label{sec:poslovi}
+
+\subsection{States of a Job}
+\label{sec:stanja}
+
+A job is created in the state \texttt{pending} with its next attempt due
+immediately (Figure~\ref{fig:stanja-posla}). There is no separate state ``in
+progress''. A job is in progress when it has a \texttt{lease\_owner}, and its
+\texttt{next\_attempt\_at} then holds the time the lease expires. The job of a
+crashed worker thus becomes due again on its own, and no extra process has to
+look for abandoned work.
+
+\begin{figure}[ht]
+  \centering
+  \diagram[0.7\linewidth]{delivery-job-states}
+  \caption{States of a delivery job; another transient error in the
+    \texttt{retrying} state only schedules the next attempt}
+  \label{fig:stanja-posla}
+\end{figure}
+
+\subsection{Claiming}
+\label{sec:preuzimanje}
+
+A worker claims jobs with the single statement in
+Listing~\ref{lst:preuzimanje}. The inner query picks the oldest due jobs and
+skips those locked by other workers. The outer one assigns them to the worker,
+sets the lease, and increments the attempt number. It also returns the payload
+and the endpoint's address and secret, so nothing more has to be read before
+sending. The transaction commits at once.
+
+\begin{lstlisting}[language=SQL,float=htbp,caption={Claiming delivery jobs (abridged)},label={lst:preuzimanje}]
+WITH c AS (
+  SELECT id, lease_owner IS NOT NULL AS recovered
+  FROM webhooks.deliveries
+  WHERE status IN ('pending', 'retrying') AND next_attempt_at <= now()
+  ORDER BY next_attempt_at
+  LIMIT $3 FOR UPDATE SKIP LOCKED)
+UPDATE webhooks.deliveries d
+SET lease_owner = $1,
+    next_attempt_at = now() + make_interval(secs => $2),
+    attempt_count = d.attempt_count + 1
+FROM c, webhooks.events ev, webhooks.endpoints ep
+WHERE d.id = c.id AND ev.id = d.event_id AND ep.id = d.endpoint_id
+RETURNING d.id, d.attempt_count AS attempt, c.recovered,
+          ev.payload, ep.url, ep.secret, ep.enabled, d.traceparent
+\end{lstlisting}
+
+The inner query is served by a partial index that contains only open jobs. The
+attempt number grows at the claim and not when the result is written. A job
+whose worker crashes every time would otherwise be attempted forever.
+
+A worker has 32 slots by default, one goroutine per request, and claims only as
+many jobs as it has free slots. When it receives fewer than it asked for, it
+waits 100~ms before the next claim. The lease lasts 30 seconds, longer than the
+ten-second timeout of a request, so a slow response does not lose its lease. A
+worker that is asked to stop claims nothing more and finishes the requests it
+has started.
+
+\subsection{Recording the Outcome}
+\label{sec:ishod}
+
+After the response the worker opens a second short transaction. It stores the
+attempt and then changes the state of the job, but only under the condition
+\texttt{lease\_owner = \$owner AND attempt\_count = \$attempt}. The attempt
+number is the fencing token. If the lease expired in the meantime and another
+worker took the job, the number has grown and the late write changes nothing.
+There is one exception: if the late worker received a 2xx response and the job
+is still open, the job is closed as succeeded, since the merchant already has
+the event.
+
+The condition protects the database but not the merchant. A worker can crash
+between sending a request and recording it, or be frozen for longer than its
+lease, and in both cases another worker sends the same delivery again. The
+merchant recognises it by its \texttt{webhook-id}. This is the duplicate that
+at-least-once delivery allows (Section~\ref{sec:semantika}).
+
+\section{Retries}
+\label{sec:ponavljanje}
+
+The next state is chosen by the checks in Listing~\ref{lst:odluka}, in order.
+An error that cannot pass, such as a 404 response, ends the delivery at once.
+So does the eighth failed attempt.
+
+\begin{lstlisting}[language=Go,float=htbp,caption={Choosing the next job state (abridged)},label={lst:odluka}]
+switch {
+case a.Succeeded():
+    return succeeded, "success"
+case !j.Enabled:
+    return failed, "endpoint_disabled"
+case !retry.Retryable(a.StatusCode):
+    return failed, "not_retryable"
+case j.RetryAttempt() >= w.Policy.MaxAttempts:
+    return failed, "attempts_exhausted"
+}
+return retrying, a.Outcome(), now.Add(w.Policy.Delay(j.RetryAttempt(), a.RetryAfter))
+\end{lstlisting}
+
+The default strategy is exponential backoff with full jitter, with a base delay
+of 1~s and an upper bound of 1~min. Without jitter the seven delays would be 1,
+2, 4, 8, 16, 32, and 60~s, 123~s in total; with full jitter they add up to about
+half of that on average. By Equation~\eqref{eq:terminal}, a delivery therefore reaches a
+final state after at most $8 \cdot 10 + 123 = 203$~s, not counting the time spent in
+the queue. This covers a restart or a short outage of an endpoint
+but not one of several hours, for which a production installation would set more
+attempts and a higher bound. If the endpoint sends \texttt{Retry-After}, that
+value is used instead, capped at the same bound. If it does so after every attempt, the
+final state may come only after $8 \cdot 10 + 7 \cdot 60 = 500$~s.
+
+A retrying job costs nothing while it waits: it is a row with a future
+\texttt{next\_attempt\_at} and holds no slot. An endpoint that quickly returns
+errors therefore hardly affects others. One that hangs until the timeout does,
+which is dealt with in Section~\ref{sec:izolacija}.
+
+Backoff spaces out the attempts of one delivery, but when an endpoint recovers,
+all deliveries that waited for it become due within a short time. A worker can
+therefore limit the rate at which it sends to an endpoint that has recently
+failed (\texttt{ENDPOINT\_RECOVERY\_RATE}). Jobs over the limit are postponed
+without using up an attempt. The limit is kept in each worker's memory, so with
+$n$ workers an endpoint receives up to $n$ times the set rate. It is off by
+default.
+
+A delivery that has failed for good can be replayed by the merchant through the
+API once its endpoint is repaired. It returns to \texttt{pending} with eight new
+attempts, while the numbering of the attempts continues, so the history stays
+complete.

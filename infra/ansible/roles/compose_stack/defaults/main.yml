@@ -1,0 +1,23 @@
+# The repository's Compose files plus the generated per-host override
+# (templates/compose.aws.yml.j2). aws.env overrides the stage file.
+compose_base: >-
+  docker compose
+  -f deploy/compose/compose.yml -f deploy/compose/compose.obs.yml -f deploy/compose/compose.aws.yml
+  --env-file deploy/stages/{{ stage }}.env --env-file aws.env
+compose_cmd: >-
+  {{ compose_base }}
+  {{ (stage_profiles + extra_profiles) | map('regex_replace', '^', '--profile ') | join(' ') }}
+
+# This host's long-running services in the deployed stage.
+host_services: "{{ (role_services[host_role] + ['otel-collector']) | intersect(stage_services) }}"
+
+# --scale flags from `scale` for the services this host runs.
+scale_args: >-
+  {{ scale.split()
+     | select('match', '^(' ~ (host_services | join('|')) ~ ')=')
+     | map('regex_replace', '^', '--scale ')
+     | join(' ') }}
+
+# compose: the platform host runs the Go services; kubernetes: the k3s cluster
+# does (make infra-k8s-deploy), and the platform host is stopped.
+platform_target: compose

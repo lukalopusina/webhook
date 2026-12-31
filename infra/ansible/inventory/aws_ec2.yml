@@ -1,0 +1,28 @@
+# Running benchmark instances of both variants (infra/terraform/live/aws/bench/
+# compose and kubernetes). Groups:
+#   by Role tag      platform, db, nats, simulator, load, obs (compose variant)
+#   k8s_server       the k3s server (Role k8s-server)
+#   k8s_node         the k3s agents (Role k8s-node-1..3)
+#   variant_compose, variant_kubernetes
+# Credentials come from AWS_PROFILE.
+plugin: amazon.aws.aws_ec2
+regions:
+  - eu-central-1
+filters:
+  tag:Project: webhook-platform
+  tag:Environment: bench
+  instance-state-name: running
+hostnames:
+  - tag:Name
+keyed_groups:
+  - key: tags.Role | regex_replace('-[0-9]+$', '') | replace('-', '_')
+    prefix: ""
+    separator: ""
+    leading_separator: false
+  - key: tags.Variant
+    prefix: variant
+compose:
+  ansible_host: public_ip_address
+  private_ip: private_ip_address
+  host_role: tags.Role
+  data_volume_id: tags.DataVolume | default('')

@@ -1,0 +1,172 @@
+ Container webhook-platform-delivery-worker-1 Running 
+ Container webhook-platform-delivery-worker-8 Creating 
+ Container webhook-platform-delivery-worker-3 Creating 
+ Container webhook-platform-delivery-worker-2 Creating 
+ Container webhook-platform-delivery-worker-4 Creating 
+ Container webhook-platform-delivery-worker-6 Creating 
+ Container webhook-platform-delivery-worker-7 Creating 
+ Container webhook-platform-delivery-worker-5 Creating 
+ Container webhook-platform-delivery-worker-4 Created 
+ Container webhook-platform-delivery-worker-3 Created 
+ Container webhook-platform-delivery-worker-6 Created 
+ Container webhook-platform-delivery-worker-8 Created 
+ Container webhook-platform-delivery-worker-2 Created 
+ Container webhook-platform-delivery-worker-7 Created 
+ Container webhook-platform-delivery-worker-5 Created 
+ Container webhook-platform-delivery-worker-2 Starting 
+ Container webhook-platform-delivery-worker-2 Started 
+ Container webhook-platform-delivery-worker-3 Starting 
+ Container webhook-platform-delivery-worker-3 Started 
+ Container webhook-platform-delivery-worker-4 Starting 
+ Container webhook-platform-delivery-worker-4 Started 
+ Container webhook-platform-delivery-worker-5 Starting 
+ Container webhook-platform-delivery-worker-5 Started 
+ Container webhook-platform-delivery-worker-6 Starting 
+ Container webhook-platform-delivery-worker-6 Started 
+ Container webhook-platform-delivery-worker-7 Starting 
+ Container webhook-platform-delivery-worker-7 Started 
+ Container webhook-platform-delivery-worker-8 Starting 
+ Container webhook-platform-delivery-worker-8 Started 
+ Container webhook-platform-delivery-worker-5 Waiting 
+ Container webhook-platform-delivery-worker-2 Waiting 
+ Container webhook-platform-delivery-worker-3 Waiting 
+ Container webhook-platform-delivery-worker-6 Waiting 
+ Container webhook-platform-delivery-worker-4 Waiting 
+ Container webhook-platform-delivery-worker-7 Waiting 
+ Container webhook-platform-delivery-worker-8 Waiting 
+ Container webhook-platform-delivery-worker-1 Waiting 
+ Container webhook-platform-delivery-worker-5 Healthy 
+ Container webhook-platform-delivery-worker-2 Healthy 
+ Container webhook-platform-delivery-worker-3 Healthy 
+ Container webhook-platform-delivery-worker-6 Healthy 
+ Container webhook-platform-delivery-worker-4 Healthy 
+ Container webhook-platform-delivery-worker-7 Healthy 
+ Container webhook-platform-delivery-worker-8 Healthy 
+ Container webhook-platform-delivery-worker-1 Healthy 
+ Container webhook-platform-k6-run-7771f725b2f8 Creating 
+ Container webhook-platform-k6-run-7771f725b2f8 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=13.8ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=12.98ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1440002 2399.915169/s
+    checks_succeeded...: 100.00% 1440002 out of 1440002
+    checks_failed......: 0.00%   0 out of 1440002
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=5.14ms  min=972.78µs med=4.47ms p(90)=8.06ms  p(95)=9.76ms  p(99)=13.4ms  max=81.28ms 
+      { expected_response:true }...: avg=5.14ms  min=972.78µs med=4.47ms p(90)=8.06ms  p(95)=9.76ms  p(99)=13.4ms  max=81.28ms 
+      { name:create order }........: avg=5.23ms  min=1.64ms   med=4.52ms p(90)=8.29ms  p(95)=10.03ms p(99)=13.8ms  max=81.28ms 
+      { name:pay order }...........: avg=5.05ms  min=1.6ms    med=4.42ms p(90)=7.83ms  p(95)=9.47ms  p(99)=12.98ms max=66.78ms 
+    http_req_failed................: 0.00%   0 out of 1440007
+    http_reqs......................: 1440007 2399.923502/s
+
+    EXECUTION
+    iteration_duration.............: avg=10.51ms min=3.64ms   med=9.32ms p(90)=16.16ms p(95)=19.03ms p(99)=24.56ms max=113.39ms
+    iterations.....................: 720001  1199.957585/s
+    vus............................: 11      min=5            max=34  
+    vus_max........................: 2400    min=2400         max=2400
+
+    NETWORK
+    data_received..................: 1.1 GB  1.9 MB/s
+    data_sent......................: 383 MB  638 kB/s
+
+
+
+ Container webhook-platform-k6-run-d7e3070c385b Creating 
+ Container webhook-platform-k6-run-d7e3070c385b Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=14.32ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=13.84ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1560004 2599.871606/s
+    checks_succeeded...: 100.00% 1560004 out of 1560004
+    checks_failed......: 0.00%   0 out of 1560004
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=5.99ms  min=1.35ms med=5.43ms  p(90)=9.04ms  p(95)=10.62ms p(99)=14.09ms max=79.41ms 
+      { expected_response:true }...: avg=5.99ms  min=1.35ms med=5.43ms  p(90)=9.04ms  p(95)=10.62ms p(99)=14.09ms max=79.41ms 
+      { name:create order }........: avg=6.06ms  min=1.64ms med=5.48ms  p(90)=9.2ms   p(95)=10.81ms p(99)=14.32ms max=70.88ms 
+      { name:pay order }...........: avg=5.92ms  min=1.6ms  med=5.38ms  p(90)=8.88ms  p(95)=10.43ms p(99)=13.84ms max=79.41ms 
+    http_req_failed................: 0.00%   0 out of 1560009
+    http_reqs......................: 1560009 2599.879939/s
+
+    EXECUTION
+    iteration_duration.............: avg=12.22ms min=3.82ms med=11.26ms p(90)=17.83ms p(95)=20.45ms p(99)=25.7ms  max=117.96ms
+    iterations.....................: 780002  1299.935803/s
+    vus............................: 15      min=6            max=35  
+    vus_max........................: 2600    min=2600         max=2600
+
+    NETWORK
+    data_received..................: 1.2 GB  2.0 MB/s
+    data_sent......................: 415 MB  692 kB/s
+
+
+
+ Container webhook-platform-delivery-worker-1 Running 
+ Container webhook-platform-delivery-worker-2 Stopping 
+ Container webhook-platform-delivery-worker-6 Stopping 
+ Container webhook-platform-delivery-worker-5 Stopping 
+ Container webhook-platform-delivery-worker-4 Stopping 
+ Container webhook-platform-delivery-worker-7 Stopping 
+ Container webhook-platform-delivery-worker-3 Stopping 
+ Container webhook-platform-delivery-worker-8 Stopping 
+ Container webhook-platform-delivery-worker-6 Stopped 
+ Container webhook-platform-delivery-worker-6 Removing 
+ Container webhook-platform-delivery-worker-2 Stopped 
+ Container webhook-platform-delivery-worker-2 Removing 
+ Container webhook-platform-delivery-worker-4 Stopped 
+ Container webhook-platform-delivery-worker-4 Removing 
+ Container webhook-platform-delivery-worker-6 Removed 
+ Container webhook-platform-delivery-worker-2 Removed 
+ Container webhook-platform-delivery-worker-4 Removed 
+ Container webhook-platform-delivery-worker-5 Stopped 
+ Container webhook-platform-delivery-worker-5 Removing 
+ Container webhook-platform-delivery-worker-3 Stopped 
+ Container webhook-platform-delivery-worker-3 Removing 
+ Container webhook-platform-delivery-worker-5 Removed 
+ Container webhook-platform-delivery-worker-3 Removed 
+ Container webhook-platform-delivery-worker-7 Stopped 
+ Container webhook-platform-delivery-worker-7 Removing 
+ Container webhook-platform-delivery-worker-8 Stopped 
+ Container webhook-platform-delivery-worker-8 Removing 
+ Container webhook-platform-delivery-worker-7 Removed 
+ Container webhook-platform-delivery-worker-8 Removed 
+ Container webhook-platform-delivery-worker-1 Waiting 
+ Container webhook-platform-delivery-worker-1 Healthy 

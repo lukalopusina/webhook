@@ -1,0 +1,64 @@
+# Passed by the make infra-* targets:
+#   repo_root     repository path on the controller (source of compose files, stages, load/)
+#   stage         deploy/stages/<stage>.env (infra-deploy; later playbooks read it from the hosts)
+#   ecr_registry  <account>.dkr.ecr.<region>.amazonaws.com
+#   image_tag     tag pushed by make infra-push
+#   compose_env   extra "KEY=value KEY=value" variables, override the stage file
+#   scale         "service=N ..." replica counts, e.g. "webhook-dispatcher=4"
+#   platform_target  compose (infra-deploy) or kubernetes (infra-k8s-deploy)
+compose_env: ""
+scale: ""
+
+project_dir: /opt/webhook-platform
+
+# Compose services each role runs. otel-collector runs on every host; services
+# outside the deployed stage's profiles are skipped (nats in stage 1,
+# outbox-relay before stage 3). Every Compose service must appear here or in
+# on_demand_services, otherwise infra-deploy stops.
+role_services:
+  obs: [victoriametrics, victorialogs, victoriatraces, grafana, web]
+  db: [postgres]
+  nats: [nats]
+  platform: [commerce-api, webhook-dispatcher, outbox-relay, delivery-worker]
+  simulator: [merchant-simulator]
+  load: []
+
+# One-off services: migrate on the platform host, seed, k6 and reconcile on
+# the load host.
+on_demand_services: [migrate, seed, k6, reconcile]
+
+# Collector pipelines that only the db host runs; elsewhere they would scrape
+# the same PostgreSQL once per host.
+db_only_pipelines: [metrics/postgres]
+
+# Ports other hosts connect to, published on the private IP under the same
+# number, so service URLs (postgres:5432, nats:4222, ...) stay unchanged.
+private_ports:
+  postgres: [5432]
+  nats: [4222, 8222]
+  commerce-api: [8080]
+  merchant-simulator: [8090]
+  victoriametrics: [8428]
+  victorialogs: [9428]
+  victoriatraces: [10428]
+
+# Services built from this repository; on AWS they run the ECR images.
+go_image_services: [migrate, commerce-api, webhook-dispatcher, outbox-relay, delivery-worker, merchant-simulator, seed, reconcile]
+web_image_services: [web]
+
+# Resource limits on AWS, written to aws.env before compose_env. Services on
+# their own host get most of it (db: m7g.xlarge, nats: m7g.large, simulator
+# and load: c7g.xlarge). Platform services keep per-service limits, so the
+# stages compare like with like and scaling adds workers of a fixed size.
+aws_resources: >-
+  POSTGRES_CPUS=4 POSTGRES_MEMORY=12g POSTGRES_SHARED_BUFFERS=3GB POSTGRES_MAX_CONNECTIONS=400
+  NATS_CPUS=2 NATS_MEMORY=6g
+  SIMULATOR_CPUS=4 SIMULATOR_MEMORY=4g
+  K6_CPUS=4
+  API_CPUS=2 API_MEMORY=1g API_DB_MAX_CONNS=40
+  DISPATCHER_CPUS=2 DISPATCHER_MEMORY=1g
+  RELAY_CPUS=1 RELAY_MEMORY=512m
+  WORKER_CPUS=1 WORKER_MEMORY=512m
+
+# Profiles enabled on top of the stage's COMPOSE_PROFILES.
+extra_profiles: [obs, ui, load, tools]

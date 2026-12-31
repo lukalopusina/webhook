@@ -1,0 +1,3 @@
+stage,retention_s,events_per_s,steady_rows,expected_rows,expected_rows_with_purge,rows_ratio,inbox_bytes_end,group,republished,recognised,resent
+stage4-outbox-inbox,300,39.91,13180,11973,13170,1.001,16384000,recent,20,20,0
+stage4-outbox-inbox,300,39.91,13180,11973,13170,1.001,16384000,expired,20,0,20

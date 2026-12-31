@@ -1,0 +1,14 @@
+NAME                                 READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS           IMAGES                                      SELECTOR
+deployment.apps/commerce-api         1/1     1            1           11m   commerce-api         webhook-platform/go:local                   app.kubernetes.io/name=commerce-api
+deployment.apps/delivery-worker      3/3     3            3           11m   delivery-worker      webhook-platform/go:local                   app.kubernetes.io/name=delivery-worker
+deployment.apps/merchant-simulator   1/1     1            1           11m   merchant-simulator   webhook-platform/go:local                   app.kubernetes.io/name=merchant-simulator
+deployment.apps/nats                 1/1     1            1           11m   nats                 nats:2.12-alpine                            app.kubernetes.io/name=nats
+deployment.apps/outbox-relay         1/1     1            1           11m   outbox-relay         webhook-platform/go:local                   app.kubernetes.io/name=outbox-relay
+deployment.apps/postgres             1/1     1            1           11m   postgres             postgres:17-alpine                          app.kubernetes.io/name=postgres
+deployment.apps/victorialogs         1/1     1            1           11m   victorialogs         victoriametrics/victoria-logs:v1.56.0       app.kubernetes.io/name=victorialogs
+deployment.apps/victoriametrics      1/1     1            1           11m   victoriametrics      victoriametrics/victoria-metrics:v1.159.0   app.kubernetes.io/name=victoriametrics
+deployment.apps/victoriatraces       1/1     1            1           11m   victoriatraces       victoriametrics/victoria-traces:v0.13.0     app.kubernetes.io/name=victoriatraces
+deployment.apps/webhook-dispatcher   1/1     1            1           11m   webhook-dispatcher   webhook-platform/go:local                   app.kubernetes.io/name=webhook-dispatcher
+
+NAME                            DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE   CONTAINERS       IMAGES                                         SELECTOR
+daemonset.apps/otel-collector   3         3         3       3            3           <none>          11m   otel-collector   otel/opentelemetry-collector-contrib:0.167.0   app.kubernetes.io/name=otel-collector

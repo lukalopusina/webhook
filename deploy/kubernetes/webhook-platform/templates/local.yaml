@@ -1,0 +1,92 @@
+{{- /*
+k3d smoke tests (values-local.yaml): the hosts that `external` points at on
+EC2 run inside the cluster, on ephemeral storage, with the images and
+settings of compose.yml and compose.obs.yml.
+*/ -}}
+{{- if .Values.local.enabled }}
+{{- $deps := dict
+  "postgres" (dict "image" "postgres:17-alpine" "port" 5432
+    "args" (list "postgres" "-c" "max_connections=200")
+    "env" (dict "POSTGRES_USER" "webhooks" "POSTGRES_PASSWORD" "webhooks" "POSTGRES_DB" "webhooks")
+    "data" "/var/lib/postgresql/data")
+  "nats" (dict "image" "nats:2.12-alpine" "port" 4222 "ports" (list 4222 8222)
+    "args" (list "--jetstream" "--store_dir=/data" "--http_port=8222" "--server_name=nats-1")
+    "data" "/data")
+  "merchant-simulator" (dict "image" (include "wp.image" .) "port" 8090
+    "args" (list "merchant-simulator")
+    "env" (dict "SIMULATOR_STATE_FILE" "/data/receivers.json" "SIMULATOR_RECEIPTS_FILE" "/data/receipts.jsonl"
+                "OTEL_EXPORTER_OTLP_ENDPOINT" "http://otel-collector:4318")
+    "data" "/data")
+  "victoriametrics" (dict "image" "victoriametrics/victoria-metrics:v1.159.0" "port" 8428
+    "args" (list "-storageDataPath=/storage" "-opentelemetry.usePrometheusNaming" "-search.latencyOffset=5s")
+    "data" "/storage")
+  "victorialogs" (dict "image" "victoriametrics/victoria-logs:v1.56.0" "port" 9428
+    "args" (list "-storageDataPath=/storage") "data" "/storage")
+  "victoriatraces" (dict "image" "victoriametrics/victoria-traces:v0.13.0" "port" 10428
+    "args" (list "-storageDataPath=/storage") "data" "/storage")
+}}
+{{- range $name, $d := $deps }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "wp.labels" $name | nindent 4 }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ $name }}
+  template:
+    metadata:
+      labels:
+        {{- include "wp.labels" $name | nindent 8 }}
+    spec:
+      # On the first node, so that draining or stopping another one in the
+      # k8s-failures experiment leaves the dependencies alone.
+      nodeSelector:
+        {{ $.Values.nodeLabel }}: "1"
+      containers:
+        - name: {{ $name }}
+          image: {{ $d.image }}
+          imagePullPolicy: IfNotPresent
+          args: {{ $d.args | toJson }}
+          {{- with $d.env }}
+          env:
+            {{- range $k, $v := . }}
+            - name: {{ $k }}
+              value: {{ $v | quote }}
+            {{- end }}
+          {{- end }}
+          ports:
+            {{- range ($d.ports | default (list $d.port)) }}
+            - containerPort: {{ . }}
+            {{- end }}
+          readinessProbe:
+            tcpSocket:
+              port: {{ $d.port }}
+            periodSeconds: 2
+          volumeMounts:
+            - name: data
+              mountPath: {{ $d.data }}
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+spec:
+  selector:
+    app.kubernetes.io/name: {{ $name }}
+  ports:
+    {{- range ($d.ports | default (list $d.port)) }}
+    - name: p{{ . }}
+      port: {{ . }}
+    {{- end }}
+{{- end }}
+{{- end }}

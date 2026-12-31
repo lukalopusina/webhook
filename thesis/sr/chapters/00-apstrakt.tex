@@ -1,0 +1,29 @@
+\chapter*{Apstrakt}
+\addcontentsline{toc}{chapter}{Apstrakt}
+
+Platforme putem webhook mehanizma obaveštavaju druge sisteme o poslovnim događajima.
+Za svaki takav događaj platforma šalje HTTP zahtev na unapred registrovanu adresu.
+Sistemi primalaca mogu sporo da odgovaraju ili da budu nedostupni, a platforma nema
+kontrolu nad njihovim radom. I u tim uslovima potrebno je sprečiti gubitak obaveštenja
+pri opterećenju većem od hiljadu isporuka u sekundi.
+
+U radu su predstavljeni projektovanje i implementacija sistema za isporuku webhook
+obaveštenja u programskom jeziku Go, uz korišćenje baze podataka PostgreSQL i sistema
+za razmenu poruka NATS JetStream. Sistem objedinjuje transakcioni
+izlazni red, ulazni red, trajne poslove isporuke sa zakupima i ponovnim pokušajima i
+izolaciju između trgovaca. Ceo tok obrade izmeren je na namenskim mašinama u oblaku
+AWS, od porudžbine do odgovora trgovca.
+
+Sa četiri vCPU na serveru baze održano je oko 1.400 isporuka u sekundi
+tokom deset minuta, uz medijanu latencije od oko 200~ms. Usko grlo bio je server baze.
+Sa osam vCPU održano je oko 2.600 isporuka u sekundi uz gotovo istu latenciju, dok
+više radnika, veći dispečer i promenjena podešavanja baze nisu povećali održivu
+propusnost.
+
+U testovima sa padovima API-ja, prenosioca, dispečera i radnika i sa prekidom rada
+posrednika nije izgubljen nijedan događaj ni isporuka. Nakon otkaza radnika primaoci
+su manji broj obaveštenja primili više puta. Duplikate su prepoznali po identifikatoru
+isporuke. Kada krajnja tačka jednog trgovca nije odgovarala, bez izolacije je do
+kraja merenja završeno samo 6\,\% isporuka ostalim trgovcima, a uz izolaciju sve.
+
+\textbf{Ključne reči:} webhook, visoka propusnost, Go, PostgreSQL, NATS JetStream, transakcioni izlazni red, pouzdanost, izolacija trgovaca

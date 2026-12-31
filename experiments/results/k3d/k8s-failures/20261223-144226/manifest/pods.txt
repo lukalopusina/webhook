@@ -1,0 +1,17 @@
+NAME                                  READY   STATUS      RESTARTS   AGE   IP           NODE             NOMINATED NODE   READINESS GATES
+commerce-api-66bbd7f868-jbpl8         1/1     Running     0          43s   10.42.3.30   k3d-wp-agent-0   <none>           <none>
+delivery-worker-648cbdd787-5wtlr      1/1     Running     0          42s   10.42.3.26   k3d-wp-agent-0   <none>           <none>
+delivery-worker-648cbdd787-gtpxm      1/1     Running     0          42s   10.42.1.28   k3d-wp-agent-1   <none>           <none>
+delivery-worker-648cbdd787-nhzhd      1/1     Running     0          44s   10.42.2.21   k3d-wp-agent-2   <none>           <none>
+merchant-simulator-7f75b8848-p9mkm    1/1     Running     0          43s   10.42.3.27   k3d-wp-agent-0   <none>           <none>
+migrate-sf4z8                         0/1     Completed   0          44s   10.42.1.27   k3d-wp-agent-1   <none>           <none>
+nats-7bdc874bbc-d48rv                 1/1     Running     0          44s   10.42.3.25   k3d-wp-agent-0   <none>           <none>
+otel-collector-4hz57                  1/1     Running     0          44s   10.42.2.20   k3d-wp-agent-2   <none>           <none>
+otel-collector-cjn5c                  1/1     Running     0          44s   10.42.3.28   k3d-wp-agent-0   <none>           <none>
+otel-collector-g4mp5                  1/1     Running     0          44s   10.42.1.26   k3d-wp-agent-1   <none>           <none>
+outbox-relay-5f7c66b85b-zbgjv         1/1     Running     0          42s   10.42.1.29   k3d-wp-agent-1   <none>           <none>
+postgres-6c98f47cf9-btpg7             1/1     Running     0          44s   10.42.3.24   k3d-wp-agent-0   <none>           <none>
+victorialogs-7db74cc4d8-6n8ct         1/1     Running     0          42s   10.42.3.29   k3d-wp-agent-0   <none>           <none>
+victoriametrics-78947d8dfd-4lgq6      1/1     Running     0          44s   10.42.3.23   k3d-wp-agent-0   <none>           <none>
+victoriatraces-54dcd85dfc-8wvlp       1/1     Running     0          44s   10.42.3.22   k3d-wp-agent-0   <none>           <none>
+webhook-dispatcher-546ff6c696-gzskn   1/1     Running     0          44s   10.42.2.19   k3d-wp-agent-2   <none>           <none>

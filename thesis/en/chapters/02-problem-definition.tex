@@ -1,0 +1,261 @@
+\chapter{Problem Definition}
+\label{ch:problem}
+
+This chapter describes the webhook mechanism and the business use case, lists
+the requirements, and defines what the system guarantees and what it does not.
+It ends with the questions the evaluation answers and with related systems.
+
+\section{Webhooks as an Integration Mechanism}
+\label{sec:webhooks}
+
+A webhook is an HTTP request, usually a \texttt{POST}, that a platform sends to
+an address the client registered in advance, at the moment an event occurs. The
+body describes the event, typically in JSON, and the client confirms receipt
+with a 2xx status code \cite{rfc9110}. The alternative is \term{polling}, in
+which the client asks at regular intervals whether anything has changed.
+Polling is simple, but most of its requests return nothing new, and a change
+is noticed only at the next poll. With webhooks the platform contacts the
+client only when there is something to report.
+
+This moves the responsibility for delivery to the platform. The address the
+platform sends to is called an \term{endpoint}. It may be slow or temporarily
+unavailable, limit the number of requests, or return errors, and a request
+that times out leaves the platform without an answer to the question whether
+it was processed. This is a \term{partialfailure}, the typical failure of
+distributed systems \cite{kleppmann2017ddia}. Several practices have therefore
+become common: requests are signed, failed deliveries are repeated with
+growing delays, and every delivery has a stable identifier by which the
+receiver recognises a repetition. The Standard Webhooks specification
+\cite{standardwebhooks} describes these practices in a uniform way, and this
+thesis follows it.
+
+\section{Business Use Case}
+\label{sec:poslovni-slucaj}
+
+The system is built around a simplified e-commerce platform on which many
+merchants operate. Each merchant is one \term{tenant}: it has its own orders,
+endpoints, and delivery history, and no merchant may see another's data. The
+only business entity is the order. Every allowed change of its state, such as
+creation, payment, shipping, or refund, produces exactly one event. There are
+seven event types: \texttt{order.created}, \texttt{order.cancelled},
+\texttt{payment.completed}, \texttt{payment.failed},
+\texttt{payment.refunded}, \texttt{shipment.dispatched}, and
+\texttt{shipment.delivered}.
+
+Events are immutable. An example is shown in Listing~\ref{lst:dogadjaj}. The
+\texttt{id} is unique and sortable by time of creation, \texttt{sequence} is
+the number of the order's change and grows with every change, and
+\texttt{data} holds the whole state of the order after the change, not only
+the difference.
+
+\begin{lstlisting}[language=json,float=htbp,caption={Example \texttt{payment.completed} event},label={lst:dogadjaj}]
+{
+  "id": "evt_01jfz3k6x8q9w2m4n5p7r8s9t0",
+  "type": "payment.completed",
+  "merchant_id": "mer_01jfz3h2a4b6c8d0e2f4g6h8j0",
+  "occurred_at": "2026-12-21T10:30:00Z",
+  "sequence": 2,
+  "data": {
+    "order_id": "ord_01jfz3j5k7m9n1p3q5r7s9t1v3",
+    "status": "paid",
+    "amount_cents": 14999,
+    "currency": "EUR"
+  }
+}
+\end{lstlisting}
+
+A merchant registers one or more endpoints and subscribes each of them to
+event types. When an event is dispatched, the platform creates one
+\emph{delivery} for every enabled endpoint of that merchant that is subscribed
+to its type. Three terms are kept apart throughout the thesis. An
+\emph{event} is a change that happened. A \emph{delivery} is the obligation to
+bring one event to one endpoint. An \emph{attempt} is one HTTP request for a
+delivery. One event can have several deliveries, and one delivery several
+attempts.
+
+\section{Requirements}
+\label{sec:zahtevi}
+
+The functional requirements are listed in Table~\ref{tab:funkcionalni} and the
+non-functional ones in Table~\ref{tab:nefunkcionalni}, with the place where
+each is addressed.
+
+\begin{table}[ht]
+  \centering
+  \caption{Functional requirements}
+  \label{tab:funkcionalni}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+    \toprule
+    ID & Requirement & Section \\
+    \midrule
+    FR1 & Register merchants, their endpoints, and subscriptions to event types. & \ref{sec:arhitektura} \\
+    FR2 & Store an order change and its event atomically: both or neither. & \ref{sec:outbox} \\
+    FR3 & Create one delivery for every enabled endpoint subscribed to the event's type. & \ref{sec:inbox} \\
+    FR4 & Deliver outside the API request that produced the event. & \ref{sec:arhitektura} \\
+    FR5 & A repeated message does not create new deliveries or repeat completed ones. & \ref{sec:inbox} \\
+    FR6 & Retry transient failures by a configurable strategy with a bounded number of attempts. & \ref{sec:ponavljanje} \\
+    FR7 & Record every finished attempt, and let the merchant replay a failed delivery. & \ref{sec:poslovi}, \ref{sec:ponavljanje} \\
+    FR8 & Sign every request, and let each merchant reach only its own data. & \ref{sec:bezbednost} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+An attempt is successful only if the endpoint returns a 2xx code within the
+timeout. Timeouts, network errors, 5xx responses, and the 408, 425, and 429
+codes are treated as transient. All other responses, including redirects (3xx), are
+permanent errors, so the delivery fails at once.
+
+The requirements deliberately name no target number for throughput. What a
+platform needs depends on its size, so the thesis measures what the system
+sustains on known hardware and what would have to change to go further.
+
+\begin{table}[H]
+  \centering
+  \caption{Non-functional requirements and where they are checked}
+  \label{tab:nefunkcionalni}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+    \toprule
+    ID & Requirement & Checked in \\
+    \midrule
+    NFR1 & Throughput: capacity grows by adding workers, and the limit and its cause are known. & \ref{sec:propusnost}, \ref{sec:skaliranje-rezultati} \\
+    NFR2 & Latency: the API does not wait for merchant endpoints, and deliveries stay fast while the system is below its limit. & \ref{sec:propusnost} \\
+    NFR3 & Reliability: no committed event is lost when a component crashes or restarts, as long as the database keeps committed data and messages stay within the broker's limits. & \ref{sec:otkazi} \\
+    NFR4 & Recovery: after an outage of an endpoint the backlog is delivered in bounded time, without flooding the endpoint. & \ref{sec:otkazi-odredista} \\
+    NFR5 & Isolation: a slow, unavailable, or high-volume merchant does not stop the deliveries of others. & \ref{sec:izolacija-rezultati} \\
+    NFR6 & Observability: the state of every delivery and the backlog of every queue are visible. & \ref{sec:obzervabilnost} \\
+    NFR7 & Security: receivers can verify requests, and the platform cannot be used to reach internal addresses. & \ref{sec:bezbednost} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Guarantees and Their Limits}
+\label{sec:garancije}
+
+\subsection{At-Least-Once Delivery}
+\label{sec:semantika}
+
+The system guarantees \term{atleastonce}. Once the API confirms an order
+change, every endpoint subscribed when the event is dispatched gets a delivery
+that ends either in a recorded success or in a terminal failure visible to the
+merchant. Neither an event nor a delivery may disappear without a trace, even
+when a component crashes in the middle of processing.
+
+A stronger guarantee, \term{exactlyonce}, is not possible towards a system the
+platform does not control. If the endpoint processes a request but the
+response is lost, the platform can either give up and risk a loss or repeat the
+request and risk a duplicate. It repeats, because in this domain a lost payment
+notification costs more than a duplicate that can be recognised. Recognising it
+is the receiver's task: every attempt of a delivery carries the same
+\texttt{webhook-id}, and the receiver should store the identifiers it has
+processed and acknowledge a repeated one without applying it again. Such
+processing is called \term{idempotency} \cite{helland2012idempotence}. Large
+providers such as Stripe give their users the same advice
+\cite{stripewebhooks}.
+
+Duplicates can arise in several places, and different mechanisms prevent them.
+Table~\ref{tab:duplikati} lists the kinds the thesis distinguishes and the
+tests count. The outbox is a table in which events wait to be published, and the
+inbox a table that remembers the events already received. Both are described in
+detail in Section~\ref{sec:obrasci}.
+
+\begin{table}[H]
+  \centering
+  \caption{Kinds of duplicates and what prevents them}
+  \label{tab:duplikati}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
+    \toprule
+    Kind & Definition & Prevented by \\
+    \midrule
+    Duplicate message & The same event reaches the dispatcher again. & The broker's
+      deduplication window and the inbox \\
+    Duplicate delivery & Two delivery records for one event and endpoint. & A unique
+      constraint \\
+    Redundant attempt & A delivery whose success is already recorded is sent again. & The inbox,
+      leases, and the outcome guard \\
+    Duplicate receipt & The merchant receives the same delivery twice. & Not
+      preventable by the sender \\
+    Duplicate business effect & The merchant performs the operation twice. & An
+      idempotent receiver \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Ordering}
+\label{sec:redosled}
+
+The system does not guarantee that events arrive in the order in which they
+occurred, because retries and parallel workers can change it. An ordering
+guarantee would require the events of one order or endpoint to be sent one at a
+time, so a single failing event would hold back all those behind it. That would
+work against both throughput and isolation. Instead, every event carries its
+\texttt{sequence} and the full state of the order, so a receiver that keeps the
+latest state simply discards an event with a lower sequence than the one it
+already has. A receiver that must process every event, for example to book
+every payment, needs its own rule for events that arrive early. Stripe makes
+the same choice \cite{stripewebhooks}.
+
+\subsection{Retention and Terminal Failure}
+\label{sec:zadrzavanje}
+
+At-least-once delivery does not mean that every delivery succeeds in the end.
+An endpoint may be permanently gone, so the number of attempts is bounded, and
+after the last one the delivery enters the state \texttt{failed}. It stays
+visible with the history of its attempts, and the merchant can replay it.
+
+Data kept for reliability cannot be kept forever, or the tables would grow
+without bound. Published outbox records are deleted after one hour, inbox
+records after 24 hours, and finished deliveries after seven days. The values
+are configurable, with one rule: deliveries must be kept at least as long as
+inbox records, since otherwise a late duplicate could create a delivery again.
+A worker refuses to start if the rule is broken. The broker keeps messages
+for seven days. The guarantee of no loss is therefore conditional: the database
+must keep what it has committed, and unacknowledged messages must stay within
+the limits of the broker's storage.
+
+\section{Questions the Evaluation Answers}
+\label{sec:pitanja}
+
+The evaluation is organised around three engineering questions:
+
+\begin{description}
+  \item[Q1 (capacity).] How many deliveries per second does the whole pipeline
+    sustain, from the order to the merchant's response, and at what latency?
+  \item[Q2 (bottleneck).] What limits the throughput, and how does it change as
+    workers are added?
+  \item[Q3 (correctness and fairness).] Does the system stay correct when its
+    components fail, and fair when one merchant is slow, unavailable, or sends
+    far more events than the others?
+\end{description}
+
+Q1 is answered by raising the rate of orders step by step until some queue
+starts to grow (Section~\ref{sec:propusnost}). For Q2, the workers are also
+measured alone, on a backlog prepared in advance, so that the components in
+front of them cannot limit the result (Section~\ref{sec:skaliranje-rezultati}).
+Q3 is answered by stopping components during load and by comparing isolation
+modes beside a problematic merchant (Sections~\ref{sec:otkazi}
+to~\ref{sec:izolacija-rezultati}).
+
+\section{Related Work}
+\label{sec:povezani-radovi}
+
+The individual techniques in this thesis are known. Helland argued that systems
+without distributed transactions must exchange messages delivered at least once
+and process them idempotently \cite{helland2007life}. Richardson
+\cite{richardson2018microservices} describes the transactional outbox and the
+idempotent consumer, and Hohpe and Woolf \cite{hohpe2003eip} the general
+messaging patterns, including the dead letter channel that the state
+\texttt{failed} corresponds to. Brooker \cite{brooker2015backoff} compares retry
+strategies by simulation, and Bronson et al.\ \cite{bronson2021metastable} show
+how retries can keep a system overloaded after the original cause has gone.
+Shue, Freedman, and Shaikh \cite{shue2012pisces} share the capacity of a storage
+system fairly between tenants, which is the idea behind one of the isolation
+modes used here.
+
+Webhook delivery is also offered by ready-made systems, among them the
+open-source Svix \cite{svix}, written in Rust, and Convoy \cite{convoy},
+written in Go. Providers such as Stripe \cite{stripewebhooks} and GitHub
+\cite{githubdeliveries} document how long they retry and how long they keep the
+delivery history. These sources describe behaviour and guarantees, but the ones
+cited here do not report controlled measurements of throughput together with
+behaviour under failures. This thesis does not propose a new technique; it
+combines known ones in one system and measures the result.

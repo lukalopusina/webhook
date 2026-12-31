@@ -1,0 +1,95 @@
+\section{From an Order Change to the Broker: the Outbox}
+\label{sec:outbox}
+
+\subsection{Writing the Event}
+\label{sec:outbox-upis}
+
+If the API published events itself after the commit, every crash between the
+commit and the publication would lose an event without a trace. This was
+measured on an earlier variant of the same system without an outbox: at 40
+events per second, a 30-second outage of the broker lost a median of 1,260
+events per run. With the outbox, the same outage lost none.
+
+The API therefore opens a transaction, changes the order and increments its
+version, inserts the event into \texttt{commerce.outbox}, and commits. An
+outbox row holds a sequence number, the event identifier, the broker subject,
+the payload exactly as it will be published, the headers with the trace
+context, and the time of publication, which is empty until the event is
+published. A partial index on the sequence number, limited to unpublished rows,
+keeps the relay's query fast however many published rows are still in the
+table.
+
+\subsection{The Relay}
+\label{sec:prenosilac}
+
+The relay repeats one round, shown in Listing~\ref{lst:prenosilac}. It claims
+up to 100 of the oldest unpublished rows with \texttt{FOR UPDATE SKIP LOCKED},
+so several relays could run without publishing the same row twice. It sends all
+messages of the batch at once and waits for the broker's acknowledgements
+together. Only rows the broker has acknowledged are marked as published.
+
+\begin{lstlisting}[language=Go,float=htbp,caption={One relay round (abridged)},label={lst:prenosilac}]
+tx, err := r.DB.BeginTxx(ctx, nil)
+defer tx.Rollback()
+
+recs, err := outbox.Claim(ctx, tx, r.BatchSize) // FOR UPDATE SKIP LOCKED
+acked, dups := r.publish(ctx, recs) // Nats-Msg-Id = event ID
+outbox.MarkPublished(ctx, tx, acked) // SET published_at = now()
+tx.Commit()
+\end{lstlisting}
+
+The order of the steps matters. If the relay crashes after publishing but
+before the commit, the rows stay unpublished and are published again after the
+restart. The broker drops the repeated messages if they arrive within its
+two-minute window, because each carries the event identifier as
+\texttt{Nats-Msg-Id}. Marking before publishing would avoid the repetition but
+could lose events.
+
+After a full batch the next round starts immediately. Otherwise the relay waits
+100~ms before it looks again. An event therefore waits about 50~ms on average,
+which is a direct part of the delivery latency. The interval trades latency
+for queries: measured at 100 events per second, the median publication delay
+was 54~ms at an interval of 100~ms and 8~ms at 10~ms. A PostgreSQL
+\texttt{NOTIFY} signal, which can be switched on, brought it down to 2.7~ms at
+the cost of about 0.6~ms of API latency. The default is kept in the
+measurements of this thesis.
+
+The throughput of one relay is at most $B/T_r$, where $B$ is the batch size and
+$T_r$ the duration of a round. Published rows are deleted after an hour, in
+batches of 1,000, so that no single statement holds locks for long.
+
+\section{From the Broker to Delivery Jobs: the Inbox}
+\label{sec:inbox}
+
+The dispatcher processes up to 32 messages at a time. If it runs in several
+instances, they all use the same durable consumer (Section~\ref{sec:jetstream}),
+so each message goes to only one of them. For each message, one transaction runs,
+which begins with the write to the inbox in Listing~\ref{lst:inbox}.
+
+\begin{lstlisting}[language=SQL,float=htbp,caption={Writing to the inbox},label={lst:inbox}]
+INSERT INTO webhooks.inbox (consumer, message_id) VALUES ($1, $2)
+ON CONFLICT (consumer, message_id) DO UPDATE
+  SET duplicates = webhooks.inbox.duplicates + 1, last_duplicate_at = now()
+RETURNING duplicates
+\end{lstlisting}
+
+If the statement returns zero, the message is new. The dispatcher then records
+the event and one job for every enabled endpoint subscribed to its type, commits,
+and only after that acknowledges the message. If the number is greater than
+zero, the message has already been processed, so nothing is created and the
+message is only acknowledged. A crash at any point is safe: before the commit
+nothing is stored and the broker delivers the message again, and after the
+commit the repeated message is recognised.
+
+The check has to be a write and not a \texttt{SELECT} followed by an
+\texttt{INSERT}. Two copies of a message processed at the same time could both
+find nothing and both continue. Here the second copy waits on the first one's
+row until its transaction ends.
+
+The inbox protects for as long as its rows exist. They are kept for 24 hours,
+and their number follows Little's law: at 1,000 events per second it would be
+about 86 million rows, or roughly 21 to 24~GB at the 239 to 278 bytes per row
+measured on smaller tables. For a high-throughput installation the retention
+period is therefore a setting to choose deliberately. It must be longer than
+the latest duplicate that can be expected, and nothing is gained by making it
+much longer than that.

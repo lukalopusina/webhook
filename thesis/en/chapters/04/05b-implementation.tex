@@ -1,0 +1,110 @@
+\section{Implementation, Testing, and Deployment}
+\label{sec:implementacija}
+
+\subsection{Structure of the Code}
+\label{sec:struktura-koda}
+
+The system is written in Go. Each service
+is a small program in \texttt{services/}, and what they share is in
+\texttt{platform/}: access to the database and the broker, the event format,
+signing, the retry policy, the isolation rules, and telemetry. The decisions
+that matter most, such as the length of a delay or the split of slots among
+merchants, are functions without access to the database or the network. They
+can be read and tested on their own.
+
+All programs are built into one container image, and each container only chooses
+which of them to start. All services are therefore always of the same version.
+
+Settings come from environment variables. A service reads and checks all of them
+at start, and with an invalid one it stops and names the error. Some checks
+concern combinations: a worker does not start if deliveries are kept for a
+shorter time than inbox records, and it logs a warning if the lease is not
+longer than the timeout of a request, since either would weaken a guarantee of
+the system.
+
+\subsection{The Worker Loop}
+\label{sec:petlja-radnika}
+
+Listing~\ref{lst:petlja} shows the main loop of a worker. The channel
+\texttt{slots} contains one element per free slot. The loop asks the database for
+as many jobs as there are elements, takes one for each job, and starts a
+goroutine that returns it when the attempt is finished. The number of requests
+in flight can therefore never exceed the setting, and no job is claimed before
+there is a slot for it.
+
+\begin{lstlisting}[language=Go,float=htbp,caption={Main loop of a delivery worker (abridged)},label={lst:petlja}]
+for ctx.Err() == nil {
+    free := len(slots)
+    if free == 0 {
+        select {
+        case <-ctx.Done():
+        case <-freed: // some attempt has finished
+        }
+        continue
+    }
+    jobs, err := w.claim(ctx, free)
+    if err != nil {
+        sleep(ctx, errorPause)
+        continue
+    }
+    for _, j := range jobs {
+        <-slots
+        wg.Go(func() {
+            w.process(j)
+            slots <- struct{}{}
+            // wake the loop if it is waiting (omitted)
+        })
+    }
+    if len(jobs) < free {
+        sleep(ctx, w.PollInterval) // the queue is empty for now
+    }
+}
+\end{lstlisting}
+
+While the queue is full, the worker does not wait between claims: as soon as a
+slot is free, it claims again. The 100~ms pause applies only when there was less
+work than free slots. Under low load a delivery therefore waits up to 100~ms for
+the next claim, and under high load the pause disappears.
+
+When a worker is asked to stop, \texttt{ctx} is cancelled and the loop ends, but
+the attempts in progress are not cancelled. The worker waits for them, records
+their results, and only then exits. An ordinary restart or a new version
+therefore causes no duplicates; only a crash can.
+
+\subsection{Testing}
+\label{sec:testiranje}
+
+The system is tested at three levels:
+
+\begin{itemize}
+  \item \textbf{Unit tests} cover the rules: the delays and which errors are
+    retried, the split of slots among merchants, the recovery limit, signatures
+    against a known example, the refusal of private addresses, access to the
+    API, and the tool that counts losses.
+  \item \textbf{A test with a real PostgreSQL} covers the fencing token, which
+    depends on the behaviour of the database and could not be checked with a
+    substitute. It creates one job, lets its lease expire, has a second worker
+    claim it, and then checks what happens to the late result of the first in
+    five cases, among them a late failure, a late success, and a success from
+    before a replay.
+  \item \textbf{Tests of the whole system} under load and with injected failures
+    are described in the rest of this chapter. For them, every service can be
+    told to crash at an exact point in the code, for example after a request is
+    sent and before its result is recorded. A random kill would hit such a
+    moment only by chance.
+\end{itemize}
+
+\subsection{Deployment}
+\label{sec:postavljanje}
+
+The same image runs in three environments. On a developer's computer, one
+command starts the whole system with Docker Compose, including the monitoring
+tools and the merchant simulator. In the cloud, the same Compose definition is
+divided among six virtual machines, which are created with OpenTofu, configured
+with Ansible, and removed when the measurements are done. On Kubernetes, a Helm
+chart starts the services on three machines, and the workers are spread evenly
+over them.
+
+Changes of the database schema are numbered SQL files, applied by a separate
+program before the services start. Each of the two schemas has its own sequence,
+so they can be changed independently.

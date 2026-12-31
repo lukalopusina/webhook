@@ -1,0 +1,18 @@
+# Stage and its Compose profiles. infra-deploy passes `stage`; later
+# playbooks (seed, load, down) use the one recorded on the host.
+- name: Read the deployed stage
+  ansible.builtin.slurp:
+    src: "{{ project_dir }}/.stage"
+  register: deployed_stage
+  when: stage is not defined
+
+- name: Use the deployed stage
+  ansible.builtin.set_fact:
+    stage: "{{ deployed_stage.content | b64decode | trim }}"
+  when: stage is not defined
+
+- name: Read the stage's Compose profiles
+  ansible.builtin.set_fact:
+    stage_profiles: >-
+      {{ lookup('ansible.builtin.ini', 'COMPOSE_PROFILES', type='properties',
+                file=repo_root ~ '/deploy/stages/' ~ stage ~ '.env').split(',') }}

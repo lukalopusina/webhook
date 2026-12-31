@@ -1,0 +1,159 @@
+\section{Architecture}
+\label{sec:arhitektura}
+
+\subsection{Components}
+\label{sec:komponente}
+
+The architecture is shown in Figure~\ref{fig:arhitektura}. An event passes
+through four services, and between every two of them it waits in durable
+storage: in the outbox, in the broker, and in the table of delivery jobs. Each
+service can therefore stop and restart without losing work, and each can fall
+behind for a while without slowing down the one before it.
+
+\begin{figure}[ht]
+  \centering
+  \diagram[0.9\linewidth]{architecture}
+  \caption{Architecture of the webhook delivery system}
+  \label{fig:arhitektura}
+\end{figure}
+
+\begin{description}
+  \item[Commerce API.] The HTTP service through which merchants register
+    endpoints and orders are created and changed. It writes each order change
+    and its event in one transaction and answers as soon as it commits. It
+    knows nothing about the broker or about deliveries.
+  \item[Outbox relay.] Reads committed events from the outbox, publishes them to
+    the broker, and marks them as published.
+  \item[NATS JetStream.] Stores events in the \texttt{EVENTS} stream and hands
+    them to the dispatcher. The subject of a message has the form
+    \texttt{events.\allowbreak<merchant>.\allowbreak<type>}.
+  \item[Dispatcher.] Reads events from the broker, finds the subscribed
+    endpoints, and records the event and one delivery job per endpoint in one
+    transaction. It then acknowledges the message. It sends no webhooks.
+  \item[Delivery workers.] Claim due jobs, that is, those whose next attempt time has
+    come, send the HTTP requests, record the
+    outcomes, and schedule retries. Any number of workers can run, and all
+    merchants share them.
+\end{description}
+
+Two more components take part in the measurements. The merchant simulator
+plays the role of the merchants' endpoints, and the monitoring tools collect
+metrics, logs, and traces.
+
+The path of one order payment shows how the parts fit together. The API
+changes the order to \texttt{paid}, writes a \texttt{payment.completed} event
+to the outbox, commits, and answers. Within about a tenth of a second the
+relay publishes the event. The dispatcher receives it, finds the merchant's
+two endpoints subscribed to this type, and records two jobs. One worker claims
+the first job and gets a 200 response, so that delivery is complete. The
+second endpoint returns 503, so its job is scheduled for a retry about a second
+later, independently of the first.
+
+\subsection{Data Model}
+\label{sec:model-podataka}
+
+The data is divided into two PostgreSQL schemas (Table~\ref{tab:tabele}). The
+\texttt{commerce} schema holds the business domain and the outbox, which has to
+be there because it is written in the same transaction as the order. The
+\texttt{webhooks} schema holds everything about delivery. Neither side changes
+the tables of the other, and the only link is the foreign key from an endpoint
+to its merchant. In the prototype both schemas are in one database, but the
+division allows them to be separated later.
+
+\begin{table}[ht]
+  \centering
+  \caption{Database tables}
+  \label{tab:tabele}
+  \begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Schema & Table & Contents \\
+    \midrule
+    \texttt{commerce} & \texttt{merchants}, \texttt{orders} & merchants, and orders with
+      their state and version \\
+    \texttt{commerce} & \texttt{outbox} & events waiting to be published \\
+    \addlinespace
+    \texttt{webhooks} & \texttt{endpoints}, \texttt{event\_subscriptions} & endpoint
+      addresses, signing secrets, and subscribed event types \\
+    \texttt{webhooks} & \texttt{events} & events received by the dispatcher \\
+    \texttt{webhooks} & \texttt{inbox} & identifiers of processed messages \\
+    \texttt{webhooks} & \texttt{deliveries} & one row per event and endpoint: the
+      delivery and its job \\
+    \texttt{webhooks} & \texttt{delivery\_attempts} & every recorded HTTP attempt with its
+      time, duration, status code, and the start of the response \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+A delivery is at the same time the job that carries it out. A separate job
+table would keep the state of one obligation in two places, which would then
+have to be kept in agreement. A unique constraint on
+\texttt{(event\_id, endpoint\_id)} makes it impossible to create the same
+obligation twice.
+
+\subsection{Why a Broker and a Job Table}
+\label{sec:odluke}
+
+The most important decision is how an event turns into deliveries with
+retries. Three designs were considered, compared in Table~\ref{tab:opcije}.
+
+\begin{table}[ht]
+  \centering
+  \caption{Options for delivery and retries}
+  \label{tab:opcije}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}
+      >{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Option & Strengths & Weaknesses \\
+    \midrule
+    A. Retries in the broker &
+      few components; redelivery already exists &
+      the broker does not know about endpoints, so limits per merchant are hard
+      to express; no searchable history or replay \\
+    \addlinespace
+    B. Delivery directly from the outbox &
+      simplest; one datastore &
+      delivery load falls on the business tables; no other service can receive
+      the events \\
+    \addlinespace
+    C. Broker for events, job table for deliveries (\textbf{chosen}) &
+      domains are separated; scheduling per endpoint, history, replay, and
+      isolation are ordinary queries &
+      one more hop, and PostgreSQL becomes the delivery queue and a likely
+      limit of scaling \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Option~C was chosen because the two queues have different tasks. The broker
+moves each event once, quickly, and to any service that needs it. The job
+table holds every delivery for as long as its retries last, which can be
+minutes, and must answer questions such as ``which jobs of this merchant are
+due'' and ``how many are in progress''. Those are database questions. The
+price is that every delivery costs several writes to PostgreSQL, and whether
+this limits throughput is one of the things the evaluation examines.
+
+\subsection{How the Design Serves Throughput}
+\label{sec:dizajn-propusnosti}
+
+Four rules, applied in every component, keep the pipeline fast:
+
+\begin{enumerate}
+  \item \textbf{No transaction is open during an HTTP call.} Database
+    connections are used only for short writes, so ten connections are enough
+    for a worker with 32 requests in flight.
+  \item \textbf{Work is taken in batches where possible.} The relay publishes up
+    to 100 events per round, and a worker claims as many jobs as it has free
+    slots in one statement.
+  \item \textbf{Workers do not wait for each other.} They skip rows locked by
+    others and share no state except the job table, so capacity is added by
+    starting more of them.
+  \item \textbf{Everything has a limit.} The number of requests in flight, open
+    connections, and unacknowledged messages is bounded in every service.
+    Excess work waits in durable queues rather than in memory.
+\end{enumerate}
+
+By Little's law (Section~\ref{sec:skalabilnost-teorija}), the capacity of the
+workers is the total number of slots divided by the time a delivery holds one.
+Slots are goroutines, which are cheap, so the number of slots is a setting and
+not a property of the hardware. The design is therefore meant to be limited by
+configuration first and by the database second.

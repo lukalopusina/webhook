@@ -1,0 +1,34 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\newcommand{\thesislang}{sr}
+\input{../common/preamble}
+
+\begin{document}
+
+% --- Front matter -------------------------------------------------------------
+\input{../common/titlepage}
+
+\input{chapters/00-apstrakt}
+\begin{otherlanguage}{english}
+\input{../en/chapters/00-abstract}
+\end{otherlanguage}
+
+\frontlist{\contentsname}{{\setstretch{0.96}\tableofcontents}}
+\frontlist{\listfigurename}{\listoffigures}
+\frontlist{\listtablename}{\listoftables}
+\frontlist{\lstlistlistingname}{\lstlistoflistings}
+\frontlist{\abbreviationsname}{\printabbreviations}
+
+% --- Main text ------------------------------------------------------------------
+\input{chapters/01-uvod}
+\input{chapters/02-definisanje-problema}
+\input{chapters/03-tehnologije-i-tehnike}
+\input{chapters/04-resenje-problema}
+\input{chapters/05-zakljucak}
+
+% --- Back matter ------------------------------------------------------------------
+\printbibliography[heading=bibintoc,title={Literatura}]
+
+\appendix
+\input{chapters/07-prilozi}
+
+\end{document}

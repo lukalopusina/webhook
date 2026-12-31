@@ -1,0 +1,237 @@
+\chapter{Technologies and Techniques}
+\label{ch:tehnologije}
+
+This chapter introduces the concepts and tools used in the solution, only to
+the extent needed to follow Chapter~\ref{ch:resenje}. The first four sections
+are about techniques and the rest about technologies.
+
+\section{Failures and Delivery Semantics}
+\label{sec:distribuirani}
+
+A distributed system can fail in part: one process or one network link stops
+while the others carry on. A sender that gets no response cannot tell whether
+the request was lost, the receiver crashed before or after processing it, the
+response was lost, or the receiver is only slow. This is not a flaw of a
+particular implementation. Akkoyunlu, Ekanadham, and Huber
+\cite{akkoyunlu1975} showed that two parties communicating over a channel that
+can lose messages cannot reach certain agreement on whether an action was
+performed.
+
+What a system does in this situation is described by its delivery semantics,
+and they follow from the moment a consumer acknowledges a message. If it
+acknowledges before processing, a crash in between loses the message:
+\term{atmostonce}. If it acknowledges after processing, a crash in between
+makes the message arrive again: at-least-once delivery. The second option
+turns every failure into a possible repetition, so processing must tolerate
+repetitions. The usual way is to remember the identifiers of processed
+messages and to skip those already seen \cite{hohpe2003eip}. The identifier
+and the effect of the message must be written atomically, and since
+identifiers cannot be kept forever, the protection lasts only as long as they
+are kept.
+
+\section{Transactional Outbox and Inbox}
+\label{sec:obrasci}
+
+When an application stores a change in the database and publishes an event
+about it to a \term{broker}, it writes to two systems without a shared
+transaction. This is the \term{dualwrite} \cite{kleppmann2017ddia}. If the
+transaction commits first and the process then crashes, the change exists but
+nobody is told about it. If the event is published first and the transaction
+then fails, a merchant is told about a payment that never happened. Retrying
+does not help, because a process that crashed does not remember what it was
+about to publish.
+
+The \term{outbox} reduces the two writes to one
+\cite{richardson2018microservices}. The application writes the event to a table
+in the same local transaction as the change, so either both are stored or
+neither. A separate process, the relay, reads the table, publishes the events,
+and marks them as published. The relay can learn about new rows by polling the
+table, by a notification from the database, or by reading the database's
+transaction log, which is called change data capture \cite{debeziumoutbox}. If
+it crashes after publishing but before marking a row, it publishes the event
+again. The outbox thus turns a possible loss into a possible duplicate.
+
+The \term{inbox} is its counterpart on the consumer's side
+\cite{richardsonidempotent}. The consumer writes the identifier of the message
+to a table with a unique constraint, in the same transaction in which it
+applies the message's effect. A repeated message meets the existing row, so
+its effect is not applied again. Together the two patterns move an event from
+one database to another through a broker with an exactly-once effect, for as
+long as the inbox row exists.
+
+\section{Retries and Load Control}
+\label{sec:ponovni-pokusaji}
+
+A retry makes sense only for errors that can pass on their own
+(Section~\ref{sec:zahtevi}). A retry strategy sets the delay $d_n$ before the
+$n$-th retry. A fixed strategy always waits $d_0$, while \term{backoff} doubles
+the delay after every failure up to a bound $d_{\max}$:
+\begin{equation}
+  d_n = \min\left(d_{\max},\; d_0 \cdot 2^{\,n-1}\right).
+  \label{eq:backoff}
+\end{equation}
+Requests that failed together would then also be repeated together. To spread
+them, a random component called \term{jitter} is added. With full jitter the
+delay is drawn uniformly from the whole interval between zero and the value of
+Equation~\eqref{eq:backoff} \cite{brooker2015backoff}. With at most $N$
+attempts and a timeout $t$ per attempt, a delivery reaches its final state
+after at most
+\begin{equation}
+  T_{\max} = N t + \sum_{n=1}^{N-1} d_n,
+  \label{eq:terminal}
+\end{equation}
+provided processing is not interrupted. A server can also ask for a particular
+delay by sending the \texttt{Retry-After} header with a 429 or 503 response
+\cite{rfc9110,rfc6585}.
+
+Retries multiply requests exactly when the receiver is weakest. The number of
+attempts per delivery is called \term{retryamplification}, and when it keeps a
+receiver overloaded after the original cause has gone, the failure becomes
+metastable \cite{bronson2021metastable, huang2022metastable}.
+
+The sender must protect itself too. Every call needs a timeout, or an endpoint
+that never answers would hold a worker forever. Every component also needs a
+bound on the work it has in progress: when the bound is reached, it stops
+taking more, and the work waits in the queue before it. This
+\term{backpressure} keeps memory use and latency inside the component under
+control, at the price of a longer queue.
+
+\section{Throughput, Scaling, and Isolation}
+\label{sec:skalabilnost-teorija}
+
+The \term{throughput} of the system is the number of deliveries it completes per
+second. Two laws are enough to reason about it. Little's law \cite{little1961} relates the
+average number of items in a system $L$, their arrival rate $\lambda$, and the
+average time each spends in it $W$:
+\begin{equation}
+  L = \lambda W.
+  \label{eq:little}
+\end{equation}
+A \emph{slot} is one request that a worker can have in progress. A worker with $c$
+slots, each busy for a time $s$ per delivery, can therefore
+complete at most $c/s$ deliveries per second. If the endpoint answers in 40~ms,
+32 slots give at most 800 deliveries per second, whatever processor the worker
+runs on. If the endpoint needs two seconds, the same worker completes 16. When
+more work arrives than that, the queue grows, and with it the waiting time.
+
+The second law describes what happens when instances are added. Stateless
+workers scale easily, but they share a database, and beyond some point the
+shared part limits them. The Universal Scalability Law \cite{gunther2007}
+expresses this with two parameters, $\sigma$ for waiting on a shared resource
+and $\kappa$ for the cost of coordination between instances:
+\begin{equation}
+  X(N) = \frac{\lambda_1 N}{1 + \sigma (N-1) + \kappa N (N-1)},
+  \label{eq:usl}
+\end{equation}
+where $X(N)$ is the throughput of $N$ instances and $\lambda_1$ that of one.
+With $\kappa > 0$ the throughput reaches a maximum and then falls.
+
+Sharing also creates the \term{noisyneighbor}: one tenant takes so much of a
+shared resource that others suffer \cite{krebs2014isolation}. In webhook
+delivery a merchant does not even need many events for this. It is enough that
+its endpoint is slow, because a slot that waits ten seconds for one merchant
+serves nobody else in that time. There are two basic remedies. A limit on
+concurrent deliveries per merchant caps what one merchant can occupy but
+leaves slots idle when nobody else has work. The other, \term{fairscheduling}, divides the
+slots among the merchants that have work, an idea from packet networks
+\cite{demers1989}, and gives the unused share of one merchant to the others.
+
+\section{Go}
+\label{sec:go}
+
+The services are written in Go \cite{donovan2015go}, a statically typed
+language that compiles to a single executable. Its concurrency model is the
+reason it suits this task. Goroutines are lightweight threads that the
+language runtime schedules on a small number of operating system threads, so
+one process can have thousands of HTTP requests in flight while each is
+written as ordinary sequential code. Channels, modelled on communicating
+sequential processes \cite{hoare1978}, pass data and signals between
+goroutines, and the \texttt{context} package carries deadlines and
+cancellation through the whole chain of calls. The standard library provides
+the HTTP client with connection reuse and the cryptographic functions for
+signing. The main external libraries are \texttt{pgx} for PostgreSQL,
+\texttt{nats.go} for JetStream, \texttt{echo} for HTTP routing, \texttt{zap}
+for logging, and the OpenTelemetry libraries.
+
+\section{PostgreSQL}
+\label{sec:postgresql}
+
+PostgreSQL \cite{postgresdocs} stores the business data, the outbox, the inbox,
+and the delivery jobs. Using the same database as the job queue means that
+creating a job, claiming it, and recording its result are ordinary
+transactions, and that the state of every delivery can be queried with SQL.
+
+Three of its features carry the design. The first is the \texttt{SKIP LOCKED}
+option of \texttt{SELECT \ldots{} FOR UPDATE}: rows locked by another
+transaction are skipped instead of waited for, so many workers can take
+different jobs from one table \cite{postgresselect}. The second is
+\texttt{INSERT \ldots{} ON CONFLICT}, which makes checking for and writing a
+unique key a single atomic step, as the inbox needs. The third is the
+\emph{partial index}, which contains only the rows that satisfy a condition.
+An index on open jobs stays small however many finished deliveries the table
+holds, so the time of a claim does not grow with the history.
+
+A transaction must not stay open during an HTTP call, because a slow endpoint
+would then hold locks and a database connection. A worker instead marks the job
+as its own for a limited time and commits at once. Such a claim is a
+\term{lease}. If the worker crashes, the lease expires and another worker takes
+the job. A worker that was only delayed could then overwrite the newer result,
+so every write of a result checks a number that grows with each claim, called a
+\term{fencing} \cite{kleppmann2017ddia}.
+
+\section{NATS JetStream}
+\label{sec:jetstream}
+
+NATS is an open-source messaging system, and JetStream adds durable storage to
+it \cite{natsjetstream}. Messages are published to subjects and stored in a
+\emph{stream}. A \emph{durable consumer} remembers on the server which messages
+were delivered and acknowledged, and several instances of a service can share
+it, so each message goes to one of them \cite{natsconsumers}. A message that is
+not acknowledged within the time \texttt{AckWait} is delivered again, and
+\texttt{MaxAckPending} limits how many messages may be unacknowledged, which
+gives backpressure.
+
+A message published with the \texttt{Nats-Msg-Id} header is remembered for two
+minutes by default, and a repetition within that window is dropped
+\cite{natsstreams}. This covers a relay that restarts quickly. It does not
+cover a longer outage, nor a message delivered again to the consumer, which is
+why the inbox is still needed.
+
+\section{Docker, Kubernetes, and Cloud Infrastructure}
+\label{sec:docker}
+
+Every service runs in a container. Docker Compose \cite{dockercompose}
+describes all of them in one definition, with a limit on CPU and memory for
+each, and starts several instances of a service with one option. The whole
+system can therefore run on one computer with only Docker and Make installed.
+
+For measurements, the same definition is spread over several virtual machines in
+the AWS cloud, created with OpenTofu and configured with Ansible, so that
+the load generator and the receivers do not take processor time from the system
+under test. The system can also run on Kubernetes, which keeps a declared
+number of replicas of each service running on a cluster of machines and
+replaces those that fail \cite{k8sdeployment}. The k3s distribution
+\cite{k3sdocs} and a Helm chart \cite{helmdocs} are used for this.
+
+\section{Observability}
+\label{sec:obzervabilnost-alati}
+
+The services emit metrics, structured logs, and traces through OpenTelemetry
+\cite{opentelemetry}, an open standard and a set of libraries. A collector
+receives the data and forwards it to VictoriaMetrics \cite{victoriametrics},
+VictoriaLogs, and VictoriaTraces, and Grafana displays it. A \term{trace}
+follows one event through all services as a tree of timed operations. For this
+to work across a queue, the identifier of the trace has to travel with the
+data: the W3C \texttt{traceparent} header \cite{w3ctracecontext} is stored in
+the outbox row, in the message headers, and in the delivery job.
+
+\section{Load Generation}
+\label{sec:k6}
+
+Load is generated with k6 \cite{k6arrivalrate} in an \emph{open model}: new
+iterations start at a set rate whether or not earlier ones have finished, as
+independent customers would. In a closed model, where a new request waits for
+the previous response, a slow system would receive less load and hide its own
+slowness \cite{schroeder2006}. If k6 cannot keep the set rate, it counts the
+iterations it dropped, so a result shows whether the intended load was really
+applied.

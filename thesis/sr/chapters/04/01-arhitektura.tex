@@ -1,0 +1,155 @@
+\section{Arhitektura}
+\label{sec:arhitektura}
+
+\subsection{Komponente}
+\label{sec:komponente}
+
+Arhitektura je prikazana na slici~\ref{fig:arhitektura}. Događaj prolazi kroz
+četiri servisa, a između svaka dva čeka u trajnom skladištu: u izlaznom redu, u
+posredniku i u tabeli poslova isporuke. Svaki servis zato može da stane i da se
+ponovo pokrene bez gubitka posla, i svaki može neko vreme da zaostaje, a da ne
+uspori onaj ispred sebe.
+
+\begin{figure}[ht]
+  \centering
+  \diagram[0.9\linewidth]{architecture}
+  \caption{Arhitektura sistema za isporuku webhook obaveštenja}
+  \label{fig:arhitektura}
+\end{figure}
+
+\begin{description}
+  \item[Commerce API.] HTTP servis preko koga trgovci registruju krajnje tačke i
+    preko koga se porudžbine prave i menjaju. Svaku promenu porudžbine i njen
+    događaj upisuje u jednoj transakciji. Odgovor vraća čim se transakcija potvrdi,
+    nezavisno od objavljivanja događaja i isporuke.
+  \item[Prenosilac izlaznog reda.] Čita potvrđene događaje iz izlaznog reda,
+    objavljuje ih posredniku i označava kao objavljene.
+  \item[NATS JetStream.] Čuva događaje u toku \texttt{EVENTS} i predaje ih
+    dispečeru. Subjekat poruke ima oblik
+    \texttt{events.\allowbreak<trgovac>.\allowbreak<tip>}.
+  \item[Dispečer.] Čita događaje iz posrednika, pronalazi pretplaćene krajnje
+    tačke i u jednoj transakciji beleži događaj i po jedan posao isporuke za
+    svaku od njih. Zatim potvrđuje poruku. Slanje HTTP zahteva prepušta radnicima.
+  \item[Radnici za isporuku.] Preuzimaju dospele poslove, odnosno one za koje je došlo
+    vreme sledećeg pokušaja, šalju HTTP zahteve,
+    beleže ishode i zakazuju ponovne pokušaje. Broj instanci je podesiv, a sve
+    instance opslužuju sve trgovce.
+\end{description}
+
+U eksperimentima simulator trgovaca oponaša ponašanje njihovih krajnjih tačaka, dok
+alati za nadzor prikupljaju metrike, logove i tragove izvršavanja.
+
+Kako se delovi uklapaju vidi se na putu jednog plaćanja. API menja stanje
+porudžbine u \texttt{paid}, upisuje događaj \texttt{payment.completed} u izlazni
+red, potvrđuje transakciju i odgovara. U roku od približno desetine sekunde
+prenosilac objavljuje događaj. Dispečer ga prima, nalazi dve krajnje tačke
+trgovca pretplaćene na taj tip i beleži dva posla. Jedan radnik preuzima prvi
+posao i dobija odgovor 200, pa je ta isporuka završena. Druga krajnja tačka
+vraća 503, pa se njen posao zakazuje za ponovni pokušaj približno sekundu
+kasnije, nezavisno od prvog.
+
+\subsection{Model podataka}
+\label{sec:model-podataka}
+
+Podaci su podeljeni u dve šeme baze PostgreSQL (tabela~\ref{tab:tabele}). Šema
+\texttt{commerce} sadrži poslovni domen i izlazni red, koji mora da bude tu jer
+se upisuje u istoj transakciji kao i porudžbina. Šema \texttt{webhooks} sadrži
+sve što se tiče isporuke. Nijedna strana ne menja tabele druge, a jedina veza je
+strani ključ od krajnje tačke ka njenom trgovcu. U prototipu su obe šeme u
+jednoj bazi, ali podela omogućava da se kasnije razdvoje.
+
+\begin{table}[ht]
+  \centering
+  \caption{Tabele u bazi podataka}
+  \label{tab:tabele}
+  \begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Šema & Tabela & Sadržaj \\
+    \midrule
+    \texttt{commerce} & \texttt{merchants}, \texttt{orders} & trgovci i porudžbine sa
+      stanjem i verzijom \\
+    \texttt{commerce} & \texttt{outbox} & događaji koji čekaju objavljivanje \\
+    \addlinespace
+    \texttt{webhooks} & \texttt{endpoints}, \texttt{event\_subscriptions} & adrese krajnjih
+      tačaka, ključevi za potpisivanje i tipovi događaja na koje su pretplaćene \\
+    \texttt{webhooks} & \texttt{events} & događaji koje je dispečer primio \\
+    \texttt{webhooks} & \texttt{inbox} & identifikatori obrađenih poruka \\
+    \texttt{webhooks} & \texttt{deliveries} & po jedan red za događaj i krajnju tačku:
+      isporuka i njen posao \\
+    \texttt{webhooks} & \texttt{delivery\_attempts} & svaki zabeležen HTTP pokušaj sa
+      vremenom, trajanjem, statusnim kodom i početkom odgovora \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Isporuka je istovremeno i posao kojim se ona izvršava. Zasebna tabela poslova
+zahtevala bi usklađivanje dva zapisa o istoj isporuci. Ograničenje jedinstvenosti nad \texttt{(event\_id, endpoint\_id)}
+onemogućava da se ista obaveza napravi dva puta.
+
+\subsection{Zašto i posrednik i tabela poslova}
+\label{sec:odluke}
+
+Najvažnija odluka je kako događaj postaje niz isporuka sa ponovnim pokušajima.
+Razmotrena su tri rešenja, upoređena u tabeli~\ref{tab:opcije}.
+
+\begin{table}[ht]
+  \centering
+  \caption{Mogućnosti za isporuku i ponovne pokušaje}
+  \label{tab:opcije}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}
+      >{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Mogućnost & Prednosti & Nedostaci \\
+    \midrule
+    A. Ponovni pokušaji u posredniku &
+      malo komponenti; ponovna isporuka već postoji &
+      posrednik ne zna za krajnje tačke, pa se ograničenja po trgovcu teško
+      izražavaju; nema pretražive istorije ni ručnog ponavljanja \\
+    \addlinespace
+    B. Isporuka direktno iz izlaznog reda &
+      najjednostavnije; jedno skladište &
+      opterećenje isporuke pada na poslovne tabele; nijedan drugi servis ne može
+      da prima događaje \\
+    \addlinespace
+    C. Posrednik za događaje, tabela poslova za isporuke (\textbf{izabrano}) &
+      domeni su razdvojeni; raspoređivanje po krajnjoj tački, istorija,
+      ponavljanje i izolacija obični su upiti &
+      jedan korak više, a PostgreSQL postaje red isporuke i verovatna granica
+      skaliranja \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Mogućnost~C izabrana je jer dva reda imaju različite zadatke. Posrednik svaki
+događaj prenosi jednom, brzo, i to svakom servisu kome je potreban. Tabela
+poslova čuva svaku isporuku dok traju njeni ponovni pokušaji, što mogu biti
+minuti, i mora da odgovori na pitanja kao što su „koji poslovi ovog trgovca su
+dospeli“ i „koliko ih je u toku“. Ovakvo rešenje zahteva više upisa u PostgreSQL po
+isporuci. Jedan od ciljeva evaluacije jeste da se utvrdi u kojoj meri ti upisi
+ograničavaju propusnost sistema.
+
+\subsection{Kako dizajn omogućava visoku propusnost}
+\label{sec:dizajn-propusnosti}
+
+Četiri pravila, primenjena u svakoj komponenti, održavaju tok obrade brzim:
+
+\begin{enumerate}
+  \item \textbf{Nijedna transakcija nije otvorena tokom HTTP poziva.} Veze ka
+    bazi koriste se samo za kratke upise, pa je radniku sa 32 zahteva u toku
+    dovoljno deset veza.
+  \item \textbf{Posao se uzima u paketima gde god je to moguće.} Prenosilac po
+    krugu objavljuje do 100 događaja, a radnik jednom naredbom preuzima onoliko
+    poslova koliko ima slobodnih mesta.
+  \item \textbf{Radnici ne čekaju jedni druge.} Preskaču redove koje su drugi
+    zaključali i ne dele nikakvo stanje osim tabele poslova, pa se kapacitet
+    dodaje pokretanjem novih.
+  \item \textbf{Svaki servis ograničava broj istovremenih zahteva, otvorenih veza i
+    nepotvrđenih poruka.} Poslovi koji premašuju raspoloživi kapacitet čekaju u
+    trajnim redovima.
+\end{enumerate}
+
+Prema Litlovom zakonu (odeljak~\ref{sec:skalabilnost-teorija}), kapacitet radnika
+jednak je ukupnom broju mesta podeljenom vremenom tokom kog isporuka zauzima
+jedno mesto. Mesta su gorutine, koje su jeftine, pa je njihov broj podešavanje, a
+ne svojstvo hardvera. Dizajn je zato zamišljen tako da ga najpre ograničava
+konfiguracija, a tek zatim baza podataka.

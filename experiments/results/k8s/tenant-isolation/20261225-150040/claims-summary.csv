@@ -1,0 +1,5 @@
+scenario,mode,workers,merchants,n,claim_p95_ms_median,claim_p95_ms_min,claim_p95_ms_max,claims_median,claims_min,claims_max,claim_p95_raw_ms_median,claim_p95_raw_ms_min,claim_p95_raw_ms_max,lock_wait_sessions_median,lock_wait_sessions_min,lock_wait_sessions_max
+slow,concurrency,1,16,3,6.57,6.425,6.726,1494.0,1482.0,1497.0,5.788,5.754,5.808,0.0,0.0,0.0
+slow,fair,1,16,3,7.203,7.079,7.609,887.0,882.0,896.0,5.809,5.781,5.83,0.0,0.0,0.0
+volume,concurrency,1,16,3,30.119,29.751,30.224,3859.0,3778.0,3909.0,21.409,21.328,23.906,0.0,0.0,0.0
+volume,fair,1,16,3,16.089,15.725,16.147,6326.0,6306.0,6340.0,11.971,11.438,11.973,0.0,0.0,0.0

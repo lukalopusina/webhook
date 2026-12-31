@@ -1,0 +1,233 @@
+\chapter{Tehnologije i tehnike}
+\label{ch:tehnologije}
+
+Ovo poglavlje uvodi pojmove i alate korišćene u rešenju, samo u meri potrebnoj
+za praćenje poglavlja~\ref{ch:resenje}. Prva četiri odeljka govore o tehnikama,
+a ostali o tehnologijama.
+
+\section{Otkazi i semantika isporuke}
+\label{sec:distribuirani}
+
+Distribuirani sistem može da otkaže delimično: jedan proces ili jedna mrežna
+veza stane, a ostali nastave da rade. Pošiljalac koji ne dobije odgovor ne može
+da razlikuje da li je zahtev izgubljen, da li je primalac pao pre ili posle
+obrade, da li je izgubljen odgovor ili je primalac samo spor. To nije mana
+određene implementacije. Akkoyunlu, Ekanadham i Huber \cite{akkoyunlu1975}
+pokazali su da dve strane koje komuniciraju kanalom koji može da izgubi poruke
+ne mogu pouzdano da se slože o tome da li je radnja izvršena.
+
+Šta sistem radi u toj situaciji opisuje njegova semantika isporuke, a ona sledi
+iz trenutka u kome potrošač potvrđuje poruku. Ako je potvrdi pre obrade, pad
+između ta dva koraka gubi poruku: \term{atmostonce}. Ako je potvrdi posle
+obrade, posle pada poruka stiže ponovo: isporuka najmanje jednom. Druga
+mogućnost svaki otkaz pretvara u moguće ponavljanje, pa obrada mora da podnese
+ponavljanja. Uobičajen način je da se pamte identifikatori obrađenih poruka i
+da se već viđene preskaču \cite{hohpe2003eip}. Identifikator i efekat poruke
+moraju da se upišu atomično, a pošto se identifikatori ne mogu čuvati zauvek,
+zaštita traje samo dok se oni čuvaju.
+
+\section{Transakcioni izlazni i ulazni red}
+\label{sec:obrasci}
+
+Aplikacija koja čuva promenu u bazi podataka i objavljuje odgovarajući događaj preko
+posrednika poruka (engl.~message broker) obavlja dva upisa bez zajedničke transakcije. To je \term{dualwrite} \cite{kleppmann2017ddia}. Ako se transakcija
+prvo potvrdi, a proces zatim padne, promena postoji, ali niko o njoj nije
+obavešten. Ako se događaj prvo objavi, a transakcija zatim ne uspe, trgovac je
+obavešten o plaćanju koje se nikada nije desilo. Nakon ponovnog pokretanja proces nema
+evidenciju događaja koje tek treba da objavi.
+
+Obrazac \term{outbox} svodi dva upisa na jedan
+\cite{richardson2018microservices}. Aplikacija upisuje događaj u tabelu u istoj
+lokalnoj transakciji kao i promenu, pa su sačuvani ili oboje ili nijedno. Zaseban
+proces, prenosilac (engl.~relay), čita tabelu, objavljuje događaje i označava ih kao
+objavljene. Prenosilac o novim zapisima može da sazna periodičnim proveravanjem tabele,
+obaveštenjem iz baze ili čitanjem dnevnika transakcija baze, što se naziva
+praćenje promena podataka (engl.~change data capture) \cite{debeziumoutbox}. Ako padne posle objavljivanja, a
+pre označavanja zapisa, objaviće događaj ponovo. Izlazni red tako mogući gubitak
+pretvara u mogući duplikat.
+
+Obrazac \term{inbox} njegov je par na strani potrošača
+\cite{richardsonidempotent}. Potrošač upisuje identifikator poruke u tabelu sa
+ograničenjem jedinstvenosti, u istoj transakciji u kojoj primenjuje efekat
+poruke. Ponovljena poruka nailazi na postojeći zapis, pa se njen efekat ne
+primenjuje ponovo. Zajedno, ova dva obrasca prenose događaj iz jedne baze u
+drugu preko posrednika sa efektom tačno jednom, sve dok zapis u ulaznom redu
+postoji.
+
+\section{Ponovni pokušaji i kontrola opterećenja}
+\label{sec:ponovni-pokusaji}
+
+Ponovni pokušaj ima smisla samo za greške koje mogu da prođu same od sebe
+(odeljak~\ref{sec:zahtevi}). Strategija određuje odlaganje $d_n$ pre $n$-tog
+ponovnog pokušaja. Fiksna strategija uvek čeka $d_0$, a \term{backoff}
+udvostručuje odlaganje posle svakog neuspeha, do granice $d_{\max}$:
+\begin{equation}
+  d_n = \min\left(d_{\max},\; d_0 \cdot 2^{\,n-1}\right).
+  \label{eq:backoff}
+\end{equation}
+Ako više zahteva istovremeno ne uspe, isti raspored ponovnih pokušaja može izazvati
+novi skok opterećenja. Da bi se zahtevi razmakli, dodaje se slučajna komponenta koja se naziva \term{jitter}. Kod punog
+nasumičnog odstupanja odlaganje se bira ravnomerno iz celog intervala od nule do
+vrednosti iz izraza~\eqref{eq:backoff} \cite{brooker2015backoff}. Sa najviše $N$
+pokušaja i vremenskim ograničenjem $t$ po pokušaju, isporuka dostiže konačno
+stanje najkasnije posle
+\begin{equation}
+  T_{\max} = N t + \sum_{n=1}^{N-1} d_n,
+  \label{eq:terminal}
+\end{equation}
+pod uslovom da obrada nije prekinuta. Server može i sam da zatraži određeno
+odlaganje, zaglavljem \texttt{Retry-After} uz odgovor 429 ili 503
+\cite{rfc9110,rfc6585}.
+
+Ponovni pokušaji povećavaju broj zahteva upravo onda kada je primalac već
+preopterećen ili u kvaru. Pojava da jedna isporuka zbog njih proizvede više
+zahteva naziva se \term{retryamplification}. Ti dodatni zahtevi mogu da održavaju
+primaoca preopterećenim i nakon što prvobitni uzrok nestane. Otkaz koji na taj
+način održava sam sebe naziva se metastabilan otkaz (engl.~metastable failure)
+\cite{bronson2021metastable, huang2022metastable}.
+
+Pošiljalac ograničava trajanje svakog zahteva kako izostanak odgovora ne bi trajno
+zauzeo raspoloživi kapacitet. Svaka
+komponenta mora imati i granicu za posao koji je u toku: kada je dostigne,
+prestaje da preuzima novi, a posao čeka u redu ispred nje. Ovaj
+\term{backpressure} drži pod kontrolom memoriju i latenciju unutar komponente,
+po cenu dužeg reda.
+
+\section{Propusnost, skaliranje i izolacija}
+\label{sec:skalabilnost-teorija}
+
+Za sistem isporuke \term{throughput} je broj isporuka završenih u sekundi. Za
+razmišljanje o njoj dovoljna su dva zakona. Litlov zakon \cite{little1961}
+povezuje prosečan broj stavki u sistemu $L$, brzinu njihovog dolaska $\lambda$ i
+prosečno vreme koje svaka u njemu provede $W$:
+\begin{equation}
+  L = \lambda W.
+  \label{eq:little}
+\end{equation}
+\emph{Mesto} je jedan zahtev koji radnik može da ima u toku. Radnik sa $c$ mesta, od
+kojih je svako zauzeto vreme $s$ po isporuci, može zato
+da završi najviše $c/s$ isporuka u sekundi. Ako krajnja tačka odgovara za 40~ms,
+32 mesta daju najviše 800 isporuka u sekundi, bez obzira na procesor na kome
+radnik radi. Ako su krajnjoj tački potrebne dve sekunde, isti radnik završi 16.
+Kada stiže više posla od toga, red raste, a sa njim i vreme čekanja.
+
+Drugi zakon opisuje šta se dešava kada se dodaju instance. Radnici bez stanja
+lako se skaliraju, ali dele bazu podataka, pa ih posle neke tačke ograničava
+zajednički deo. Univerzalni zakon skalabilnosti \cite{gunther2007} to izražava
+pomoću dva parametra, $\sigma$ za čekanje na deljeni resurs i $\kappa$ za cenu
+usklađivanja između instanci:
+\begin{equation}
+  X(N) = \frac{\lambda_1 N}{1 + \sigma (N-1) + \kappa N (N-1)},
+  \label{eq:usl}
+\end{equation}
+gde je $X(N)$ propusnost $N$ instanci, a $\lambda_1$ propusnost jedne. Za
+$\kappa > 0$ propusnost dostiže maksimum i zatim opada.
+
+Kada više korisnika deli resurse, jedan od njih može zauzeti toliki deo kapaciteta da
+se performanse za ostale znatno pogoršaju. Ova pojava poznata je kao problem bučnog
+suseda (engl.~noisy neighbour) \cite{krebs2014isolation}. Kod
+isporuke webhook obaveštenja trgovcu za to nije potrebno ni mnogo događaja.
+Dovoljno je da njegova krajnja tačka bude spora, jer mesto koje deset sekundi
+čeka jednog trgovca za to vreme ne opslužuje nikog drugog. Postoje dva osnovna
+rešenja. Ograničenje broja istovremenih isporuka po trgovcu određuje koliko
+jedan trgovac može da zauzme, ali ostavlja mesta prazna kada niko drugi nema
+posla. Drugo, \term{fairscheduling}, deli mesta među trgovcima koji imaju posla, što je
+ideja iz paketskih mreža \cite{demers1989}, i neiskorišćen deo jednog trgovca
+daje ostalima.
+
+\section{Go}
+\label{sec:go}
+
+Servisi su napisani u jeziku Go \cite{donovan2015go}, statički tipiziranom
+jeziku koji se prevodi u jednu izvršnu datoteku. Izabran je zbog svog modela
+konkurentnosti. Gorutine su lake niti koje izvršno okruženje
+jezika raspoređuje na mali broj niti operativnog sistema, pa jedan proces može
+da ima hiljade HTTP zahteva u toku, a da je svaki napisan kao običan sekvencijalan
+kod. Kanali, zasnovani na modelu komunikacije sekvencijalnih procesa
+\cite{hoare1978}, prenose podatke i signale između gorutina, a paket
+\texttt{context} prenosi rokove i otkazivanje kroz ceo lanac poziva. Standardna
+biblioteka sadrži HTTP klijent koji ponovo koristi veze i kriptografske funkcije
+za potpisivanje. Glavne spoljne biblioteke su \texttt{pgx} za PostgreSQL,
+\texttt{nats.go} za JetStream, \texttt{echo} za HTTP rute, \texttt{zap} za
+logove i biblioteke OpenTelemetry.
+
+\section{PostgreSQL}
+\label{sec:postgresql}
+
+PostgreSQL \cite{postgresdocs} čuva poslovne podatke, izlazni red, ulazni red i
+poslove isporuke. Kada ista baza služi i kao red poslova, kreiranje posla,
+njegovo preuzimanje i upis rezultata obične su transakcije, a stanje svake
+isporuke može da se dobije SQL upitom.
+
+Dizajn se oslanja na tri njene mogućnosti. Prva je opcija \texttt{SKIP LOCKED}
+naredbe \texttt{SELECT \ldots{} FOR UPDATE}: redovi koje je zaključala druga
+transakcija preskaču se umesto da se čekaju, pa mnogo radnika može da uzima
+različite poslove iz iste tabele \cite{postgresselect}. Druga je
+\texttt{INSERT \ldots{} ON CONFLICT}, koja proveru i upis jedinstvenog ključa
+spaja u jedan atomičan korak, što je ulaznom redu potrebno. Treća je
+\emph{parcijalni indeks}, koji sadrži samo redove koji ispunjavaju uslov. Indeks
+nad otvorenim poslovima ostaje mali bez obzira na to koliko završenih isporuka
+tabela sadrži, pa trajanje preuzimanja ne raste sa istorijom.
+
+Otvorena transakcija tokom HTTP poziva zadržala bi zaključane redove i vezu sa bazom
+sve do prijema odgovora. Radnik zato preuzima posao na ograničeno vreme, uz
+\term{lease}, i odmah potvrđuje transakciju. Ako radnik padne, zakup ističe i posao preuzima drugi radnik.
+Radnik koji je samo kasnio mogao bi tada da prepiše noviji rezultat, pa svaki
+upis rezultata proverava broj koji raste sa svakim preuzimanjem, takozvani
+\emph{fencing token} \cite{kleppmann2017ddia}.
+
+\section{NATS JetStream}
+\label{sec:jetstream}
+
+NATS je sistem za razmenu poruka otvorenog koda, a JetStream mu dodaje trajno
+skladište \cite{natsjetstream}. Poruke se objavljuju na subjekte (engl.~subjects) i čuvaju u
+\emph{toku} (engl.~stream). \emph{Trajni potrošač} (engl.~durable consumer) na serveru pamti koje su poruke isporučene i
+potvrđene, a može ga deliti više instanci servisa, tako da svaka poruka ide
+jednoj od njih \cite{natsconsumers}. Poruka koja nije potvrđena u vremenu
+\texttt{AckWait} isporučuje se ponovo, a \texttt{MaxAckPending} ograničava
+koliko poruka može biti nepotvrđeno, čime se ostvaruje povratni pritisak.
+
+Poruka objavljena sa zaglavljem \texttt{Nats-Msg-Id} pamti se podrazumevano dva
+minuta, a ponavljanje u tom prozoru se odbacuje \cite{natsstreams}. To pokriva
+prenosioca koji se brzo ponovo pokrene. Ne pokriva duži prekid, kao ni poruku
+koja se potrošaču isporučuje ponovo, zbog čega je ulazni red i dalje potreban.
+
+\section{Docker, Kubernetes i infrastruktura u oblaku}
+\label{sec:docker}
+
+Svaki servis radi u kontejneru. Docker Compose \cite{dockercompose} opisuje sve
+servise u jednoj definiciji, sa ograničenjem procesora i memorije za svaki, i
+jednom opcijom pokreće više instanci servisa. Ceo sistem zato može da radi na
+jednom računaru na kome su instalirani samo Docker i Make.
+
+Za merenja se ista definicija raspoređuje na više virtuelnih mašina u oblaku
+AWS, koje se prave alatom OpenTofu i podešavaju alatom Ansible, tako
+da generator opterećenja i primaoci ne oduzimaju procesorsko vreme sistemu koji
+se ispituje. Sistem može da radi i na platformi Kubernetes, koja na klasteru
+računara održava zadat broj replika svakog servisa i zamenjuje one koje otkažu
+\cite{k8sdeployment}. Za to se koriste k3s, laka distribucija sistema
+Kubernetes \cite{k3sdocs}, i Helm, alat koji sve servise sistema postavlja na
+klaster kao jedan paket (engl.~chart) \cite{helmdocs}.
+
+\section{Obzervabilnost}
+\label{sec:obzervabilnost-alati}
+
+Servisi šalju metrike, strukturirane logove (zapise o radu servisa) i tragove preko sistema OpenTelemetry
+\cite{opentelemetry}, otvorenog standarda i skupa biblioteka. Kolektor prima
+podatke i prosleđuje ih sistemima VictoriaMetrics \cite{victoriametrics},
+VictoriaLogs i VictoriaTraces, a Grafana ih prikazuje. Jedan \term{trace} prati
+jedan događaj kroz sve servise kao stablo operacija sa trajanjem. Da bi to
+radilo preko reda, identifikator traga mora da putuje sa podacima: zaglavlje
+\texttt{traceparent} standarda W3C \cite{w3ctracecontext} čuva se u zapisu
+izlaznog reda, u zaglavljima poruke i u poslu isporuke.
+
+\section{Generisanje opterećenja}
+\label{sec:k6}
+
+Opterećenje pravi alat k6 \cite{k6arrivalrate} po \emph{otvorenom modelu}: nove
+iteracije počinju zadatom brzinom bez obzira na to da li su ranije završene, kao
+što bi radili nezavisni kupci. U zatvorenom modelu sledeći zahtev čeka odgovor na
+prethodni, pa se sa porastom latencije smanjuje i opterećenje. To može prikriti pad
+performansi \cite{schroeder2006}. Ako k6 ne može da održi zadatu brzinu,
+broji iteracije koje je odbacio, pa se iz rezultata vidi da li je nameravano
+opterećenje zaista primenjeno.

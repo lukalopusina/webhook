@@ -1,0 +1,31 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\newcommand{\thesislang}{en}
+\input{../common/preamble}
+
+\begin{document}
+
+% --- Front matter -------------------------------------------------------------
+\input{../common/titlepage}
+
+\input{chapters/00-abstract}
+
+\frontlist{\contentsname}{{\setstretch{0.96}\tableofcontents}}
+\frontlist{\listfigurename}{\listoffigures}
+\frontlist{\listtablename}{\listoftables}
+\frontlist{\lstlistlistingname}{\lstlistoflistings}
+\frontlist{\abbreviationsname}{\printabbreviations}
+
+% --- Main text ------------------------------------------------------------------
+\input{chapters/01-introduction}
+\input{chapters/02-problem-definition}
+\input{chapters/03-technologies-and-techniques}
+\input{chapters/04-solution}
+\input{chapters/05-conclusion}
+
+% --- Back matter ------------------------------------------------------------------
+\printbibliography[heading=bibintoc,title={References}]
+
+\appendix
+\input{chapters/07-appendices}
+
+\end{document}

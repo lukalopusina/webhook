@@ -1,0 +1,113 @@
+\section{Implementacija, testiranje i postavljanje}
+\label{sec:implementacija}
+
+\subsection{Struktura koda}
+\label{sec:struktura-koda}
+
+Sistem je napisan u jeziku Go. Svaki
+servis je mali program u direktorijumu \texttt{services/}, a ono što dele nalazi se
+u direktorijumu \texttt{platform/}: pristup bazi podataka i posredniku, format
+događaja, potpisivanje, pravila ponavljanja, pravila izolacije i telemetrija.
+Najvažnije odluke, poput dužine odlaganja ili podele mesta među trgovcima, jesu
+funkcije bez pristupa bazi i mreži. Mogu se čitati i testirati zasebno.
+
+Svi programi pakuju se zajedno u jednu Docker sliku (engl.~Docker image), paket iz
+kog se pokreću kontejneri. Svaki kontejner samo bira koji će program pokrenuti, pa
+su svi servisi uvek iste verzije.
+
+Podešavanja se zadaju promenljivama okruženja. Servis ih pri pokretanju sve
+pročita i proveri, a ako neko nije ispravno, zaustavlja se i navodi grešku. Neke
+provere odnose se na kombinacije: radnik se ne pokreće ako se isporuke čuvaju
+kraće od zapisa ulaznog reda, a upisuje upozorenje u log ako zakup nije duži od
+vremenskog ograničenja zahteva, jer bi i jedno i drugo oslabilo neku garanciju
+sistema.
+
+\subsection{Petlja radnika}
+\label{sec:petlja-radnika}
+
+\begin{unbroken}
+Listing~\ref{lst:petlja} prikazuje glavnu petlju radnika. Kanal \texttt{slots}
+sadrži po jedan element za svako slobodno mesto. Petlja od baze traži onoliko poslova
+koliko ima elemenata, za svaki posao uzima jedan i pokreće gorutinu koja ga
+vraća kada se pokušaj završi. Broj zahteva u toku zato nikada ne može da premaši
+podešenu vrednost, a nijedan posao ne preuzima se pre nego što za njega ima mesta.
+\end{unbroken}
+
+\begin{lstlisting}[language=Go,float=htbp,texcl=true,caption={Glavna petlja radnika (skraćeno)},label={lst:petlja}]
+for ctx.Err() == nil {
+    free := len(slots)
+    if free == 0 {
+        select {
+        case <-ctx.Done():
+        case <-freed: // neki pokušaj je završen
+        }
+        continue
+    }
+    jobs, err := w.claim(ctx, free)
+    if err != nil {
+        sleep(ctx, errorPause)
+        continue
+    }
+    for _, j := range jobs {
+        <-slots
+        wg.Go(func() {
+            w.process(j)
+            slots <- struct{}{}
+            // buđenje petlje ako čeka (izostavljeno)
+        })
+    }
+    if len(jobs) < free {
+        sleep(ctx, w.PollInterval) // red je trenutno prazan
+    }
+}
+\end{lstlisting}
+
+Dok je red pun, radnik ne čeka između preuzimanja: čim se mesto oslobodi, preuzima
+ponovo. Pauza od 100~ms važi samo kada je posla bilo manje nego slobodnih mesta.
+Pri malom opterećenju isporuka zato čeka do 100~ms na sledeće preuzimanje, a pri
+velikom ta pauza nestaje.
+
+Kada se od radnika zatraži da stane, \texttt{ctx} se otkazuje i petlja se završava,
+ali se pokušaji u toku ne prekidaju. Radnik ih sačeka, upiše njihove rezultate i
+tek onda završava rad. Obično ponovno pokretanje ili nova verzija zato ne prave
+duplikate; može ih napraviti samo pad.
+
+\subsection{Testiranje}
+\label{sec:testiranje}
+
+Sistem se testira na tri nivoa:
+
+\begin{itemize}
+  \item \textbf{Jedinični testovi} pokrivaju pravila: odlaganja i izbor grešaka
+    koje se ponavljaju, podelu mesta među trgovcima, ograničenje pri oporavku,
+    proveru potpisa na poznatom primeru, odbijanje privatnih adresa, pristup API-ju
+    i alat koji broji gubitke.
+  \item \textbf{Integracioni test sa bazom PostgreSQL} proverava mehanizam
+    \emph{fencing token}, čije ponašanje zavisi od same baze. Test napravi
+    jedan posao, pusti da mu zakup istekne, da ga preuzme drugi radnik, a zatim
+    proverava šta se dešava sa zakasnelim rezultatom prvog u pet slučajeva, među
+    kojima su zakasneli neuspeh, zakasneli uspeh i uspeh pokušaja započetog pre
+    nego što je isporuka ručno ponovljena.
+  \item \interlinepenalty=10000\relax
+    \textbf{Testovi celog sistema} pod opterećenjem i uz namerno izazvane otkaze
+    opisani su u ostatku poglavlja. Za njih se svakom servisu može zadati da padne
+    na tačno određenom mestu u kodu, na primer pošto je zahtev poslat, a pre nego
+    što je rezultat upisan. Nasumično gašenje pogodilo bi takav trenutak samo
+    slučajno.
+\end{itemize}
+
+\subsection{Postavljanje}
+\label{sec:postavljanje}
+
+\begin{unbroken}
+Ista Docker slika radi u tri okruženja. Na računaru programera jedna komanda pokreće ceo
+sistem pomoću alata Docker Compose, zajedno sa alatima za nadzor i simulatorom
+trgovaca. U oblaku se ista definicija deli na šest virtuelnih mašina, koje se prave
+alatom OpenTofu, podešavaju alatom Ansible i uklanjaju kada su merenja gotova. Na
+Kubernetesu Helm paket pokreće servise na tri mašine, a radnici se ravnomerno
+raspoređuju na njih.
+\end{unbroken}
+
+Izmene šeme baze podataka su numerisane SQL datoteke, koje pre pokretanja servisa
+primenjuje poseban program. Svaka od dve šeme ima svoj niz izmena, pa se mogu
+menjati nezavisno.

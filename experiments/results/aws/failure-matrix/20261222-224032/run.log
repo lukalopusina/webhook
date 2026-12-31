@@ -1,0 +1,1744 @@
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-46c6eb730258 Creating 
+ Container webhook-platform-k6-run-46c6eb730258 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.48ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.18ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2402    40.026926/s
+    checks_succeeded...: 100.00% 2402 out of 2402
+    checks_failed......: 0.00%   0 out of 2402
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.23ms min=1.62ms med=2.2ms  p(90)=2.53ms p(95)=2.72ms p(99)=3.35ms max=6.11ms
+      { expected_response:true }...: avg=2.23ms min=1.62ms med=2.2ms  p(90)=2.53ms p(95)=2.72ms p(99)=3.35ms max=6.11ms
+      { name:create order }........: avg=2.4ms  min=1.98ms med=2.35ms p(90)=2.6ms  p(95)=2.83ms p(99)=3.48ms max=6.11ms
+      { name:pay order }...........: avg=2.07ms min=1.62ms med=2.01ms p(90)=2.23ms p(95)=2.54ms p(99)=3.18ms max=3.59ms
+    http_req_failed................: 0.00%  0 out of 2403
+    http_reqs......................: 2403   40.04359/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.73ms min=3.94ms med=4.62ms p(90)=5.2ms  p(95)=5.53ms p(99)=6.05ms max=9.48ms
+    iterations.....................: 1201   20.013463/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-cfc59aa0de05 Creating 
+ Container webhook-platform-reconcile-run-cfc59aa0de05 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-a5ed1c418c36 Creating 
+ Container webhook-platform-k6-run-a5ed1c418c36 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.42ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.03ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2400    39.99647/s
+    checks_succeeded...: 100.00% 2400 out of 2400
+    checks_failed......: 0.00%   0 out of 2400
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.22ms min=1.77ms med=2.19ms p(90)=2.49ms p(95)=2.67ms p(99)=3.32ms max=4.78ms
+      { expected_response:true }...: avg=2.22ms min=1.77ms med=2.19ms p(90)=2.49ms p(95)=2.67ms p(99)=3.32ms max=4.78ms
+      { name:create order }........: avg=2.37ms min=1.87ms med=2.33ms p(90)=2.54ms p(95)=2.71ms p(99)=3.42ms max=4.78ms
+      { name:pay order }...........: avg=2.08ms min=1.77ms med=2.03ms p(90)=2.23ms p(95)=2.6ms  p(99)=3.03ms max=3.49ms
+    http_req_failed................: 0.00%  0 out of 2401
+    http_reqs......................: 2401   40.013135/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.72ms min=3.99ms med=4.64ms p(90)=5.16ms p(95)=5.48ms p(99)=6.03ms max=8.85ms
+    iterations.....................: 1200   19.998235/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-174826725aee Creating 
+ Container webhook-platform-reconcile-run-174826725aee Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-af7f921839d4 Creating 
+ Container webhook-platform-k6-run-af7f921839d4 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.64ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.16ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2400    39.996397/s
+    checks_succeeded...: 100.00% 2400 out of 2400
+    checks_failed......: 0.00%   0 out of 2400
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.23ms min=1.68ms med=2.19ms p(90)=2.49ms p(95)=2.68ms p(99)=3.41ms max=6.39ms
+      { expected_response:true }...: avg=2.23ms min=1.68ms med=2.19ms p(90)=2.49ms p(95)=2.68ms p(99)=3.41ms max=6.39ms
+      { name:create order }........: avg=2.38ms min=1.97ms med=2.33ms p(90)=2.54ms p(95)=2.78ms p(99)=3.64ms max=6.39ms
+      { name:pay order }...........: avg=2.07ms min=1.68ms med=2.01ms p(90)=2.22ms p(95)=2.55ms p(99)=3.16ms max=3.89ms
+    http_req_failed................: 0.00%  0 out of 2401
+    http_reqs......................: 2401   40.013062/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.72ms min=4.1ms  med=4.61ms p(90)=5.17ms p(95)=5.5ms  p(99)=6.36ms max=10.6ms
+    iterations.....................: 1200   19.998199/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-86ccd154d9b0 Creating 
+ Container webhook-platform-reconcile-run-86ccd154d9b0 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-k6-run-9b44fbb129ce Creating 
+ Container webhook-platform-k6-run-9b44fbb129ce Created 
+time="2026-12-22T22:46:07Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders/ord_01mafyxwzbhx1b2yextvz2qben/pay\": EOF"
+time="2026-12-22T22:46:07Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:07Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:07Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:07Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:07Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders/ord_01mafyxy4w5tsd11rzdmkkktd5/pay\": EOF"
+time="2026-12-22T22:46:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders/ord_01mafyy6y3ssqr3xjvvjdw9p1d/pay\": EOF"
+time="2026-12-22T22:46:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:43Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders/ord_01mafyz04b220pg08dwcvasdra/pay\": EOF"
+time="2026-12-22T22:46:43Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:43Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:43Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:43Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:43Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:44Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": EOF"
+time="2026-12-22T22:46:44Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:44Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:44Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:44Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:44Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:46:44Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✗ 'rate>0.99' rate=98.43%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.51ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.22ms
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=1.56%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2369   39.476169/s
+    checks_succeeded...: 98.43% 2332 out of 2369
+    checks_failed......: 1.56%  37 out of 2369
+
+    ✗ status is 201
+      ↳  97% — ✓ 1168 / ✗ 33
+    ✗ status is 200
+      ↳  99% — ✓ 1164 / ✗ 4
+
+    HTTP
+    http_req_duration..............: avg=2.21ms min=0s       med=2.19ms p(90)=2.5ms  p(95)=2.71ms p(99)=3.37ms max=10.53ms
+      { expected_response:true }...: avg=2.23ms min=1.77ms   med=2.19ms p(90)=2.5ms  p(95)=2.69ms p(99)=3.34ms max=10.53ms
+      { name:create order }........: avg=2.32ms min=0s       med=2.31ms p(90)=2.55ms p(95)=2.81ms p(99)=3.51ms max=6.58ms 
+      { name:pay order }...........: avg=2.09ms min=1.77ms   med=2.02ms p(90)=2.26ms p(95)=2.64ms p(99)=3.22ms max=10.53ms
+    http_req_failed................: 1.56%  37 out of 2370
+    http_reqs......................: 2370   39.492832/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.68ms min=441.77µs med=4.65ms p(90)=5.32ms p(95)=5.61ms p(99)=6.8ms  max=13.28ms
+    iterations.....................: 1201   20.013035/s
+    vus............................: 0      min=0          max=0 
+    vus_max........................: 40     min=40         max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 30 kB/s
+    data_sent......................: 458 kB 7.6 kB/s
+
+
+
+time="2026-12-22T22:46:45Z" level=error msg="thresholds on metrics 'checks, http_req_failed' have been crossed"
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-dc1aec3b151b Creating 
+ Container webhook-platform-reconcile-run-dc1aec3b151b Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-k6-run-18e72021cee1 Creating 
+ Container webhook-platform-k6-run-18e72021cee1 Created 
+time="2026-12-22T22:47:19Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders/ord_01mafz03fns3aej6055akqh2pw/pay\": EOF"
+time="2026-12-22T22:47:19Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:47:19Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:47:19Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:47:19Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:47:19Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:47:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders/ord_01mafz19ak67smavbcckv95311/pay\": EOF"
+time="2026-12-22T22:47:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:47:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:47:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:47:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:47:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:48:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders/ord_01mafz1k9bqaatwj5dsvnk69xk/pay\": EOF"
+time="2026-12-22T22:48:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:48:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:48:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:48:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:48:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:48:12Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": EOF"
+time="2026-12-22T22:48:12Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:48:12Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:48:12Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:48:12Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:48:12Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:48:12Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:48:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": EOF"
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✗ 'rate>0.99' rate=98.90%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.43ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.2ms
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=1.09%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2379   39.642831/s
+    checks_succeeded...: 98.90% 2353 out of 2379
+    checks_failed......: 1.09%  26 out of 2379
+
+    ✗ status is 201
+      ↳  98% — ✓ 1178 / ✗ 23
+    ✗ status is 200
+      ↳  99% — ✓ 1175 / ✗ 3
+
+    HTTP
+    http_req_duration..............: avg=2.23ms min=0s       med=2.21ms p(90)=2.54ms p(95)=2.79ms p(99)=3.33ms max=6.61ms 
+      { expected_response:true }...: avg=2.25ms min=1.56ms   med=2.21ms p(90)=2.54ms p(95)=2.77ms p(99)=3.31ms max=6.61ms 
+      { name:create order }........: avg=2.37ms min=0s       med=2.34ms p(90)=2.61ms p(95)=2.84ms p(99)=3.43ms max=6.61ms 
+      { name:pay order }...........: avg=2.09ms min=1.56ms   med=2.03ms p(90)=2.24ms p(95)=2.58ms p(99)=3.2ms  max=4.55ms 
+    http_req_failed................: 1.09%  26 out of 2380
+    http_reqs......................: 2380   39.659494/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.76ms min=481.65µs med=4.69ms p(90)=5.33ms p(95)=5.62ms p(99)=6.2ms  max=10.72ms
+    iterations.....................: 1201   20.013047/s
+    vus............................: 0      min=0          max=0 
+    vus_max........................: 40     min=40         max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 30 kB/s
+    data_sent......................: 462 kB 7.7 kB/s
+
+
+
+time="2026-12-22T22:48:16Z" level=error msg="thresholds on metrics 'checks, http_req_failed' have been crossed"
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-3057c866844a Creating 
+ Container webhook-platform-reconcile-run-3057c866844a Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-k6-run-7668ef3887f4 Creating 
+ Container webhook-platform-k6-run-7668ef3887f4 Created 
+time="2026-12-22T22:49:13Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders/ord_01mafz3jm3bqteez5bps39k0pb/pay\": EOF"
+time="2026-12-22T22:49:13Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:13Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:13Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:13Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:19Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders/ord_01mafz3s2cf9cmtypgt6r9gyzk/pay\": EOF"
+time="2026-12-22T22:49:19Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:19Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:19Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:19Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:19Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:19Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:24Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders/ord_01mafz3y06x5chknqt006p7wz8/pay\": EOF"
+time="2026-12-22T22:49:24Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:24Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:24Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:24Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:24Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:25Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:25Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdmw53yqyk7adeja4ky/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:25Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdr8pa1enzk3rrjg7v0/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:25Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdxc3xnvqjkx1fx6sap/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-22T22:49:25Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mafrckdc2pjganvtktbv0f2z/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=99.03%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.49ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.19ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.96%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2382   39.693796/s
+    checks_succeeded...: 99.03% 2359 out of 2382
+    checks_failed......: 0.96%  23 out of 2382
+
+    ✗ status is 201
+      ↳  98% — ✓ 1181 / ✗ 20
+    ✗ status is 200
+      ↳  99% — ✓ 1178 / ✗ 3
+
+    HTTP
+    http_req_duration..............: avg=2.23ms min=0s      med=2.21ms p(90)=2.52ms p(95)=2.8ms  p(99)=3.35ms max=6.2ms  
+      { expected_response:true }...: avg=2.25ms min=1.75ms  med=2.21ms p(90)=2.52ms p(95)=2.79ms p(99)=3.31ms max=6.2ms  
+      { name:create order }........: avg=2.36ms min=0s      med=2.33ms p(90)=2.57ms p(95)=2.87ms p(99)=3.49ms max=6.2ms  
+      { name:pay order }...........: avg=2.09ms min=1.75ms  med=2.03ms p(90)=2.25ms p(95)=2.62ms p(99)=3.19ms max=4.58ms 
+    http_req_failed................: 0.96%  23 out of 2383
+    http_reqs......................: 2383   39.71046/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.74ms min=431.7µs med=4.67ms p(90)=5.33ms p(95)=5.59ms p(99)=6.4ms  max=10.21ms
+    iterations.....................: 1201   20.013539/s
+    vus............................: 0      min=0          max=0 
+    vus_max........................: 40     min=40         max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 30 kB/s
+    data_sent......................: 463 kB 7.7 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-eac79a8ff676 Creating 
+ Container webhook-platform-reconcile-run-eac79a8ff676 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-a55fb0f65ccc Creating 
+ Container webhook-platform-k6-run-a55fb0f65ccc Created 
+ Container webhook-platform-nats-1 Stopping 
+ Container webhook-platform-nats-1 Stopped 
+ Container webhook-platform-nats-1 Starting 
+ Container webhook-platform-nats-1 Started 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.33ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.09ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2402    40.026411/s
+    checks_succeeded...: 100.00% 2402 out of 2402
+    checks_failed......: 0.00%   0 out of 2402
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.22ms min=1.75ms med=2.18ms p(90)=2.49ms p(95)=2.69ms p(99)=3.25ms max=6.98ms 
+      { expected_response:true }...: avg=2.22ms min=1.75ms med=2.18ms p(90)=2.49ms p(95)=2.69ms p(99)=3.25ms max=6.98ms 
+      { name:create order }........: avg=2.36ms min=1.96ms med=2.31ms p(90)=2.55ms p(95)=2.77ms p(99)=3.33ms max=6.98ms 
+      { name:pay order }...........: avg=2.08ms min=1.75ms med=2.02ms p(90)=2.23ms p(95)=2.54ms p(99)=3.09ms max=5.4ms  
+    http_req_failed................: 0.00%  0 out of 2403
+    http_reqs......................: 2403   40.043075/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.71ms min=4.14ms med=4.6ms  p(90)=5.16ms p(95)=5.53ms p(99)=6.52ms max=11.45ms
+    iterations.....................: 1201   20.013205/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-0b0cce9af5e9 Creating 
+ Container webhook-platform-reconcile-run-0b0cce9af5e9 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-37785f8d135b Creating 
+ Container webhook-platform-k6-run-37785f8d135b Created 
+ Container webhook-platform-nats-1 Stopping 
+ Container webhook-platform-nats-1 Stopped 
+ Container webhook-platform-nats-1 Starting 
+ Container webhook-platform-nats-1 Started 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.38ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.11ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2400    39.996722/s
+    checks_succeeded...: 100.00% 2400 out of 2400
+    checks_failed......: 0.00%   0 out of 2400
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.22ms min=1.75ms med=2.17ms p(90)=2.52ms p(95)=2.7ms  p(99)=3.32ms max=7.42ms 
+      { expected_response:true }...: avg=2.22ms min=1.75ms med=2.17ms p(90)=2.52ms p(95)=2.7ms  p(99)=3.32ms max=7.42ms 
+      { name:create order }........: avg=2.37ms min=1.83ms med=2.32ms p(90)=2.58ms p(95)=2.75ms p(99)=3.38ms max=7.42ms 
+      { name:pay order }...........: avg=2.07ms min=1.75ms med=2.02ms p(90)=2.22ms p(95)=2.5ms  p(99)=3.11ms max=4.64ms 
+    http_req_failed................: 0.00%  0 out of 2401
+    http_reqs......................: 2401   40.013387/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.7ms  min=4.06ms med=4.59ms p(90)=5.13ms p(95)=5.51ms p(99)=6.59ms max=11.33ms
+    iterations.....................: 1200   19.998361/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-94cb41eb9316 Creating 
+ Container webhook-platform-reconcile-run-94cb41eb9316 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-35e786a5474e Creating 
+ Container webhook-platform-k6-run-35e786a5474e Created 
+ Container webhook-platform-nats-1 Stopping 
+ Container webhook-platform-nats-1 Stopped 
+ Container webhook-platform-nats-1 Starting 
+ Container webhook-platform-nats-1 Started 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.57ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.18ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2402    40.026525/s
+    checks_succeeded...: 100.00% 2402 out of 2402
+    checks_failed......: 0.00%   0 out of 2402
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.21ms min=1.69ms med=2.16ms p(90)=2.48ms p(95)=2.76ms p(99)=3.39ms max=6.36ms 
+      { expected_response:true }...: avg=2.21ms min=1.69ms med=2.16ms p(90)=2.48ms p(95)=2.76ms p(99)=3.39ms max=6.36ms 
+      { name:create order }........: avg=2.35ms min=1.83ms med=2.29ms p(90)=2.55ms p(95)=2.85ms p(99)=3.57ms max=6.36ms 
+      { name:pay order }...........: avg=2.07ms min=1.69ms med=2.01ms p(90)=2.22ms p(95)=2.55ms p(99)=3.18ms max=6.32ms 
+    http_req_failed................: 0.00%  0 out of 2403
+    http_reqs......................: 2403   40.043189/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.68ms min=3.94ms med=4.56ms p(90)=5.1ms  p(95)=5.56ms p(99)=6.52ms max=12.91ms
+    iterations.....................: 1201   20.013262/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-0b84014d8222 Creating 
+ Container webhook-platform-reconcile-run-0b84014d8222 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-4a495eeadedf Creating 
+ Container webhook-platform-k6-run-4a495eeadedf Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.56ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.27ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2400    39.996347/s
+    checks_succeeded...: 100.00% 2400 out of 2400
+    checks_failed......: 0.00%   0 out of 2400
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.25ms min=1.72ms med=2.2ms  p(90)=2.53ms p(95)=2.78ms p(99)=3.46ms max=6.82ms 
+      { expected_response:true }...: avg=2.25ms min=1.72ms med=2.2ms  p(90)=2.53ms p(95)=2.78ms p(99)=3.46ms max=6.82ms 
+      { name:create order }........: avg=2.4ms  min=1.87ms med=2.34ms p(90)=2.6ms  p(95)=2.9ms  p(99)=3.56ms max=6.1ms  
+      { name:pay order }...........: avg=2.09ms min=1.72ms med=2.03ms p(90)=2.24ms p(95)=2.63ms p(99)=3.27ms max=6.82ms 
+    http_req_failed................: 0.00%  0 out of 2401
+    http_reqs......................: 2401   40.013012/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.77ms min=4.02ms med=4.64ms p(90)=5.22ms p(95)=5.59ms p(99)=7ms    max=11.06ms
+    iterations.....................: 1200   19.998174/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-a78e687d1d58 Creating 
+ Container webhook-platform-reconcile-run-a78e687d1d58 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-d823ad844fd0 Creating 
+ Container webhook-platform-k6-run-d823ad844fd0 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.33ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.01ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2402    40.026622/s
+    checks_succeeded...: 100.00% 2402 out of 2402
+    checks_failed......: 0.00%   0 out of 2402
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.25ms min=1.63ms med=2.22ms p(90)=2.55ms p(95)=2.76ms p(99)=3.28ms max=6.45ms 
+      { expected_response:true }...: avg=2.25ms min=1.63ms med=2.22ms p(90)=2.55ms p(95)=2.76ms p(99)=3.28ms max=6.45ms 
+      { name:create order }........: avg=2.4ms  min=1.85ms med=2.35ms p(90)=2.62ms p(95)=2.89ms p(99)=3.33ms max=6.45ms 
+      { name:pay order }...........: avg=2.09ms min=1.63ms med=2.03ms p(90)=2.26ms p(95)=2.64ms p(99)=3.01ms max=3.89ms 
+    http_req_failed................: 0.00%  0 out of 2403
+    http_reqs......................: 2403   40.043286/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.78ms min=4.08ms med=4.67ms p(90)=5.29ms p(95)=5.55ms p(99)=6.13ms max=10.28ms
+    iterations.....................: 1201   20.013311/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-ca11a1cca10c Creating 
+ Container webhook-platform-reconcile-run-ca11a1cca10c Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-634ad0c27720 Creating 
+ Container webhook-platform-k6-run-634ad0c27720 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.57ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.07ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2400    39.99686/s
+    checks_succeeded...: 100.00% 2400 out of 2400
+    checks_failed......: 0.00%   0 out of 2400
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.25ms min=1.65ms med=2.21ms p(90)=2.54ms p(95)=2.8ms  p(99)=3.39ms max=10.44ms
+      { expected_response:true }...: avg=2.25ms min=1.65ms med=2.21ms p(90)=2.54ms p(95)=2.8ms  p(99)=3.39ms max=10.44ms
+      { name:create order }........: avg=2.41ms min=1.92ms med=2.35ms p(90)=2.67ms p(95)=2.93ms p(99)=3.57ms max=6ms    
+      { name:pay order }...........: avg=2.09ms min=1.65ms med=2.03ms p(90)=2.24ms p(95)=2.59ms p(99)=3.07ms max=10.44ms
+    http_req_failed................: 0.00%  0 out of 2401
+    http_reqs......................: 2401   40.013526/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.78ms min=3.94ms med=4.66ms p(90)=5.25ms p(95)=5.54ms p(99)=6.59ms max=13.53ms
+    iterations.....................: 1200   19.99843/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-4c63856a3c25 Creating 
+ Container webhook-platform-reconcile-run-4c63856a3c25 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-d2b3d9981509 Creating 
+ Container webhook-platform-k6-run-d2b3d9981509 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.52ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.18ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2400    39.996337/s
+    checks_succeeded...: 100.00% 2400 out of 2400
+    checks_failed......: 0.00%   0 out of 2400
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.27ms min=1.62ms med=2.22ms p(90)=2.57ms p(95)=2.82ms p(99)=3.43ms max=14.16ms
+      { expected_response:true }...: avg=2.27ms min=1.62ms med=2.22ms p(90)=2.57ms p(95)=2.82ms p(99)=3.43ms max=14.16ms
+      { name:create order }........: avg=2.43ms min=1.86ms med=2.34ms p(90)=2.63ms p(95)=2.96ms p(99)=3.52ms max=14.16ms
+      { name:pay order }...........: avg=2.11ms min=1.62ms med=2.04ms p(90)=2.33ms p(95)=2.69ms p(99)=3.18ms max=5.62ms 
+    http_req_failed................: 0.00%  0 out of 2401
+    http_reqs......................: 2401   40.013002/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.82ms min=4.04ms med=4.67ms p(90)=5.33ms p(95)=5.58ms p(99)=6.7ms  max=18.76ms
+    iterations.....................: 1200   19.998168/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-b88b76a31b1e Creating 
+ Container webhook-platform-reconcile-run-b88b76a31b1e Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-2048df4b8ffc Creating 
+ Container webhook-platform-k6-run-2048df4b8ffc Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=4.55ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.38ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2400    39.996675/s
+    checks_succeeded...: 100.00% 2400 out of 2400
+    checks_failed......: 0.00%   0 out of 2400
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.26ms min=1.74ms med=2.2ms  p(90)=2.54ms p(95)=2.81ms p(99)=3.68ms max=13.57ms
+      { expected_response:true }...: avg=2.26ms min=1.74ms med=2.2ms  p(90)=2.54ms p(95)=2.81ms p(99)=3.68ms max=13.57ms
+      { name:create order }........: avg=2.43ms min=2.03ms med=2.34ms p(90)=2.63ms p(95)=3.01ms p(99)=4.55ms max=9.32ms 
+      { name:pay order }...........: avg=2.1ms  min=1.74ms med=2.03ms p(90)=2.24ms p(95)=2.53ms p(99)=3.38ms max=13.57ms
+    http_req_failed................: 0.00%  0 out of 2401
+    http_reqs......................: 2401   40.01334/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.8ms  min=4.07ms med=4.65ms p(90)=5.26ms p(95)=5.61ms p(99)=7.41ms max=16.46ms
+    iterations.....................: 1200   19.998337/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-f2194b520ed9 Creating 
+ Container webhook-platform-reconcile-run-f2194b520ed9 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-1d65edb56e17 Creating 
+ Container webhook-platform-k6-run-1d65edb56e17 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=4.98ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.33ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2402    40.026301/s
+    checks_succeeded...: 100.00% 2402 out of 2402
+    checks_failed......: 0.00%   0 out of 2402
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.27ms min=1.61ms med=2.2ms  p(90)=2.56ms p(95)=2.8ms  p(99)=3.6ms  max=11.44ms
+      { expected_response:true }...: avg=2.27ms min=1.61ms med=2.2ms  p(90)=2.56ms p(95)=2.8ms  p(99)=3.6ms  max=11.44ms
+      { name:create order }........: avg=2.44ms min=1.79ms med=2.34ms p(90)=2.63ms p(95)=2.89ms p(99)=4.98ms max=11.44ms
+      { name:pay order }...........: avg=2.1ms  min=1.61ms med=2.03ms p(90)=2.26ms p(95)=2.65ms p(99)=3.33ms max=8.86ms 
+    http_req_failed................: 0.00%  0 out of 2403
+    http_reqs......................: 2403   40.042965/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.81ms min=4.07ms med=4.65ms p(90)=5.31ms p(95)=5.66ms p(99)=7.87ms max=18.2ms 
+    iterations.....................: 1201   20.013151/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-883cf70b3002 Creating 
+ Container webhook-platform-reconcile-run-883cf70b3002 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-5d207f15ca6c Creating 
+ Container webhook-platform-k6-run-5d207f15ca6c Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.91ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.4ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2402    40.026656/s
+    checks_succeeded...: 100.00% 2402 out of 2402
+    checks_failed......: 0.00%   0 out of 2402
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.26ms min=1.7ms  med=2.19ms p(90)=2.48ms p(95)=2.74ms p(99)=3.59ms max=16.56ms
+      { expected_response:true }...: avg=2.26ms min=1.7ms  med=2.19ms p(90)=2.48ms p(95)=2.74ms p(99)=3.59ms max=16.56ms
+      { name:create order }........: avg=2.41ms min=1.87ms med=2.3ms  p(90)=2.56ms p(95)=2.82ms p(99)=3.91ms max=16.56ms
+      { name:pay order }...........: avg=2.1ms  min=1.7ms  med=2.01ms p(90)=2.27ms p(95)=2.64ms p(99)=3.4ms  max=12.46ms
+    http_req_failed................: 0.00%  0 out of 2403
+    http_reqs......................: 2403   40.04332/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.79ms min=4.03ms med=4.59ms p(90)=5.22ms p(95)=5.56ms p(99)=7.32ms max=20.63ms
+    iterations.....................: 1201   20.013328/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-ede47104daee Creating 
+ Container webhook-platform-reconcile-run-ede47104daee Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-5bd068a3244e Creating 
+ Container webhook-platform-k6-run-5bd068a3244e Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.42ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.22ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2400    39.996714/s
+    checks_succeeded...: 100.00% 2400 out of 2400
+    checks_failed......: 0.00%   0 out of 2400
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.28ms min=1.72ms med=2.25ms p(90)=2.59ms p(95)=2.79ms p(99)=3.38ms max=6.74ms 
+      { expected_response:true }...: avg=2.28ms min=1.72ms med=2.25ms p(90)=2.59ms p(95)=2.79ms p(99)=3.38ms max=6.74ms 
+      { name:create order }........: avg=2.46ms min=1.91ms med=2.41ms p(90)=2.66ms p(95)=2.89ms p(99)=3.42ms max=6.74ms 
+      { name:pay order }...........: avg=2.11ms min=1.72ms med=2.05ms p(90)=2.3ms  p(95)=2.66ms p(99)=3.22ms max=5.22ms 
+    http_req_failed................: 0.00%  0 out of 2401
+    http_reqs......................: 2401   40.013379/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.83ms min=4.13ms med=4.72ms p(90)=5.31ms p(95)=5.64ms p(99)=6.22ms max=11.41ms
+    iterations.....................: 1200   19.998357/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-b18ad9470d4a Creating 
+ Container webhook-platform-reconcile-run-b18ad9470d4a Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-99f25aa7cb68 Creating 
+ Container webhook-platform-k6-run-99f25aa7cb68 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.64ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.37ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2402    40.026716/s
+    checks_succeeded...: 100.00% 2402 out of 2402
+    checks_failed......: 0.00%   0 out of 2402
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.28ms min=1.79ms med=2.23ms p(90)=2.56ms p(95)=2.8ms  p(99)=3.45ms max=15.79ms
+      { expected_response:true }...: avg=2.28ms min=1.79ms med=2.23ms p(90)=2.56ms p(95)=2.8ms  p(99)=3.45ms max=15.79ms
+      { name:create order }........: avg=2.46ms min=1.97ms med=2.38ms p(90)=2.66ms p(95)=2.92ms p(99)=3.64ms max=15.79ms
+      { name:pay order }...........: avg=2.11ms min=1.79ms med=2.04ms p(90)=2.27ms p(95)=2.61ms p(99)=3.37ms max=5.58ms 
+    http_req_failed................: 0.00%  0 out of 2403
+    http_reqs......................: 2403   40.04338/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.83ms min=4.2ms  med=4.69ms p(90)=5.31ms p(95)=5.59ms p(99)=6.59ms max=19.4ms 
+    iterations.....................: 1201   20.013358/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 1.8 MB 31 kB/s
+    data_sent......................: 471 kB 7.8 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-eebaced9db77 Creating 
+ Container webhook-platform-reconcile-run-eebaced9db77 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 

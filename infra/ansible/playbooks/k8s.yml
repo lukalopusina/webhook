@@ -1,0 +1,54 @@
+# make infra-k8s-deploy STAGE=<stage>: the shared compose hosts (database,
+# broker, simulator, load, observability) as for infra-deploy, then k3s on
+# the kubernetes hosts and the platform release (deploy/kubernetes/).
+- name: Check that the compose platform host is stopped
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Check the platform group
+      ansible.builtin.assert:
+        that: groups.get('platform', []) | length == 0
+        fail_msg: >-
+          The compose platform host is running and would serve the same database;
+          stop it first: make infra-stop ROLE=platform.
+    - name: Check the kubernetes hosts
+      ansible.builtin.assert:
+        that: groups.get('k8s_server', []) | length == 1 and groups.get('k8s_node', []) | length > 0
+        fail_msg: No running k3s server and nodes; make infra-k8s-up.
+
+- name: Deploy the shared hosts
+  ansible.builtin.import_playbook: compose.yml
+
+- name: Prepare the kubernetes hosts
+  hosts: variant_kubernetes
+  become: true
+  pre_tasks:
+    - name: Wait for cloud-init to finish first boot
+      ansible.builtin.command: cloud-init status --wait
+      changed_when: false
+  roles:
+    - host_tuning
+
+- name: Install the k3s server
+  hosts: k8s_server
+  become: true
+  roles:
+    - k3s
+
+- name: Join the k3s agents
+  hosts: k8s_node
+  become: true
+  roles:
+    - k3s
+
+- name: Deploy the platform release
+  hosts: k8s_server
+  become: true
+  tasks:
+    - name: Wait for every node
+      ansible.builtin.command: k3s kubectl wait --for=condition=Ready node --all --timeout=300s
+      changed_when: false
+
+    - name: Install the release
+      ansible.builtin.include_role:
+        name: k8s_platform

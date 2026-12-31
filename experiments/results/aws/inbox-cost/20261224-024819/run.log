@@ -1,0 +1,60 @@
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-06e7ee2b6aeb Creating 
+ Container webhook-platform-k6-run-06e7ee2b6aeb Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.57ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.13ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 19200   39.998985/s
+    checks_succeeded...: 100.00% 19200 out of 19200
+    checks_failed......: 0.00%   0 out of 19200
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.27ms min=1.32ms med=2.23ms p(90)=2.55ms p(95)=2.79ms p(99)=3.41ms max=9.14ms 
+      { expected_response:true }...: avg=2.27ms min=1.32ms med=2.23ms p(90)=2.55ms p(95)=2.79ms p(99)=3.41ms max=9.14ms 
+      { name:create order }........: avg=2.42ms min=1.85ms med=2.37ms p(90)=2.62ms p(95)=2.92ms p(99)=3.57ms max=9.14ms 
+      { name:pay order }...........: avg=2.11ms min=1.53ms med=2.05ms p(90)=2.27ms p(95)=2.65ms p(99)=3.13ms max=5.97ms 
+    http_req_failed................: 0.00%  0 out of 19205
+    http_reqs......................: 19205  40.009402/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.78ms min=3.88ms med=4.68ms p(90)=5.25ms p(95)=5.59ms p(99)=6.34ms max=11.24ms
+    iterations.....................: 9600   19.999493/s
+    vus............................: 0      min=0          max=0 
+    vus_max........................: 40     min=40         max=40
+
+    NETWORK
+    data_received..................: 15 MB  31 kB/s
+    data_sent......................: 5.1 MB 11 kB/s
+
+
+
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 

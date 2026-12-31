@@ -1,0 +1,60 @@
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-2914a6951c28 Creating 
+ Container webhook-platform-k6-run-2914a6951c28 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=17.11ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=11.56ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 8802    40.002631/s
+    checks_succeeded...: 100.00% 8802 out of 8802
+    checks_failed......: 0.00%   0 out of 8802
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.09ms min=525.87µs med=1.37ms p(90)=3.07ms p(95)=5ms    p(99)=15.33ms max=116.23ms
+      { expected_response:true }...: avg=2.09ms min=525.87µs med=1.37ms p(90)=3.07ms p(95)=5ms    p(99)=15.33ms max=116.23ms
+      { name:create order }........: avg=2.54ms min=816.91µs med=1.62ms p(90)=3.56ms p(95)=6.1ms  p(99)=17.11ms max=116.23ms
+      { name:pay order }...........: avg=1.64ms min=563.08µs med=1.05ms p(90)=2.53ms p(95)=4.03ms p(99)=11.56ms max=100.22ms
+    http_req_failed................: 0.00%  0 out of 8807
+    http_reqs......................: 8807   40.025355/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.78ms min=1.67ms   med=3.17ms p(90)=7.23ms p(95)=11.7ms p(99)=32.96ms max=161.19ms
+    iterations.....................: 4401   20.001316/s
+    vus............................: 0      min=0         max=1 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 6.8 MB 31 kB/s
+    data_sent......................: 2.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 

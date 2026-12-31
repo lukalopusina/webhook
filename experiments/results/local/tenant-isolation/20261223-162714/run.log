@@ -1,0 +1,226 @@
+ Container webhook-platform-delivery-worker-1 Recreate 
+ Container webhook-platform-delivery-worker-1 Recreated 
+ Container webhook-platform-delivery-worker-1 Starting 
+ Container webhook-platform-delivery-worker-1 Started 
+ Container webhook-platform-delivery-worker-1 Waiting 
+ Container webhook-platform-delivery-worker-1 Healthy 
+ Container webhook-platform-k6-run-db76cf09b072 Creating 
+ Container webhook-platform-k6-run-db76cf09b072 Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=108.65ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=97.2ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 3364    112.070099/s
+    checks_succeeded...: 100.00% 3364 out of 3364
+    checks_failed......: 0.00%   0 out of 3364
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=6.41ms  min=458.5µs  med=1.11ms max=680.47ms p(90)=4.39ms p(95)=9.54ms 
+      { expected_response:true }...: avg=6.41ms  min=458.5µs  med=1.11ms max=680.47ms p(90)=4.39ms p(95)=9.54ms 
+      { scenario:healthy }.........: avg=6.9ms   min=490.2µs  med=1.07ms max=654.6ms  p(90)=3.81ms p(95)=10.51ms
+      { scenario:noisy }...........: avg=6.36ms  min=489.66µs med=1.12ms max=680.47ms p(90)=4.41ms p(95)=9.45ms 
+    http_req_failed................: 0.00%  0 out of 3369
+    http_reqs......................: 3369   112.236671/s
+
+    EXECUTION
+    iteration_duration.............: avg=13.25ms min=1.16ms   med=2.57ms max=696.65ms p(90)=9.2ms  p(95)=22.01ms
+    iterations.....................: 1682   56.035049/s
+    vus............................: 0      min=0         max=1  
+    vus_max........................: 112    min=112       max=112
+
+    NETWORK
+    data_received..................: 2.6 MB 87 kB/s
+    data_sent......................: 896 kB 30 kB/s
+
+
+
+ Container webhook-platform-delivery-worker-1 Stopping 
+ Container webhook-platform-delivery-worker-1 Stopped 
+ Container webhook-platform-delivery-worker-1 Removing 
+ Container webhook-platform-delivery-worker-1 Removed 
+ Container webhook-platform-delivery-worker-1 Creating 
+ Container webhook-platform-delivery-worker-1 Created 
+ Container webhook-platform-delivery-worker-1 Starting 
+ Container webhook-platform-delivery-worker-1 Started 
+ Container webhook-platform-delivery-worker-1 Waiting 
+ Container webhook-platform-delivery-worker-1 Healthy 
+ Container webhook-platform-k6-run-d586ce40134c Creating 
+ Container webhook-platform-k6-run-d586ce40134c Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=24.35ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=21.88ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 3364    112.092033/s
+    checks_succeeded...: 100.00% 3364 out of 3364
+    checks_failed......: 0.00%   0 out of 3364
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=3.08ms min=466µs    med=1.18ms max=375.4ms  p(90)=2.91ms p(95)=5.06ms 
+      { expected_response:true }...: avg=3.08ms min=466µs    med=1.18ms max=375.4ms  p(90)=2.91ms p(95)=5.06ms 
+      { scenario:healthy }.........: avg=2.7ms  min=567.16µs med=1.09ms max=232.1ms  p(90)=2.82ms p(95)=6.81ms 
+      { scenario:noisy }...........: avg=3.13ms min=530.7µs  med=1.19ms max=375.4ms  p(90)=2.93ms p(95)=4.92ms 
+    http_req_failed................: 0.00%  0 out of 3369
+    http_reqs......................: 3369   112.258639/s
+
+    EXECUTION
+    iteration_duration.............: avg=6.59ms min=1.33ms   med=2.69ms max=395.91ms p(90)=6.33ms p(95)=12.52ms
+    iterations.....................: 1682   56.046017/s
+    vus............................: 0      min=0         max=1  
+    vus_max........................: 112    min=112       max=112
+
+    NETWORK
+    data_received..................: 2.6 MB 87 kB/s
+    data_sent......................: 896 kB 30 kB/s
+
+
+
+ Container webhook-platform-delivery-worker-1 Stopping 
+ Container webhook-platform-delivery-worker-1 Stopped 
+ Container webhook-platform-delivery-worker-1 Removing 
+ Container webhook-platform-delivery-worker-1 Removed 
+ Container webhook-platform-delivery-worker-1 Creating 
+ Container webhook-platform-delivery-worker-1 Created 
+ Container webhook-platform-delivery-worker-1 Starting 
+ Container webhook-platform-delivery-worker-1 Started 
+ Container webhook-platform-delivery-worker-1 Waiting 
+ Container webhook-platform-delivery-worker-1 Healthy 
+ Container webhook-platform-k6-run-57ffb9e95d7f Creating 
+ Container webhook-platform-k6-run-57ffb9e95d7f Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=10.97ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=16.77ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 664     22.117261/s
+    checks_succeeded...: 100.00% 664 out of 664
+    checks_failed......: 0.00%   0 out of 664
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.1ms  min=486.87µs med=1.59ms max=23.08ms p(90)=3.48ms p(95)=5.04ms 
+      { expected_response:true }...: avg=2.1ms  min=486.87µs med=1.59ms max=23.08ms p(90)=3.48ms p(95)=5.04ms 
+      { scenario:healthy }.........: avg=2.07ms min=710.45µs med=1.58ms max=14.64ms p(90)=3.55ms p(95)=5.59ms 
+      { scenario:noisy }...........: avg=2.14ms min=620.41µs med=1.6ms  max=23.08ms p(90)=3.22ms p(95)=5.03ms 
+    http_req_failed................: 0.00%  0 out of 669
+    http_reqs......................: 669    22.283806/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.83ms min=2.09ms   med=3.68ms max=37.08ms p(90)=7.66ms p(95)=10.38ms
+    iterations.....................: 332    11.05863/s
+    vus............................: 0      min=0        max=0 
+    vus_max........................: 22     min=22       max=22
+
+    NETWORK
+    data_received..................: 516 kB 17 kB/s
+    data_sent......................: 178 kB 5.9 kB/s
+
+
+
+ Container webhook-platform-delivery-worker-1 Stopping 
+ Container webhook-platform-delivery-worker-1 Stopped 
+ Container webhook-platform-delivery-worker-1 Removing 
+ Container webhook-platform-delivery-worker-1 Removed 
+ Container webhook-platform-delivery-worker-1 Creating 
+ Container webhook-platform-delivery-worker-1 Created 
+ Container webhook-platform-delivery-worker-1 Starting 
+ Container webhook-platform-delivery-worker-1 Started 
+ Container webhook-platform-delivery-worker-1 Waiting 
+ Container webhook-platform-delivery-worker-1 Healthy 
+ Container webhook-platform-k6-run-f43877a39095 Creating 
+ Container webhook-platform-k6-run-f43877a39095 Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=18.84ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=18.13ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 662     22.029884/s
+    checks_succeeded...: 100.00% 662 out of 662
+    checks_failed......: 0.00%   0 out of 662
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=3.12ms min=585.41µs med=1.6ms  max=202ms    p(90)=5.06ms  p(95)=9.03ms 
+      { expected_response:true }...: avg=3.12ms min=585.41µs med=1.6ms  max=202ms    p(90)=5.06ms  p(95)=9.03ms 
+      { scenario:healthy }.........: avg=3.03ms min=585.41µs med=1.57ms max=135.92ms p(90)=5.27ms  p(95)=9.26ms 
+      { scenario:noisy }...........: avg=3.22ms min=739.87µs med=1.62ms max=202ms    p(90)=4.47ms  p(95)=7.25ms 
+    http_req_failed................: 0.00%  0 out of 667
+    http_reqs......................: 667    22.196273/s
+
+    EXECUTION
+    iteration_duration.............: avg=6.77ms min=2.09ms   med=3.74ms max=203.85ms p(90)=10.24ms p(95)=19.09ms
+    iterations.....................: 331    11.014942/s
+    vus............................: 0      min=0        max=0 
+    vus_max........................: 22     min=22       max=22
+
+    NETWORK
+    data_received..................: 514 kB 17 kB/s
+    data_sent......................: 177 kB 5.9 kB/s
+
+
+
+ Container webhook-platform-delivery-worker-1 Stopping 
+ Container webhook-platform-delivery-worker-1 Stopped 
+ Container webhook-platform-delivery-worker-1 Removing 
+ Container webhook-platform-delivery-worker-1 Removed 
+ Container webhook-platform-delivery-worker-1 Creating 
+ Container webhook-platform-delivery-worker-1 Created 
+ Container webhook-platform-delivery-worker-1 Starting 
+ Container webhook-platform-delivery-worker-1 Started 
+ Container webhook-platform-delivery-worker-1 Waiting 
+ Container webhook-platform-delivery-worker-1 Healthy 

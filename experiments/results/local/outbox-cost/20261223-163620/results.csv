@@ -1,0 +1,2 @@
+stage,config,poll_interval,notify,batch,rep,iterations,iterations_per_s,dropped,api_failed_pct,api_p50_ms,api_p95_ms,api_p99_ms,api_max_ms,published,publish_p50_ms,publish_p95_ms,publish_p99_ms,publish_max_ms,max_unpublished,db_commits_per_s,postgres_cpu,relay_cpu,api_cpu
+stage6-scaling,100ms@10,100ms,false,10,1,1000,49.95,0,0,1.21,5.31,38.56,231.0,2000,53.61,100.55,105.92,178.50,19,472.4,0.278,0.038,0.085

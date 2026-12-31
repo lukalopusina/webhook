@@ -1,0 +1,2 @@
+stage,retention_s,rep,events_per_s,steady_rows,expected_rows,expected_rows_with_purge,rows_ratio,inbox_bytes_end,live_rows,tuple_bytes_per_row,total_bytes_per_row,dead_rows,free_bytes,group,republished,recognised,resent
+stage6-scaling,60,1,39.49,3424,2369,3554,0.963,1581056,4190,92.0,377.3,0,208088,expired,5,0,0

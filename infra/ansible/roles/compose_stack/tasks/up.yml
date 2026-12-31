@@ -1,0 +1,29 @@
+# Starts this host's services of the deployed stage and stops the ones it no
+# longer runs (e.g. after switching to an earlier stage). Cross-host
+# depends_on cannot be honored, so services start with --no-deps and the
+# playbook orders the hosts instead.
+- name: List running services
+  ansible.builtin.command:
+    cmd: "{{ compose_cmd }} --profile '*' ps --services --status running"
+    chdir: "{{ project_dir }}"
+  register: running_services
+  changed_when: false
+
+- name: Stop services outside the stage
+  ansible.builtin.command:
+    cmd: "{{ compose_cmd }} --profile '*' rm --stop --force {{ outside | join(' ') }}"
+    chdir: "{{ project_dir }}"
+  vars:
+    outside: "{{ running_services.stdout_lines | difference(host_services) }}"
+  when: outside | length > 0
+
+- name: Apply database migrations
+  ansible.builtin.command:
+    cmd: "{{ compose_cmd }} run --rm --no-deps migrate"
+    chdir: "{{ project_dir }}"
+  when: host_role == 'platform'
+
+- name: Start services
+  ansible.builtin.command:
+    cmd: "{{ compose_cmd }} up -d --no-deps --wait --wait-timeout 300 {{ scale_args }} {{ host_services | join(' ') }}"
+    chdir: "{{ project_dir }}"

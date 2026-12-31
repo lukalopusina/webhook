@@ -1,0 +1,6 @@
+stage,rate,iterations,iterations_per_s,dropped,api_failed_pct,api_p50_ms,api_p95_ms,api_p99_ms,api_max_ms,committed_per_s,recorded_per_s,delivered_per_s,backlog_end,backlog_slope_per_s,drain_s,sustainable,api_cpu,relay_cpu,dispatcher_cpu,workers_cpu,postgres_cpu,nats_cpu,simulator_cpu
+stage2-async-direct,25,3001,25.01,0,0,2.09,2.52,2.96,7.35,49.7,49.7,49.7,0,0.0,0,1,0.037,,0.066,,0.093,0.028,
+stage2-async-direct,50,6001,50.0,0,0,2.02,2.43,2.83,6.15,99.3,99.3,99.3,0,0.01,0,1,0.062,,0.119,,0.163,0.04,
+stage2-async-direct,100,12001,100.0,0,0,1.96,2.6,2.93,17.84,198.6,198.6,198.6,0,0.01,0,1,0.108,,0.219,,0.272,0.06,
+stage2-async-direct,200,24001,199.99,0,0,2.02,2.92,3.14,21.81,397.1,397.1,397.1,0,0.02,1,1,0.202,,0.403,,0.549,0.096,
+stage2-async-direct,400,48001,399.98,0,0,2.77,3.2,3.71,30.44,793.2,767.4,767.1,2903,28.98,4,0,0.359,,0.653,,1.134,0.127,

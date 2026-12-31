@@ -1,0 +1,2189 @@
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-c8423d7ecbb4 Creating 
+ Container webhook-platform-k6-run-c8423d7ecbb4 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.37ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.09ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7202    40.007236/s
+    checks_succeeded...: 100.00% 7202 out of 7202
+    checks_failed......: 0.00%   0 out of 7202
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.29ms min=1.5ms  med=2.26ms p(90)=2.58ms p(95)=2.8ms  p(99)=3.25ms max=6.17ms
+      { expected_response:true }...: avg=2.29ms min=1.5ms  med=2.26ms p(90)=2.58ms p(95)=2.8ms  p(99)=3.25ms max=6.17ms
+      { name:create order }........: avg=2.45ms min=1.88ms med=2.4ms  p(90)=2.64ms p(95)=2.88ms p(99)=3.37ms max=6.17ms
+      { name:pay order }...........: avg=2.13ms min=1.69ms med=2.08ms p(90)=2.29ms p(95)=2.7ms  p(99)=3.09ms max=3.61ms
+    http_req_failed................: 0.00%  0 out of 7207
+    http_reqs......................: 7207   40.035011/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.84ms min=3.82ms med=4.75ms p(90)=5.29ms p(95)=5.57ms p(99)=6.12ms max=9.89ms
+    iterations.....................: 3601   20.003618/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-dd806feeb26e Creating 
+ Container webhook-platform-reconcile-run-dd806feeb26e Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-a4bb83ba3511 Creating 
+ Container webhook-platform-k6-run-a4bb83ba3511 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.47ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.06ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7202    40.007055/s
+    checks_succeeded...: 100.00% 7202 out of 7202
+    checks_failed......: 0.00%   0 out of 7202
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.29ms min=1.67ms med=2.26ms p(90)=2.58ms p(95)=2.76ms p(99)=3.34ms max=6.32ms
+      { expected_response:true }...: avg=2.29ms min=1.67ms med=2.26ms p(90)=2.58ms p(95)=2.76ms p(99)=3.34ms max=6.32ms
+      { name:create order }........: avg=2.46ms min=1.97ms med=2.41ms p(90)=2.66ms p(95)=2.94ms p(99)=3.47ms max=6.32ms
+      { name:pay order }...........: avg=2.13ms min=1.67ms med=2.08ms p(90)=2.27ms p(95)=2.48ms p(99)=3.06ms max=3.61ms
+    http_req_failed................: 0.00%  0 out of 7207
+    http_reqs......................: 7207   40.03483/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.85ms min=4.23ms med=4.76ms p(90)=5.28ms p(95)=5.59ms p(99)=6.08ms max=9.95ms
+    iterations.....................: 3601   20.003527/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-223d18a072f0 Creating 
+ Container webhook-platform-reconcile-run-223d18a072f0 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-0a8fc9c87642 Creating 
+ Container webhook-platform-k6-run-0a8fc9c87642 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.45ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.04ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7202    40.007019/s
+    checks_succeeded...: 100.00% 7202 out of 7202
+    checks_failed......: 0.00%   0 out of 7202
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.27ms min=1.79ms med=2.25ms p(90)=2.56ms p(95)=2.75ms p(99)=3.27ms max=6.58ms 
+      { expected_response:true }...: avg=2.27ms min=1.79ms med=2.25ms p(90)=2.56ms p(95)=2.75ms p(99)=3.27ms max=6.58ms 
+      { name:create order }........: avg=2.44ms min=1.92ms med=2.39ms p(90)=2.63ms p(95)=2.89ms p(99)=3.45ms max=6.58ms 
+      { name:pay order }...........: avg=2.11ms min=1.79ms med=2.06ms p(90)=2.25ms p(95)=2.54ms p(99)=3.04ms max=5.63ms 
+    http_req_failed................: 0.00%  0 out of 7207
+    http_reqs......................: 7207   40.034794/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.81ms min=4.18ms med=4.72ms p(90)=5.26ms p(95)=5.53ms p(99)=6.08ms max=10.79ms
+    iterations.....................: 3601   20.00351/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-44821ff184d6 Creating 
+ Container webhook-platform-reconcile-run-44821ff184d6 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-k6-run-b46caa49cad9 Creating 
+ Container webhook-platform-k6-run-b46caa49cad9 Created 
+time="2026-12-24T05:39:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": EOF"
+time="2026-12-24T05:39:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": EOF"
+time="2026-12-24T05:39:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:21Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders/ord_01mak8z936820x18j99c38q9hr/pay\": EOF"
+time="2026-12-24T05:39:21Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:21Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:21Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:21Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:24Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": EOF"
+time="2026-12-24T05:39:24Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:24Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:24Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:24Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:24Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:24Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": EOF"
+time="2026-12-24T05:39:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": EOF"
+time="2026-12-24T05:39:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:39:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders/ord_01mak91kn41nm7hdmgnpc9tk2f/pay\": EOF"
+time="2026-12-24T05:40:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:40Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders/ord_01mak91p6cknq7jgzhwxtgherc/pay\": EOF"
+time="2026-12-24T05:40:40Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:40Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:40Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:40Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:40Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:40Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": EOF"
+time="2026-12-24T05:40:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": EOF"
+time="2026-12-24T05:40:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:40:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders/ord_01mak92dcmmdhnk9v6ce1pgt98/pay\": EOF"
+time="2026-12-24T05:41:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:10Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": EOF"
+time="2026-12-24T05:41:10Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": EOF"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:25Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": EOF"
+time="2026-12-24T05:41:25Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:25Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:25Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:26Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:26Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:26Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders/ord_01mak932z9dyakk3qyy055q8j6/pay\": EOF"
+time="2026-12-24T05:41:26Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:26Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:26Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:26Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:26Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:26Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:31Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": EOF"
+time="2026-12-24T05:41:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": EOF"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:38Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:38Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": EOF"
+time="2026-12-24T05:41:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:45Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:46Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:49Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders/ord_01mak93sxkcgxfdnqhhh4gyse3/pay\": EOF"
+time="2026-12-24T05:41:49Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:49Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:49Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:49Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:49Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:49Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:49Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:51Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:52Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:53Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": EOF"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:54Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:55Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:56Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:57Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:58Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:41:59Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:00Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:00Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:00Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:00Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:00Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:00Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:00Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:00Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:00Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:00Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✗ 'rate>0.99' rate=94.40%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=4.66ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.4ms
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=5.59%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6824   37.908507/s
+    checks_succeeded...: 94.40% 6442 out of 6824
+    checks_failed......: 5.59%  382 out of 6824
+
+    ✗ status is 201
+      ↳  89% — ✓ 3224 / ✗ 376
+    ✗ status is 200
+      ↳  99% — ✓ 3218 / ✗ 6
+
+    HTTP
+    http_req_duration..............: avg=2.21ms min=0s       med=2.26ms p(90)=2.61ms p(95)=2.85ms p(99)=3.67ms max=10.69ms
+      { expected_response:true }...: avg=2.33ms min=1.52ms   med=2.28ms p(90)=2.62ms p(95)=2.85ms p(99)=3.53ms max=10.69ms
+      { name:create order }........: avg=2.26ms min=0s       med=2.4ms  p(90)=2.68ms p(95)=2.95ms p(99)=4.66ms max=10.69ms
+      { name:pay order }...........: avg=2.16ms min=1.73ms   med=2.1ms  p(90)=2.32ms p(95)=2.74ms p(99)=3.4ms  max=5.77ms 
+    http_req_failed................: 5.59%  382 out of 6829
+    http_reqs......................: 6829   37.936283/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.83ms min=415.08µs med=4.8ms  p(90)=5.43ms p(95)=5.74ms p(99)=7.47ms max=1.02s  
+    iterations.....................: 3600   19.998626/s
+    vus............................: 0      min=0           max=1 
+    vus_max........................: 40     min=40          max=40
+
+    NETWORK
+    data_received..................: 5.0 MB 28 kB/s
+    data_sent......................: 1.7 MB 9.6 kB/s
+
+
+
+time="2026-12-24T05:42:00Z" level=error msg="thresholds on metrics 'checks, http_req_failed' have been crossed"
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-49ffe572f09a Creating 
+ Container webhook-platform-reconcile-run-49ffe572f09a Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-k6-run-929aa2b1354c Creating 
+ Container webhook-platform-k6-run-929aa2b1354c Created 
+time="2026-12-24T05:42:31Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": EOF"
+time="2026-12-24T05:42:31Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:32Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:39Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders/ord_01mak95akqtba3szhgqwy80x18/pay\": EOF"
+time="2026-12-24T05:42:39Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:39Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:39Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:39Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:39Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:39Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:42:39Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders/ord_01mak969t55h178k5ryea4nyjq/pay\": EOF"
+time="2026-12-24T05:43:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders/ord_01mak96fvxskhnwtz91xwhj46f/pay\": EOF"
+time="2026-12-24T05:43:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:23Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders/ord_01mak96nfkv8va62sggr7gv0mc/pay\": EOF"
+time="2026-12-24T05:43:23Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:23Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:23Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:23Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:23Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:23Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:23Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:23Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:23Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:23Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:23Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": EOF"
+time="2026-12-24T05:43:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:43:50Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:44:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": EOF"
+time="2026-12-24T05:44:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:44:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:44:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:44:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:44:11Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:45:09Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders/ord_01mak99x4sn89vdzrhc6h9rph0/pay\": EOF"
+time="2026-12-24T05:45:09Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:45:09Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:45:09Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:45:09Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:45:09Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=99.20%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.75ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.28ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.79%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7150   39.718322/s
+    checks_succeeded...: 99.20% 7093 out of 7150
+    checks_failed......: 0.79%  57 out of 7150
+
+    ✗ status is 201
+      ↳  98% — ✓ 3549 / ✗ 52
+    ✗ status is 200
+      ↳  99% — ✓ 3544 / ✗ 5
+
+    HTTP
+    http_req_duration..............: avg=2.29ms min=0s       med=2.26ms p(90)=2.58ms p(95)=2.85ms p(99)=3.48ms max=10.94ms
+      { expected_response:true }...: avg=2.3ms  min=1.58ms   med=2.26ms p(90)=2.58ms p(95)=2.84ms p(99)=3.46ms max=10.94ms
+      { name:create order }........: avg=2.44ms min=0s       med=2.4ms  p(90)=2.65ms p(95)=3ms    p(99)=3.75ms max=10.94ms
+      { name:pay order }...........: avg=2.13ms min=1.72ms   med=2.07ms p(90)=2.29ms p(95)=2.7ms  p(99)=3.28ms max=4.83ms 
+    http_req_failed................: 0.79%  57 out of 7155
+    http_reqs......................: 7155   39.746097/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.83ms min=459.96µs med=4.75ms p(90)=5.37ms p(95)=5.69ms p(99)=6.86ms max=14.57ms
+    iterations.....................: 3601   20.003591/s
+    vus............................: 0      min=0          max=0 
+    vus_max........................: 40     min=40         max=40
+
+    NETWORK
+    data_received..................: 5.5 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-6497b90c4d64 Creating 
+ Container webhook-platform-reconcile-run-6497b90c4d64 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-k6-run-60e881dc3ada Creating 
+ Container webhook-platform-k6-run-60e881dc3ada Created 
+time="2026-12-24T05:46:07Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": EOF"
+time="2026-12-24T05:46:07Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:07Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:07Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:07Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:07Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:15Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": EOF"
+time="2026-12-24T05:46:15Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:15Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:15Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:15Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:15Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:15Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": EOF"
+time="2026-12-24T05:46:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders/ord_01mak9ck547ndd3zk694ekj63e/pay\": EOF"
+time="2026-12-24T05:46:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:37Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:43Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders/ord_01mak9cs8dg02yh4gknymrsj47/pay\": EOF"
+time="2026-12-24T05:46:43Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:43Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:44Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:44Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:44Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:44Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": EOF"
+time="2026-12-24T05:46:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:48Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:48Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:48Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:48Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:48Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:46:48Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:01Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders/ord_01mak9dak4zsjqkchkpcgvy3kn/pay\": EOF"
+time="2026-12-24T05:47:01Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:01Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:01Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:01Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:01Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders/ord_01mak9dd4cqjdmmn7zdmr00h0r/pay\": EOF"
+time="2026-12-24T05:47:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:04Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": EOF"
+time="2026-12-24T05:47:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:08Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders/ord_01mak9eqkqqaz3ns2dsv7sg9sv/pay\": EOF"
+time="2026-12-24T05:47:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:47:47Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:48:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": EOF"
+time="2026-12-24T05:48:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:48:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:48:16Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:48:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:48:17Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:48:21Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders/ord_01mak9frfa2zzb17z56q33aw1n/pay\": EOF"
+time="2026-12-24T05:48:21Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:48:21Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:48:21Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:48:21Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3cp1qvxyatzb4nvqaz/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:48:21Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3msy9y1n52833fay5y/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:48:21Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3shxrzrb84mknssj46/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+time="2026-12-24T05:48:21Z" level=warning msg="Request Failed" error="Post \"http://commerce-api:8080/v1/merchants/mer_01mak22h3wbsxycc05zeqaqp69/orders\": dial tcp 10.40.0.75:8080: connect: connection refused"
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✗ 'rate>0.99' rate=98.70%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.65ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.35ms
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=1.29%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7116   39.529535/s
+    checks_succeeded...: 98.70% 7024 out of 7116
+    checks_failed......: 1.29%  92 out of 7116
+
+    ✗ status is 201
+      ↳  97% — ✓ 3515 / ✗ 86
+    ✗ status is 200
+      ↳  99% — ✓ 3509 / ✗ 6
+
+    HTTP
+    http_req_duration..............: avg=2.27ms min=0s      med=2.26ms p(90)=2.58ms p(95)=2.81ms p(99)=3.44ms max=6.98ms 
+      { expected_response:true }...: avg=2.3ms  min=1.55ms  med=2.26ms p(90)=2.58ms p(95)=2.8ms  p(99)=3.41ms max=6.98ms 
+      { name:create order }........: avg=2.42ms min=0s      med=2.4ms  p(90)=2.65ms p(95)=2.91ms p(99)=3.65ms max=6.98ms 
+      { name:pay order }...........: avg=2.13ms min=1.61ms  med=2.07ms p(90)=2.28ms p(95)=2.64ms p(99)=3.35ms max=5.54ms 
+    http_req_failed................: 1.29%  92 out of 7121
+    http_reqs......................: 7121   39.55731/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.8ms  min=436.2µs med=4.77ms p(90)=5.37ms p(95)=5.66ms p(99)=6.51ms max=11.17ms
+    iterations.....................: 3601   20.003634/s
+    vus............................: 0      min=0          max=0 
+    vus_max........................: 40     min=40         max=40
+
+    NETWORK
+    data_received..................: 5.4 MB 30 kB/s
+    data_sent......................: 1.9 MB 10 kB/s
+
+
+
+time="2026-12-24T05:49:02Z" level=error msg="thresholds on metrics 'checks, http_req_failed' have been crossed"
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-ea586c9eb25c Creating 
+ Container webhook-platform-reconcile-run-ea586c9eb25c Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-a5d2aa44ee81 Creating 
+ Container webhook-platform-k6-run-a5d2aa44ee81 Created 
+ Container webhook-platform-nats-1 Stopping 
+ Container webhook-platform-nats-1 Stopped 
+ Container webhook-platform-nats-1 Starting 
+ Container webhook-platform-nats-1 Started 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.48ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.12ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7200    39.997035/s
+    checks_succeeded...: 100.00% 7200 out of 7200
+    checks_failed......: 0.00%   0 out of 7200
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.28ms min=1.59ms med=2.25ms p(90)=2.57ms p(95)=2.8ms  p(99)=3.35ms max=6.64ms
+      { expected_response:true }...: avg=2.28ms min=1.59ms med=2.25ms p(90)=2.57ms p(95)=2.8ms  p(99)=3.35ms max=6.64ms
+      { name:create order }........: avg=2.44ms min=1.9ms  med=2.39ms p(90)=2.64ms p(95)=2.91ms p(99)=3.48ms max=6.64ms
+      { name:pay order }...........: avg=2.13ms min=1.59ms med=2.07ms p(90)=2.27ms p(95)=2.62ms p(99)=3.12ms max=5.94ms
+    http_req_failed................: 0.00%  0 out of 7205
+    http_reqs......................: 7205   40.024811/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.83ms min=4.06ms med=4.72ms p(90)=5.28ms p(95)=5.61ms p(99)=6.42ms max=12.7ms
+    iterations.....................: 3600   19.998518/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-f558da975bb0 Creating 
+ Container webhook-platform-reconcile-run-f558da975bb0 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-193496f0f5d9 Creating 
+ Container webhook-platform-k6-run-193496f0f5d9 Created 
+ Container webhook-platform-nats-1 Stopping 
+ Container webhook-platform-nats-1 Stopped 
+ Container webhook-platform-nats-1 Starting 
+ Container webhook-platform-nats-1 Started 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.47ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.08ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7202    40.007061/s
+    checks_succeeded...: 100.00% 7202 out of 7202
+    checks_failed......: 0.00%   0 out of 7202
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.29ms min=1.58ms med=2.27ms p(90)=2.59ms p(95)=2.78ms p(99)=3.34ms max=12.44ms
+      { expected_response:true }...: avg=2.29ms min=1.58ms med=2.27ms p(90)=2.59ms p(95)=2.78ms p(99)=3.34ms max=12.44ms
+      { name:create order }........: avg=2.47ms min=1.88ms med=2.41ms p(90)=2.65ms p(95)=2.91ms p(99)=3.47ms max=12.44ms
+      { name:pay order }...........: avg=2.11ms min=1.71ms med=2.06ms p(90)=2.26ms p(95)=2.62ms p(99)=3.08ms max=4.71ms 
+    http_req_failed................: 0.00%  0 out of 7207
+    http_reqs......................: 7207   40.034836/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.84ms min=4.04ms med=4.74ms p(90)=5.25ms p(95)=5.6ms  p(99)=6.35ms max=15.9ms 
+    iterations.....................: 3601   20.00353/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-797d11f32c01 Creating 
+ Container webhook-platform-reconcile-run-797d11f32c01 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-efe716073b3d Creating 
+ Container webhook-platform-k6-run-efe716073b3d Created 
+ Container webhook-platform-nats-1 Stopping 
+ Container webhook-platform-nats-1 Stopped 
+ Container webhook-platform-nats-1 Starting 
+ Container webhook-platform-nats-1 Started 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.51ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.14ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7202    40.006982/s
+    checks_succeeded...: 100.00% 7202 out of 7202
+    checks_failed......: 0.00%   0 out of 7202
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.28ms min=1.65ms med=2.24ms p(90)=2.57ms p(95)=2.78ms p(99)=3.37ms max=13.5ms 
+      { expected_response:true }...: avg=2.28ms min=1.65ms med=2.24ms p(90)=2.57ms p(95)=2.78ms p(99)=3.37ms max=13.5ms 
+      { name:create order }........: avg=2.44ms min=1.89ms med=2.38ms p(90)=2.64ms p(95)=2.91ms p(99)=3.51ms max=8.29ms 
+      { name:pay order }...........: avg=2.12ms min=1.65ms med=2.07ms p(90)=2.25ms p(95)=2.59ms p(99)=3.14ms max=13.5ms 
+    http_req_failed................: 0.00%  0 out of 7207
+    http_reqs......................: 7207   40.034757/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.82ms min=4.06ms med=4.72ms p(90)=5.25ms p(95)=5.59ms p(99)=6.46ms max=22.03ms
+    iterations.....................: 3601   20.003491/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-70b0f0aa5bb8 Creating 
+ Container webhook-platform-reconcile-run-70b0f0aa5bb8 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-aba0a525cf2f Creating 
+ Container webhook-platform-k6-run-aba0a525cf2f Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.57ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.14ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7200    39.997144/s
+    checks_succeeded...: 100.00% 7200 out of 7200
+    checks_failed......: 0.00%   0 out of 7200
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.31ms min=1.46ms med=2.29ms p(90)=2.61ms p(95)=2.78ms p(99)=3.42ms max=6.43ms 
+      { expected_response:true }...: avg=2.31ms min=1.46ms med=2.29ms p(90)=2.61ms p(95)=2.78ms p(99)=3.42ms max=6.43ms 
+      { name:create order }........: avg=2.48ms min=2ms    med=2.43ms p(90)=2.68ms p(95)=2.91ms p(99)=3.57ms max=6.43ms 
+      { name:pay order }...........: avg=2.14ms min=1.72ms med=2.09ms p(90)=2.3ms  p(95)=2.59ms p(99)=3.14ms max=4.63ms 
+    http_req_failed................: 0.00%  0 out of 7205
+    http_reqs......................: 7205   40.02492/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.89ms min=4.17ms med=4.8ms  p(90)=5.3ms  p(95)=5.66ms p(99)=6.3ms  max=10.07ms
+    iterations.....................: 3600   19.998572/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-ed3540711ffe Creating 
+ Container webhook-platform-reconcile-run-ed3540711ffe Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-ec57531d49f9 Creating 
+ Container webhook-platform-k6-run-ec57531d49f9 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.45ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.14ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7202    40.007078/s
+    checks_succeeded...: 100.00% 7202 out of 7202
+    checks_failed......: 0.00%   0 out of 7202
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.3ms  min=1.66ms med=2.28ms p(90)=2.62ms p(95)=2.82ms p(99)=3.35ms max=7.74ms
+      { expected_response:true }...: avg=2.3ms  min=1.66ms med=2.28ms p(90)=2.62ms p(95)=2.82ms p(99)=3.35ms max=7.74ms
+      { name:create order }........: avg=2.49ms min=1.88ms med=2.44ms p(90)=2.68ms p(95)=2.93ms p(99)=3.45ms max=6.2ms 
+      { name:pay order }...........: avg=2.12ms min=1.76ms med=2.07ms p(90)=2.28ms p(95)=2.65ms p(99)=3.14ms max=7.74ms
+    http_req_failed................: 0.00%  0 out of 7207
+    http_reqs......................: 7207   40.034853/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.87ms min=4.13ms med=4.77ms p(90)=5.33ms p(95)=5.62ms p(99)=6.24ms max=11.1ms
+    iterations.....................: 3601   20.003539/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-13c4f14674ee Creating 
+ Container webhook-platform-reconcile-run-13c4f14674ee Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-k6-run-f532e0d5755d Creating 
+ Container webhook-platform-k6-run-f532e0d5755d Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.63ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.13ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7202    40.006934/s
+    checks_succeeded...: 100.00% 7202 out of 7202
+    checks_failed......: 0.00%   0 out of 7202
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.31ms min=1.63ms med=2.28ms p(90)=2.62ms p(95)=2.83ms p(99)=3.41ms max=21.4ms 
+      { expected_response:true }...: avg=2.31ms min=1.63ms med=2.28ms p(90)=2.62ms p(95)=2.83ms p(99)=3.41ms max=21.4ms 
+      { name:create order }........: avg=2.5ms  min=1.89ms med=2.43ms p(90)=2.7ms  p(95)=2.97ms p(99)=3.63ms max=21.4ms 
+      { name:pay order }...........: avg=2.13ms min=1.63ms med=2.08ms p(90)=2.28ms p(95)=2.62ms p(99)=3.13ms max=4.82ms 
+    http_req_failed................: 0.00%  0 out of 7207
+    http_reqs......................: 7207   40.034709/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.89ms min=4.08ms med=4.78ms p(90)=5.33ms p(95)=5.66ms p(99)=6.29ms max=23.73ms
+    iterations.....................: 3601   20.003467/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-9c3a58546519 Creating 
+ Container webhook-platform-reconcile-run-9c3a58546519 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-6407c0885f6e Creating 
+ Container webhook-platform-k6-run-6407c0885f6e Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.6ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.14ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7200    39.997019/s
+    checks_succeeded...: 100.00% 7200 out of 7200
+    checks_failed......: 0.00%   0 out of 7200
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.33ms min=1.69ms med=2.29ms p(90)=2.6ms  p(95)=2.82ms p(99)=3.45ms max=12.39ms
+      { expected_response:true }...: avg=2.33ms min=1.69ms med=2.29ms p(90)=2.6ms  p(95)=2.82ms p(99)=3.45ms max=12.39ms
+      { name:create order }........: avg=2.5ms  min=1.96ms med=2.42ms p(90)=2.68ms p(95)=2.92ms p(99)=3.6ms  max=12.39ms
+      { name:pay order }...........: avg=2.16ms min=1.69ms med=2.1ms  p(90)=2.32ms p(95)=2.66ms p(99)=3.14ms max=11.17ms
+    http_req_failed................: 0.00%  0 out of 7205
+    http_reqs......................: 7205   40.024795/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.93ms min=4.03ms med=4.8ms  p(90)=5.34ms p(95)=5.66ms p(99)=6.6ms  max=18.58ms
+    iterations.....................: 3600   19.99851/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-59ff76bbbc7f Creating 
+ Container webhook-platform-reconcile-run-59ff76bbbc7f Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-c0d898ad84d7 Creating 
+ Container webhook-platform-k6-run-c0d898ad84d7 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.59ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.25ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7202    40.00711/s
+    checks_succeeded...: 100.00% 7202 out of 7202
+    checks_failed......: 0.00%   0 out of 7202
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.3ms  min=1.65ms med=2.26ms p(90)=2.57ms p(95)=2.79ms p(99)=3.44ms max=12.8ms 
+      { expected_response:true }...: avg=2.3ms  min=1.65ms med=2.26ms p(90)=2.57ms p(95)=2.79ms p(99)=3.44ms max=12.8ms 
+      { name:create order }........: avg=2.46ms min=1.91ms med=2.39ms p(90)=2.65ms p(95)=2.88ms p(99)=3.59ms max=12.8ms 
+      { name:pay order }...........: avg=2.14ms min=1.65ms med=2.08ms p(90)=2.28ms p(95)=2.68ms p(99)=3.25ms max=11.83ms
+    http_req_failed................: 0.00%  0 out of 7207
+    http_reqs......................: 7207   40.034885/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.86ms min=4.11ms med=4.73ms p(90)=5.3ms  p(95)=5.62ms p(99)=6.51ms max=17.98ms
+    iterations.....................: 3601   20.003555/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-c5dfdb8b3922 Creating 
+ Container webhook-platform-reconcile-run-c5dfdb8b3922 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-01e308e068d5 Creating 
+ Container webhook-platform-k6-run-01e308e068d5 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=4.52ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.33ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7202    40.007275/s
+    checks_succeeded...: 100.00% 7202 out of 7202
+    checks_failed......: 0.00%   0 out of 7202
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.31ms min=1.57ms med=2.27ms p(90)=2.61ms p(95)=2.88ms p(99)=3.69ms max=14.93ms
+      { expected_response:true }...: avg=2.31ms min=1.57ms med=2.27ms p(90)=2.61ms p(95)=2.88ms p(99)=3.69ms max=14.93ms
+      { name:create order }........: avg=2.49ms min=1.97ms med=2.41ms p(90)=2.7ms  p(95)=3.03ms p(99)=4.52ms max=14.93ms
+      { name:pay order }...........: avg=2.13ms min=1.76ms med=2.06ms p(90)=2.31ms p(95)=2.7ms  p(99)=3.33ms max=8.71ms 
+    http_req_failed................: 0.00%  0 out of 7207
+    http_reqs......................: 7207   40.03505/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.89ms min=4.17ms med=4.74ms p(90)=5.35ms p(95)=5.68ms p(99)=7.82ms max=19.1ms 
+    iterations.....................: 3601   20.003637/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-710ec1bb2137 Creating 
+ Container webhook-platform-reconcile-run-710ec1bb2137 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-3d2194ac2ff4 Creating 
+ Container webhook-platform-k6-run-3d2194ac2ff4 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.75ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.22ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7202    40.007045/s
+    checks_succeeded...: 100.00% 7202 out of 7202
+    checks_failed......: 0.00%   0 out of 7202
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.3ms  min=1.69ms med=2.26ms p(90)=2.6ms  p(95)=2.8ms  p(99)=3.55ms max=13.75ms
+      { expected_response:true }...: avg=2.3ms  min=1.69ms med=2.26ms p(90)=2.6ms  p(95)=2.8ms  p(99)=3.55ms max=13.75ms
+      { name:create order }........: avg=2.47ms min=1.92ms med=2.41ms p(90)=2.67ms p(95)=2.91ms p(99)=3.75ms max=13.75ms
+      { name:pay order }...........: avg=2.13ms min=1.69ms med=2.07ms p(90)=2.3ms  p(95)=2.65ms p(99)=3.22ms max=8.13ms 
+    http_req_failed................: 0.00%  0 out of 7207
+    http_reqs......................: 7207   40.03482/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.87ms min=4.04ms med=4.75ms p(90)=5.3ms  p(95)=5.66ms p(99)=6.51ms max=17.5ms 
+    iterations.....................: 3601   20.003523/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-1582ff845048 Creating 
+ Container webhook-platform-reconcile-run-1582ff845048 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-f4a44d9f5f17 Creating 
+ Container webhook-platform-k6-run-f4a44d9f5f17 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=4.17ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.19ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7200    39.997048/s
+    checks_succeeded...: 100.00% 7200 out of 7200
+    checks_failed......: 0.00%   0 out of 7200
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.3ms  min=1.66ms med=2.25ms p(90)=2.58ms p(95)=2.78ms p(99)=3.56ms max=14.52ms
+      { expected_response:true }...: avg=2.3ms  min=1.66ms med=2.25ms p(90)=2.58ms p(95)=2.78ms p(99)=3.56ms max=14.52ms
+      { name:create order }........: avg=2.48ms min=1.84ms med=2.4ms  p(90)=2.66ms p(95)=2.91ms p(99)=4.17ms max=14.52ms
+      { name:pay order }...........: avg=2.12ms min=1.66ms med=2.07ms p(90)=2.26ms p(95)=2.54ms p(99)=3.19ms max=7.9ms  
+    http_req_failed................: 0.00%  0 out of 7205
+    http_reqs......................: 7205   40.024824/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.86ms min=3.99ms med=4.72ms p(90)=5.25ms p(95)=5.63ms p(99)=6.93ms max=21.19ms
+    iterations.....................: 3600   19.998524/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-523148ea3e93 Creating 
+ Container webhook-platform-reconcile-run-523148ea3e93 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-k6-run-041b4b06be2c Creating 
+ Container webhook-platform-k6-run-041b4b06be2c Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.5ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.17ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7200    39.99711/s
+    checks_succeeded...: 100.00% 7200 out of 7200
+    checks_failed......: 0.00%   0 out of 7200
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.3ms  min=1.71ms med=2.27ms p(90)=2.6ms  p(95)=2.81ms p(99)=3.34ms max=11.29ms
+      { expected_response:true }...: avg=2.3ms  min=1.71ms med=2.27ms p(90)=2.6ms  p(95)=2.81ms p(99)=3.34ms max=11.29ms
+      { name:create order }........: avg=2.48ms min=1.88ms med=2.42ms p(90)=2.68ms p(95)=2.94ms p(99)=3.5ms  max=11.29ms
+      { name:pay order }...........: avg=2.13ms min=1.77ms med=2.07ms p(90)=2.27ms p(95)=2.58ms p(99)=3.17ms max=9.17ms 
+    http_req_failed................: 0.00%  0 out of 7205
+    http_reqs......................: 7205   40.024886/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.86ms min=4.05ms med=4.76ms p(90)=5.32ms p(95)=5.63ms p(99)=6.25ms max=16.37ms
+    iterations.....................: 3600   19.998555/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 40     min=40        max=40
+
+    NETWORK
+    data_received..................: 5.6 MB 31 kB/s
+    data_sent......................: 1.9 MB 11 kB/s
+
+
+
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-reconcile-run-a55d05695710 Creating 
+ Container webhook-platform-reconcile-run-a55d05695710 Created 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-webhook-dispatcher-1 Recreate 
+ Container webhook-platform-webhook-dispatcher-1 Recreated 
+ Container webhook-platform-webhook-dispatcher-1 Starting 
+ Container webhook-platform-webhook-dispatcher-1 Started 
+ Container webhook-platform-webhook-dispatcher-1 Waiting 
+ Container webhook-platform-webhook-dispatcher-1 Healthy 
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 

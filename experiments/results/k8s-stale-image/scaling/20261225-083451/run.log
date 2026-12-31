@@ -1,0 +1,63 @@
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 08:35:25 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+ Container webhook-platform-k6-run-7d8493d57377 Creating 
+ Container webhook-platform-k6-run-7d8493d57377 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=6.62ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=5.83ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 24000   399.905545/s
+    checks_succeeded...: 100.00% 24000 out of 24000
+    checks_failed......: 0.00%   0 out of 24000
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.49ms min=884.8µs med=2.11ms p(90)=3.54ms p(95)=4.65ms p(99)=6.3ms   max=21.71ms
+      { expected_response:true }...: avg=2.49ms min=884.8µs med=2.11ms p(90)=3.54ms p(95)=4.65ms p(99)=6.3ms   max=21.71ms
+      { name:create order }........: avg=2.6ms  min=1.61ms  med=2.17ms p(90)=3.8ms  p(95)=4.87ms p(99)=6.62ms  max=21.71ms
+      { name:pay order }...........: avg=2.37ms min=1.52ms  med=2.03ms p(90)=3.27ms p(95)=4.38ms p(99)=5.83ms  max=21.13ms
+    http_req_failed................: 0.00%  0 out of 24005
+    http_reqs......................: 24005  399.988858/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.21ms min=3.41ms  med=4.5ms  p(90)=7.73ms p(95)=9.15ms p(99)=11.55ms max=32.6ms 
+    iterations.....................: 12000  199.952772/s
+    vus............................: 1      min=1          max=2  
+    vus_max........................: 400    min=400        max=400
+
+    NETWORK
+    data_received..................: 19 MB  310 kB/s
+    data_sent......................: 6.4 MB 106 kB/s
+
+
+
+Error: UPGRADE FAILED: context deadline exceeded
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 08:46:38 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 4
+TEST SUITE: None

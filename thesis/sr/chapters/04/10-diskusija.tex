@@ -1,0 +1,54 @@
+\section{Diskusija}
+\label{sec:diskusija}
+
+\textbf{Granica je tamo gde je i predviđena, ali se dostiže ranije nego što pokazuju
+sami radnici.} Odeljak~\ref{sec:dizajn-propusnosti} predviđa da sistem najpre
+ograničava konfiguracija, a zatim baza, i merenja to potvrđuju. Jednog ili dva
+radnika ograničava njihov sopstveni kapacitet, a od četiri radnika nadalje granica je
+baza. Mereni sami, radnici prelaze 1.700 isporuka u sekundi i ne iscrpljuju bazu
+(tabela~\ref{tab:skaliranje}), dok ceo tok obrade na istoj bazi održava oko 1.400.
+Razlika je posao pre radnika: PostgreSQL čuva i porudžbinu, zapis izlaznog reda,
+zapis ulaznog reda i posao. Merenje samih radnika zato bi precenilo mogućnosti
+sistema.
+
+\textbf{Cena trajnosti.} Za trajno čuvanje stanja jedne isporuke potrebno je nekoliko
+kratkih transakcija koje ukupno troše oko 2,4~ms procesorskog vremena na PostgreSQL
+serveru. Te iste transakcije su razlog što u odeljku~\ref{sec:otkazi} nijedan
+događaj nije izgubljen. Za platformu srednje veličine to je prihvatljiva cena: jedan
+server baze sa osam vCPU podnosi oko 2.600 isporuka u sekundi, a ne postoji drugi
+sistem za skladištenje koji bi sa njim morao da se usklađuje.
+
+\textbf{Kako ići dalje.} Rezultati ukazuju na redosled koraka. Prvi je veći server
+baze, jer ne traži izmenu koda, a dao je 1,86 puta veću propusnost. Drugi je manje
+posla u bazi po isporuci, na primer upis rezultata više isporuka u jednoj
+transakciji. Treći je podela podataka po trgovcima na više baza, što model
+dozvoljava, jer svaka porudžbina, događaj i isporuka pripadaju tačno jednom trgovcu. Više radnika
+pomaže samo dok su radnici granica, a promena podešavanja sistema PostgreSQL donela
+je malo.
+
+\textbf{Praktične pouke.} Udvostručavanje broja poruka koje dispečer istovremeno
+obrađuje smanjilo je propusnost za četvrtinu, verovatno zbog manjka procesorskog
+vremena za radnike. Uz to, kratki testovi daju previše povoljne
+rezultate: brzina
+koja je prošla tri koraka od dva minuta nije održana deset minuta.
+
+\subsection*{Ograničenja merenja}
+
+\begin{itemize}
+  \item Koraci od deset minuta pokrenuti su po jednom. Brzine su razmaknute po 200
+    isporuka u sekundi, pa je prava granica između poslednje održane i sledeće
+    brzine.
+  \item Opterećenje je sintetičko: četiri trgovca, svaki sa jednom krajnjom tačkom
+    uobičajenog odziva, i male poruke. Spore krajnje tačke duže zauzimaju mesta i za istu brzinu
+    traže više radnika, a događaj sa više pretplatnika pravi više isporuka po
+    porudžbini.
+  \item Deset minuta ne pokazuje uticaj tabela koje rastu danima ni svakodnevnog
+    čišćenja.
+  \item Otkazi i izolacija ispitani su pri malim brzinama. Testovi pokazuju da
+    mehanizmi rade, a ne kako se sistem oporavlja od pada pri svojoj najvećoj
+    brzini.
+  \item PostgreSQL i NATS rade bez replika. Sinhrona replikacija, koja bi u produkciji
+    bila potrebna, usporava svaku potvrdu transakcije, a njen uticaj nije izmeren.
+  \item Izmerene vrednosti zavise od hardvera. Za druga okruženja korisniji
+    pokazatelji mogu biti procesorsko vreme po isporuci i mesto nastanka uskog grla.
+\end{itemize}

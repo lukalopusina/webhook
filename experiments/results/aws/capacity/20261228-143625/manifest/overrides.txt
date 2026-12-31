@@ -1,0 +1,3 @@
+series=pg8-default-hold
+db_instance=m7g.2xlarge
+POSTGRES_CPUS=8

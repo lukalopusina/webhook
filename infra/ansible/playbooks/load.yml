@@ -1,0 +1,48 @@
+# make infra-load SCENARIO=... RATE=...: runs a k6 scenario on the load host
+# against the deployed stage, as `make load` does locally, and copies the
+# summary to load/results/aws/<stage>/ on the controller.
+- name: Run a k6 scenario
+  hosts: load
+  become: true
+  vars:
+    scenario: baseline
+    k6_env: {}
+  tasks:
+    - name: Read the stage
+      ansible.builtin.include_role:
+        name: compose_stack
+        tasks_from: facts
+        public: true
+
+    - name: Choose the summary path
+      ansible.builtin.set_fact:
+        summary: "results/aws/{{ stage }}/{{ scenario }}-{{ now(fmt='%Y%m%d-%H%M%S') }}.json"
+
+    - name: Create the stage's results directory
+      ansible.builtin.file:
+        path: "{{ project_dir }}/load/results/aws/{{ stage }}"
+        state: directory
+        owner: "1000"
+        group: "1000"
+        mode: "0755"
+
+    - name: Run k6
+      ansible.builtin.command:
+        cmd: >-
+          {{ compose_cmd }} run --rm --no-deps -e STAGE={{ stage }}
+          {% for name, value in k6_env.items() %}-e {{ name }}={{ value }} {% endfor %}
+          k6 run --out opentelemetry --summary-export {{ summary }} scenarios/{{ scenario }}.js
+        chdir: "{{ project_dir }}"
+      register: k6_run
+      async: 14400
+      poll: 15
+
+    - name: Show the k6 summary
+      ansible.builtin.debug:
+        msg: "{{ k6_run.stdout_lines[-60:] }}"
+
+    - name: Copy the summary to the controller
+      ansible.builtin.fetch:
+        src: "{{ project_dir }}/load/{{ summary }}"
+        dest: "{{ repo_root }}/load/{{ summary }}"
+        flat: true

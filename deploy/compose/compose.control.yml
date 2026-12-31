@@ -1,0 +1,57 @@
+# The web page of the running stage: live-control feeds it and starts, stops,
+# and crashes instances. Used by `make up`, `make demo`, and `make live`. It is
+# separate from compose.yml because it works only where all containers run on
+# one Docker host; the AWS setup and the experiments do not use it.
+
+services:
+  live-control:
+    image: webhook-platform/go:local
+    build:
+      context: ../..
+      dockerfile: deploy/docker/go.Dockerfile
+    profiles: ["ui"]
+    command: ["live-control"]
+    # Root to use the Docker socket, which controls all of Docker on this
+    # machine. The service has no published port and accepts only start, stop,
+    # and crash for the services listed in its code.
+    user: "0:0"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      DATABASE_URL: postgres://webhooks:webhooks@postgres:5432/webhooks?sslmode=disable
+      API_URL: http://commerce-api:8080
+      API_TOKEN: ${API_OPERATOR_TOKEN:-local-operator-token-change-me}
+      SIMULATOR_URL: http://merchant-simulator:8090
+      NATS_URL: nats://nats:4222
+      NATS_MONITOR_URL: http://nats:8222
+      METRICS_URL: http://victoriametrics:8428
+      COMPOSE_PROJECT: ${COMPOSE_PROJECT_NAME:-webhook-platform}
+      # Orders wait until they are resumed on the page, so that they do not mix
+      # with those of `make load` and the experiments.
+      ORDERS_PAUSED: "true"
+      STAGE: ${STAGE:-}
+      PIPELINE_MODE: ${PIPELINE_MODE:-sync}
+      # Shown on the page.
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-32}
+      WORKER_LEASE: ${WORKER_LEASE:-30s}
+      ISOLATION_MODE: ${ISOLATION_MODE:-none}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      merchant-simulator:
+        condition: service_healthy
+      commerce-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8100/healthz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  web:
+    environment:
+      NUXT_CONTROL_BASE: http://live-control:8100
+    depends_on:
+      live-control:
+        condition: service_healthy

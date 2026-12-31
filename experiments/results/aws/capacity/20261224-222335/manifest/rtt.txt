@@ -1,0 +1,5 @@
+platform -> db: rtt min/avg/max/mdev = 0.133/0.151/0.195/0.015 ms
+platform -> nats: rtt min/avg/max/mdev = 0.133/0.169/0.187/0.012 ms
+platform -> simulator: rtt min/avg/max/mdev = 0.124/0.160/0.229/0.025 ms
+load -> platform: rtt min/avg/max/mdev = 0.117/0.148/0.224/0.025 ms
+nats -> db: rtt min/avg/max/mdev = 0.136/0.182/0.208/0.016 ms

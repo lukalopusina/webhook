@@ -1,0 +1,25 @@
+# Thesis build output and generated figures (rebuilt by `make thesis`)
+thesis/build/
+thesis/figures/generated/*
+!thesis/figures/generated/.gitkeep
+
+.DS_Store
+__pycache__/
+
+# Never commit secrets or Terraform state
+.env
+*.pem
+*.key
+.terraform/
+*.tfstate*
+*.tfvars
+
+# Last stage started with `make up STAGE=...`
+.stage
+
+# AWS environment: SSH key (make infra-up) and Terragrunt working copies
+infra/.secrets/
+.terragrunt-cache/
+
+# Ad-hoc `make load` summaries (experiment results live in experiments/results/)
+load/results/

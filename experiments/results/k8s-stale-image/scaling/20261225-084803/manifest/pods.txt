@@ -1,0 +1,8 @@
+NAME                                 READY   STATUS    RESTARTS   AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+commerce-api-65bd6b944f-hkbz4        1/1     Running   0          13m   10.42.4.191   k8s-node-1   <none>           <none>
+delivery-worker-7969f8fb88-h88sv     1/1     Running   0          11m   10.42.2.33    k8s-node-2   <none>           <none>
+otel-collector-4zljh                 1/1     Running   0          13m   10.42.1.177   k8s-node-3   <none>           <none>
+otel-collector-dppgh                 1/1     Running   0          13m   10.42.4.192   k8s-node-1   <none>           <none>
+otel-collector-xhw6p                 1/1     Running   0          13m   10.42.2.28    k8s-node-2   <none>           <none>
+outbox-relay-7c6b747855-8qcqm        1/1     Running   0          13m   10.42.2.29    k8s-node-2   <none>           <none>
+webhook-dispatcher-cbf86c5d7-q6g6l   1/1     Running   0          13m   10.42.1.178   k8s-node-3   <none>           <none>

@@ -1,0 +1,3 @@
+nodes,workers,concurrency,conns_per_worker,conns_total,rep,latency_ms,jobs,seconds,deliveries_per_s,ideal_per_s,attempt_p50_ms,claim_p95_ms,postgres_cpu,workers_cpu,simulator_cpu,lock_wait_sessions
+1,4,16,8,32,1,200,402,3.18,126.4,320.0,255.288,16.3,,0.0,,0
+1+2,4,16,8,32,1,200,402,3.25,123.7,320.0,,4.058,0.0,0.009,0.0,0

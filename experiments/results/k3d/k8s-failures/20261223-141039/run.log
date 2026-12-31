@@ -1,0 +1,370 @@
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Wed Dec 23 14:10:45 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 9
+TEST SUITE: None
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=395.66ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=144.53ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 402     10.0248/s
+    checks_succeeded...: 100.00% 402 out of 402
+    checks_failed......: 0.00%   0 out of 402
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=23.34ms min=1.34ms med=4.91ms  p(90)=38.08ms  p(95)=111.02ms p(99)=347.32ms max=645.74ms
+      { expected_response:true }...: avg=23.34ms min=1.34ms med=4.91ms  p(90)=38.08ms  p(95)=111.02ms p(99)=347.32ms max=645.74ms
+      { name:create order }........: avg=32.47ms min=2.61ms med=5.82ms  p(90)=76.03ms  p(95)=200.94ms p(99)=395.66ms max=474.63ms
+      { name:pay order }...........: avg=14.55ms min=1.34ms med=3.52ms  p(90)=28.29ms  p(95)=44.49ms  p(99)=144.53ms max=645.74ms
+    http_req_failed................: 0.00%  0 out of 407
+    http_reqs......................: 407    10.149487/s
+
+    EXECUTION
+    iteration_duration.............: avg=50.66ms min=4.75ms med=11.58ms p(90)=106.37ms p(95)=277.61ms p(99)=505ms    max=1.13s   
+    iterations.....................: 201    5.0124/s
+    vus............................: 0      min=0        max=4 
+    vus_max........................: 10     min=10       max=10
+
+    NETWORK
+    data_received..................: 313 kB 7.8 kB/s
+    data_sent......................: 112 kB 2.8 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Wed Dec 23 14:11:56 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 10
+TEST SUITE: None
+pod "delivery-worker-dc9697bc7-2qh9m" deleted
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=128.68ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=41.77ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 402     9.931303/s
+    checks_succeeded...: 100.00% 402 out of 402
+    checks_failed......: 0.00%   0 out of 402
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=10.49ms min=1.25ms med=4.65ms  p(90)=19.17ms p(95)=31.05ms p(99)=125.65ms max=246.76ms
+      { expected_response:true }...: avg=10.49ms min=1.25ms med=4.65ms  p(90)=19.17ms p(95)=31.05ms p(99)=125.65ms max=246.76ms
+      { name:create order }........: avg=12.94ms min=3.03ms med=6.12ms  p(90)=22.31ms p(95)=50.03ms p(99)=128.68ms max=218.1ms 
+      { name:pay order }...........: avg=6.92ms  min=1.25ms med=2.79ms  p(90)=13.9ms  p(95)=22.29ms p(99)=41.77ms  max=202.14ms
+    http_req_failed................: 0.00%  0 out of 407
+    http_reqs......................: 407    10.054827/s
+
+    EXECUTION
+    iteration_duration.............: avg=22.8ms  min=5.2ms  med=11.12ms p(90)=44.91ms p(95)=77.79ms p(99)=214.69ms max=245.82ms
+    iterations.....................: 201    4.965652/s
+    vus............................: 1      min=0        max=1 
+    vus_max........................: 10     min=10       max=10
+
+    NETWORK
+    data_received..................: 313 kB 7.7 kB/s
+    data_sent......................: 112 kB 2.8 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Wed Dec 23 14:12:45 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 11
+TEST SUITE: None
+Warning: Immediate deletion does not wait for confirmation that the running resource has been terminated. The resource may continue to run on the cluster indefinitely.
+pod "delivery-worker-dc9697bc7-g64tr" force deleted
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=1.07s
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=515.94ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 400     9.913027/s
+    checks_succeeded...: 100.00% 400 out of 400
+    checks_failed......: 0.00%   0 out of 400
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=54.72ms min=1.64ms med=4.42ms p(90)=114.83ms p(95)=383.88ms p(99)=922.2ms  max=1.41s   
+      { expected_response:true }...: avg=54.72ms min=1.64ms med=4.42ms p(90)=114.83ms p(95)=383.88ms p(99)=922.2ms  max=1.41s   
+      { name:create order }........: avg=78.88ms min=2.2ms  med=5.13ms p(90)=267.52ms p(95)=498.41ms p(99)=1.07s    max=1.41s   
+      { name:pay order }...........: avg=30.77ms min=1.64ms med=3.19ms p(90)=41.36ms  p(95)=94.64ms  p(99)=515.94ms max=927.82ms
+    http_req_failed................: 0.00%  0 out of 405
+    http_reqs......................: 405    10.03694/s
+
+    EXECUTION
+    iteration_duration.............: avg=123.7ms min=4.43ms med=9.17ms p(90)=438.03ms p(95)=823.48ms p(99)=1.34s    max=1.76s   
+    iterations.....................: 200    4.956513/s
+    vus............................: 1      min=0        max=9 
+    vus_max........................: 10     min=10       max=10
+
+    NETWORK
+    data_received..................: 311 kB 7.7 kB/s
+    data_sent......................: 111 kB 2.8 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Wed Dec 23 14:13:35 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 12
+TEST SUITE: None
+deployment.apps/delivery-worker restarted
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=74.7ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=38.74ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 402     10.034939/s
+    checks_succeeded...: 100.00% 402 out of 402
+    checks_failed......: 0.00%   0 out of 402
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=6.99ms min=1.06ms med=3.69ms p(90)=13.24ms p(95)=22.42ms p(99)=70.05ms max=104.54ms
+      { expected_response:true }...: avg=6.99ms min=1.06ms med=3.69ms p(90)=13.24ms p(95)=22.42ms p(99)=70.05ms max=104.54ms
+      { name:create order }........: avg=8.8ms  min=2.14ms med=4.55ms p(90)=16.83ms p(95)=27.52ms p(99)=74.7ms  max=104.54ms
+      { name:pay order }...........: avg=5.27ms min=1.34ms med=2.7ms  p(90)=10.97ms p(95)=15.29ms p(99)=38.74ms max=70.06ms 
+    http_req_failed................: 0.00%  0 out of 407
+    http_reqs......................: 407    10.159751/s
+
+    EXECUTION
+    iteration_duration.............: avg=16.2ms min=3.93ms med=8.72ms p(90)=30.8ms  p(95)=52.23ms p(99)=95.23ms max=296.27ms
+    iterations.....................: 201    5.017469/s
+    vus............................: 0      min=0        max=0 
+    vus_max........................: 10     min=10       max=10
+
+    NETWORK
+    data_received..................: 313 kB 7.8 kB/s
+    data_sent......................: 112 kB 2.8 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Wed Dec 23 14:14:25 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 13
+TEST SUITE: None
+node/k3d-wp-agent-2 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/svclb-commerce-api-ef739e63-7xlbx, webhook-platform/otel-collector-p5s9d
+evicting pod webhook-platform/webhook-dispatcher-546ff6c696-kjplw
+evicting pod webhook-platform/merchant-simulator-599f957c89-mclkp
+evicting pod webhook-platform/delivery-worker-58bd4c95c-nbv2f
+evicting pod webhook-platform/migrate-fhcpl
+evicting pod webhook-platform/postgres-6d78fd5fdb-stlnt
+evicting pod webhook-platform/victoriametrics-6b768d79bc-zhj9q
+pod/migrate-fhcpl evicted
+pod/webhook-dispatcher-546ff6c696-kjplw evicted
+pod/delivery-worker-58bd4c95c-nbv2f evicted
+pod/merchant-simulator-599f957c89-mclkp evicted
+pod/victoriametrics-6b768d79bc-zhj9q evicted
+pod/postgres-6d78fd5fdb-stlnt evicted
+node/k3d-wp-agent-2 drained
+time="2026-12-23T13:14:55Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:14:55Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:14:55Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:14:55Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:14:55Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:14:55Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:14:55Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:14:55Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:14:55Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:14:56Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:14:56Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:14:56Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:14:56Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:14:56Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:14:56Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:14:56Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:14:56Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:14:56Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:14:57Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:14:57Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:14:57Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:14:57Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:14:58Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:14:58Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:14:58Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:14:58Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:14:58Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:14:59Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:14:59Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:14:59Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:14:59Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:14:59Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:15:00Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:15:00Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:15:00Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:15:00Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:15:00Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:15:01Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:15:01Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:15:01Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:15:01Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:15:01Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:15:02Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:15:02Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:15:02Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:15:02Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:15:02Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:15:03Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:15:03Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:15:03Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:15:03Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:15:03Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:15:04Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:15:04Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:15:04Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:15:04Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:15:04Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:15:05Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:15:05Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:15:05Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:15:05Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:15:05Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:15:06Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:15:06Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:15:07Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:15:07Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:15:07Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:15:07Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:15:07Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:15:08Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:15:08Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:15:08Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:15:08Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:15:08Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:15:08Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:15:08Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:15:08Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg23a61bkjxa4zg0t8fk/orders\": EOF"
+time="2026-12-23T13:15:09Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg261s8bmpm4w3htd1n0/orders\": EOF"
+time="2026-12-23T13:15:09Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+time="2026-12-23T13:15:09Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsfykmfe2pqhrt7xsj8my/orders\": EOF"
+time="2026-12-23T13:15:09Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:28080/v1/merchants/mer_01mahfsg1x06g4p51sr9zkgfk7/orders\": EOF"
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✗ 'rate>0.99' rate=61.53%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=4s
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=49.23ms
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=37.65%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 234    3.329087/s
+    checks_succeeded...: 61.53% 144 out of 234
+    checks_failed......: 38.46% 90 out of 234
+
+    ✗ status is 201
+      ↳  44% — ✓ 72 / ✗ 90
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=175.57ms min=0s     med=4.37ms p(90)=31.09ms p(95)=2s      p(99)=4s      max=8.02s  
+      { expected_response:true }...: avg=8.25ms   min=1.27ms med=4.77ms p(90)=20.64ms p(95)=27.88ms p(99)=52.5ms  max=60.19ms
+      { name:create order }........: avg=255.8ms  min=0s     med=5ms    p(90)=58.07ms p(95)=2s      p(99)=4s      max=8.02s  
+      { name:pay order }...........: avg=6.21ms   min=1.27ms med=2.35ms p(90)=14.93ms p(95)=27.85ms p(99)=49.23ms max=60.19ms
+    http_req_failed................: 37.65% 90 out of 239
+    http_reqs......................: 239    3.400222/s
+
+    EXECUTION
+    dropped_iterations.............: 19     0.27031/s
+    iteration_duration.............: avg=263.79ms min=3.42ms med=9.4ms  p(90)=85.46ms p(95)=2s      p(99)=4.01s   max=8.03s  
+    iterations.....................: 162    2.304753/s
+    vus............................: 20     min=0         max=27
+    vus_max........................: 29     min=10        max=29
+
+    NETWORK
+    data_received..................: 115 kB 1.6 kB/s
+    data_sent......................: 72 kB  1.0 kB/s
+
+
+
+time="2026-12-23T13:15:40Z" level=error msg="thresholds on metrics 'checks, http_req_failed' have been crossed"
+node/k3d-wp-agent-2 uncordoned
+Error: UPGRADE FAILED: client rate limiter Wait returned an error: rate: Wait(n=1) would exceed context deadline

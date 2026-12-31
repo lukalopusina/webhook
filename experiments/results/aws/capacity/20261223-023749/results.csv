@@ -1,0 +1,6 @@
+stage,rate,iterations,iterations_per_s,dropped,api_failed_pct,api_p50_ms,api_p95_ms,api_p99_ms,api_max_ms,committed_per_s,recorded_per_s,delivered_per_s,backlog_end,backlog_slope_per_s,drain_s,sustainable,api_cpu,relay_cpu,dispatcher_cpu,workers_cpu,postgres_cpu,nats_cpu,simulator_cpu
+stage4-outbox-inbox,25,3001,25.01,0,0,2.21,2.79,3.32,6.79,49.7,49.7,49.7,0,0.01,0,1,0.042,0.017,0.061,,0.111,0.022,0.022
+stage4-outbox-inbox,50,6000,50.0,0,0,2.14,2.96,3.86,21.3,99.3,99.3,99.3,0,0.02,1,1,0.073,0.019,0.103,,0.199,0.026,0.032
+stage4-outbox-inbox,100,12001,100.0,0,0,2.12,3.19,5.18,27.0,198.5,198.5,198.5,0,-0.0,1,1,0.128,0.022,0.18,,0.371,0.033,0.048
+stage4-outbox-inbox,200,24000,199.99,0,0,2.17,3.64,5.53,28.32,397.0,397.0,397.0,0,0.08,0,1,0.235,0.028,0.343,,0.691,0.044,0.082
+stage4-outbox-inbox,400,48001,399.97,0,0,2.93,3.47,4.32,30.53,793.2,764.8,764.6,3293,31.73,5,0,0.435,0.04,0.698,,1.36,0.07,0.15

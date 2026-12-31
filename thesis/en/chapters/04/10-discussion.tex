@@ -1,0 +1,59 @@
+\section{Discussion}
+\label{sec:diskusija}
+
+\textbf{The limit is where the design put it, but earlier than the workers alone
+suggest.} Section~\ref{sec:dizajn-propusnosti} expects the system to be limited
+by configuration first and by the database second, and the measurements agree.
+One or two workers are limited by their own capacity, and from four on the
+database is the limit. Measured alone, the workers pass 1,700 deliveries per
+second without exhausting the database (Table~\ref{tab:skaliranje}), while the
+whole pipeline on the same database sustains about 1,400. The difference is the
+work before the workers: PostgreSQL also stores the order, the outbox record, the
+inbox record, and the job. A measurement of the workers alone would therefore
+overstate what the system can do.
+
+\textbf{Durability has a price, and it is paid in the database.} Every
+delivery passes through several short transactions, and together they cost about
+2.4~ms of PostgreSQL processor time. The same transactions are the reason no
+event was lost in Section~\ref{sec:otkazi}. For a platform of moderate size
+this is a good trade: one database server with eight processors carries about
+2,600 deliveries per second, and there is no second storage system to keep
+consistent with it.
+
+\textbf{Going further.} The results suggest an order of steps. The first is a
+larger database server, because it needs no change of the code and gave 1.86
+times the throughput. The second is less database work per delivery, for example
+recording the results of several deliveries in one transaction. The third is to
+split the data by merchant over several databases, which the model allows,
+because every order, event, and delivery belongs to exactly one merchant. More workers help only
+while the workers are the limit, and tuning the settings of PostgreSQL gave
+little.
+
+\textbf{Two practical lessons.} More concurrency before the bottleneck does
+harm. Doubling the dispatcher's concurrency lowered throughput by a quarter,
+most likely because it took processor time from the workers. And short tests flatter the
+system: a rate that passed three two-minute steps was not sustained for ten
+minutes.
+
+\subsection*{Limits of the Measurements}
+
+\begin{itemize}
+  \item The steps of ten minutes ran once each. The rates are 200 deliveries
+    per second apart, so the true limit lies between the last sustained
+    rate and the next one.
+  \item The load is synthetic: four merchants, one healthy endpoint each, and small
+    messages. Slow endpoints hold slots longer and need more workers for the
+    same rate, and an event with several subscribers creates more
+    deliveries per order.
+  \item Ten minutes do not show the effect of tables that grow for days, or of the
+    daily cleanup.
+  \item Failures and isolation were tested at low rates. The tests show that the
+    mechanisms work, not how the system recovers from a crash at its highest
+    rate.
+  \item PostgreSQL and NATS run without replicas. Synchronous replication, which
+    production would need, makes every commit slower, and its effect was not
+    measured.
+  \item The numbers belong to these machines. The relations between them, such as
+    the cost of a delivery and the place of the limit, are more likely to carry
+    over.
+\end{itemize}

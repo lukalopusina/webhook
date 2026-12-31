@@ -1,0 +1,119 @@
+\section{Correctness Under Failures}
+\label{sec:otkazi}
+
+\subsection{Crashes of Components}
+\label{sec:otkazi-komponenti}
+
+Each case in Table~\ref{tab:otkazi} runs for three minutes at 40 deliveries
+per second, about 7,200 deliveries, with two workers and healthy endpoints.
+The crash points are placed at the most unfavourable moments, exactly between
+two steps that cannot be made atomic, and a process that crashes there exits at
+once and is started again. In the last two cases a worker is killed from
+outside about every 18~s, or frozen for 25~s, longer than its lease, which is
+shortened to 10~s in this experiment. The endpoints then answer in 500~ms, so
+that the worker always has requests in progress. Isolation is switched off.
+
+\begin{table}[ht]
+  \centering
+  \caption[Failures of components]{Failures of components, about 7,200
+    deliveries per run (median of three runs, with the range in brackets where
+    the runs differ). No run lost an event or a delivery, and no run had a
+    duplicate delivery record or a duplicate business effect.}
+  \label{tab:otkazi}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+    \toprule
+    & & & Messages caught & Duplicate \\
+    Failure & Failures & Lost & by the inbox & receipts \\
+    \midrule
+    none & 0 & 0 & 0 & 0 \\
+    API crash after the commit & 18 [15--18] & 0 & 0 & 0 \\
+    relay crash after publishing, before marking & 15 [13--20] & 0 & 0 & 0 \\
+    broker unavailable for 30~s & 1 & 0 & 0 & 0 \\
+    dispatcher crash before acknowledging & 16 [9--20] & 0 & 25 [10--68] & 0 \\
+    worker crash after sending, before recording & 18 [14--18] & 0 & 0 & 20 [16--21] \\
+    worker killed about every 18~s & 10 & 0 & 0 & 4 [0--4] \\
+    worker frozen for 25~s & 1 & 0 & 0 & 10 [9--13] \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+No event and no delivery was lost in any of the 24 runs. Each mechanism is
+visible in the row it was built for:
+
+\begin{itemize}
+  \item After an \textbf{API crash} the event is already in the outbox, so the
+    relay publishes it although the API is gone.
+  \item After a \textbf{relay crash} the same events are published again, and the
+    broker drops them within its deduplication window, so the inbox has nothing
+    to catch.
+  \item During the \textbf{broker outage} the events wait in the outbox. They
+    were all delivered within about 3~s after the broker returned.
+  \item After a \textbf{dispatcher crash} the broker delivers the messages again.
+    The inbox recognised between 10 and 68 of them per run, and none caused a
+    second delivery.
+  \item After a \textbf{worker failure} the jobs return when the lease expires, and
+    the other worker completes them. The frozen worker woke up and tried to
+    write its outdated results: all 10 [9--13] were rejected by the fencing
+    token.
+\end{itemize}
+
+Duplicate receipts appear only where a worker failed with requests in progress.
+The merchant had accepted the request, but the worker did not live to record
+it, so another worker sent it again. In the worst case this was 21 of about 7,200
+deliveries. No mechanism on the sender's side can prevent it, and the
+simulator recognised every one of them by its \texttt{webhook-id}.
+
+There were no redundant attempts: no delivery was sent after its success had been
+recorded. With the frozen worker, 3--4 deliveries per run have one more attempt after the
+successful one, but it was sent before that success was written, so it counts as a
+duplicate receipt.
+
+The system was also run with six workers on a three-node Kubernetes cluster,
+where a worker was deleted normally and by force, all workers were restarted
+one after another, and a whole node was drained or powered off. In all 18 runs
+nothing was lost and nothing was delivered twice. These failures were milder than
+those in the table, because in none of them did a worker stop in the middle of
+a request.
+
+\subsection{Outage of the Endpoints}
+\label{sec:otkazi-odredista}
+
+In the second test the platform is healthy and the merchants are not. At a load
+of 20 deliveries per second, all four endpoints return 503 for 60 seconds. One
+worker runs with the default retry settings, once without and once with the
+recovery limit of Section~\ref{sec:ponavljanje} set to 10 requests per second
+per endpoint. The results are in Table~\ref{tab:otkaz-odredista}.
+
+\begin{table}[ht]
+  \centering
+  \caption[A 60-second outage of all endpoints]{A 60-second outage of all
+    endpoints, exponential backoff with full jitter (median of three runs)}
+  \label{tab:otkaz-odredista}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}
+    \toprule
+    & Without limit & Limit of 10/s \\
+    \midrule
+    Deliveries that failed for good & 4.5\,\% & 0 \\
+    Attempts per delivery & 3.01 & 1.68 \\
+    Requests per second during the outage & 121 & 40 \\
+    Peak after recovery, relative to the offered rate & 6.1$\times$ & 3.3$\times$ \\
+    Last affected delivery completed after recovery & 57.8~s & 44.4~s \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Without the limit, retries multiplied the load on endpoints that were already
+failing: 121 requests per second instead of 20. When the endpoints recovered,
+they received a wave of six times the normal rate. In addition, 4.5\,\% of the
+deliveries used up their eight attempts before the outage ended, because their
+random delays happened to be short. They were not lost, since they are visible
+as failed and can be replayed, but the merchant would have to act.
+
+With the limit all three numbers improved. Postponed jobs do not use up
+attempts, so in the median run no delivery failed for good; in the slowest of
+the three, 0.03\,\% did. The peak was almost halved. The price is that deliveries that
+would have succeeded at the first try after recovery also wait their turn. For
+merchants whose systems are sensitive to sudden load, switching the limit on is
+the better choice. The test covers one outage of one length, with one worker.

@@ -1,0 +1,39 @@
+{
+  "since": "2026-12-22T23:04:14.046473Z",
+  "until": "2026-12-22T23:05:40.522881654Z",
+  "orders": 1201,
+  "events": {
+    "expected": 2402,
+    "recorded": 2402,
+    "missing": 0,
+    "outbox_unpublished": 0,
+    "duplicate_business": 0,
+    "duplicate_broker": 0
+  },
+  "deliveries": {
+    "expected": 2402,
+    "recorded": 2402,
+    "missing": 0,
+    "duplicate_records": 0,
+    "succeeded": 2402,
+    "failed": 0,
+    "open": 0
+  },
+  "attempts": {
+    "total": 2413,
+    "after_success": 11,
+    "unrecorded": 0
+  },
+  "receipts": {
+    "total": 2426,
+    "accepted": 2416,
+    "delivered_ids": 2402,
+    "after_accepted": 14,
+    "duplicate_effects": 0,
+    "succeeded_without_receipt": 0,
+    "accepted_failed": 0,
+    "accepted_open": 0,
+    "unknown": 0
+  },
+  "not_delivered": 0
+}

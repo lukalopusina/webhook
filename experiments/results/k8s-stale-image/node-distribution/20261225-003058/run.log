@@ -1,0 +1,189 @@
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:31:31 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 52
+TEST SUITE: None
+ Container webhook-platform-k6-run-8babe0e3827e Creating 
+ Container webhook-platform-k6-run-8babe0e3827e Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=6.67ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=6.21ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 24002   399.922548/s
+    checks_succeeded...: 100.00% 24002 out of 24002
+    checks_failed......: 0.00%   0 out of 24002
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.44ms min=1.52ms med=2.06ms p(90)=3.6ms  p(95)=4.8ms  p(99)=6.46ms  max=28.55ms
+      { expected_response:true }...: avg=2.44ms min=1.52ms med=2.06ms p(90)=3.6ms  p(95)=4.8ms  p(99)=6.46ms  max=28.55ms
+      { name:create order }........: avg=2.54ms min=1.74ms med=2.12ms p(90)=3.93ms p(95)=5.06ms p(99)=6.67ms  max=28.55ms
+      { name:pay order }...........: avg=2.34ms min=1.57ms med=2ms    p(90)=3.28ms p(95)=4.52ms p(99)=6.21ms  max=26.01ms
+    http_req_failed................: 0.00%  0 out of 24007
+    http_reqs......................: 24007  400.005858/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.12ms min=3.73ms med=4.37ms p(90)=7.82ms p(95)=9.48ms p(99)=11.73ms max=36.68ms
+    iterations.....................: 12001  199.961274/s
+    vus............................: 1      min=0          max=3  
+    vus_max........................: 400    min=400        max=400
+
+    NETWORK
+    data_received..................: 19 MB  310 kB/s
+    data_sent......................: 6.4 MB 106 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:32:39 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 53
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:33:20 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 54
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:33:40 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 55
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:34:22 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 56
+TEST SUITE: None
+I1225 00:34:46.049902   48764 reflector.go:664] "Warning: watch ended with error" reflector="k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*unstructured.Unstructured" err="an error on the server (\"unable to decode an event from the watch stream: context canceled\") has prevented the request from succeeding"
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:34:42 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 57
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:35:23 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 58
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:35:42 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 59
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:36:23 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 60
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:36:43 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 61
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:37:23 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 62
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:37:43 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 63
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:38:24 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 64
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:38:44 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 65
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:39:25 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 66
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:39:44 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 67
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:40:25 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 68
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:40:45 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 69
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:41:25 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 70
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 00:41:44 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 71
+TEST SUITE: None

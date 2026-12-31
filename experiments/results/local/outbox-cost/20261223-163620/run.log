@@ -1,0 +1,72 @@
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 
+ Container webhook-platform-k6-run-4e873791fc9b Creating 
+ Container webhook-platform-k6-run-4e873791fc9b Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=66.14ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=15.86ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2000    99.89681/s
+    checks_succeeded...: 100.00% 2000 out of 2000
+    checks_failed......: 0.00%   0 out of 2000
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.7ms  min=493µs    med=1.21ms p(90)=3.03ms p(95)=5.3ms   p(99)=38.56ms max=231ms   
+      { expected_response:true }...: avg=2.7ms  min=493µs    med=1.21ms p(90)=3.03ms p(95)=5.3ms   p(99)=38.56ms max=231ms   
+      { name:create order }........: avg=3.61ms min=816.66µs med=1.39ms p(90)=3.53ms p(95)=6.6ms   p(99)=66.14ms max=231ms   
+      { name:pay order }...........: avg=1.79ms min=557.29µs med=1.01ms p(90)=2.44ms p(95)=4.19ms  p(99)=15.86ms max=76.74ms 
+    http_req_failed................: 0.00%  0 out of 2005
+    http_reqs......................: 2005   100.146552/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.9ms  min=1.62ms   med=2.79ms p(90)=7.03ms p(95)=12.32ms p(99)=83.3ms  max=255.75ms
+    iterations.....................: 1000   49.948405/s
+    vus............................: 0      min=0         max=1  
+    vus_max........................: 100    min=100       max=100
+
+    NETWORK
+    data_received..................: 1.6 MB 77 kB/s
+    data_sent......................: 533 kB 27 kB/s
+
+
+
+ Container webhook-platform-outbox-relay-1 Recreate 
+ Container webhook-platform-outbox-relay-1 Recreated 
+ Container webhook-platform-outbox-relay-1 Starting 
+ Container webhook-platform-outbox-relay-1 Started 
+ Container webhook-platform-outbox-relay-1 Waiting 
+ Container webhook-platform-outbox-relay-1 Healthy 
+ Container webhook-platform-commerce-api-1 Recreate 
+ Container webhook-platform-commerce-api-1 Recreated 
+ Container webhook-platform-commerce-api-1 Starting 
+ Container webhook-platform-commerce-api-1 Started 
+ Container webhook-platform-commerce-api-1 Waiting 
+ Container webhook-platform-commerce-api-1 Healthy 

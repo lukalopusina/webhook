@@ -1,0 +1,112 @@
+\section{Security}
+\label{sec:bezbednost}
+
+\subsection{Signed Requests}
+\label{sec:potpisivanje}
+
+A receiver must be able to check that a request came from the platform and was
+not changed on the way. Every request is therefore signed according to the
+Standard Webhooks specification \cite{standardwebhooks}. It carries three
+headers: \texttt{webhook-id}, the identifier of the delivery and the same in all
+its attempts; \texttt{webhook-timestamp}, the time of the attempt; and
+\texttt{webhook-signature}, an HMAC-SHA256 over the identifier, the time, and
+the body, computed with a secret that only the platform and the merchant know.
+The secret is generated when the endpoint is registered. Since the time is part
+of the signed content, a receiver can reject old requests and so limit the
+period in which a captured request could be sent again. Every retry is signed
+anew.
+
+\subsection{Access to the API}
+\label{sec:autorizacija}
+
+Each merchant has an API key of 256 random bits. It is shown once, when it is
+issued, and only its SHA-256 hash is stored. A key gives access only to the
+merchant it belongs to, and every query over orders, endpoints, events, and
+deliveries is filtered by that merchant. Routes that span merchants require a
+separate operator token. Keys travel in plain text without TLS, so TLS in front
+of the API is a precondition for use outside a private network.
+
+\subsection{Protection Against Forged Internal Requests}
+\label{sec:ssrf}
+
+The merchant chooses the address, but the platform sends the request from
+inside its own network. A malicious merchant could register the address of an
+internal service and have the platform call it. This attack is known as
+server-side request forgery (SSRF) \cite{owaspssrf}. The address is therefore
+checked twice. At registration the API resolves the name and rejects any
+address that is not public, such as loopback, private, and link-local ranges,
+which include the metadata service of cloud providers. Because a name can later
+resolve to something else, the HTTP client checks the actual address again on
+every connection, after name resolution. It also does not follow redirects,
+ignores proxy settings from the environment, and reads only a limited part of
+the response.
+
+\section{Observability}
+\label{sec:obzervabilnost}
+
+On its way to the merchant, an event waits in three queues: in the outbox, in the
+broker, and among the delivery jobs. When a part of the system slows down, no
+service has to report an error: the work only waits longer and longer, and the
+queue in front of that part grows. The most important metrics therefore track the
+length of these queues and the time spent waiting in them.
+Table~\ref{tab:metrike} lists the metrics used in this thesis. All services send them
+to the collector every five seconds, and a new worker appears on the dashboards
+without any configuration.
+
+\begin{table}[ht]
+  \centering
+  \caption{The main metrics}
+  \label{tab:metrike}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Metric & Meaning \\
+    \midrule
+    \texttt{webhook\_outbox\_pending}, \texttt{webhook\_outbox\_oldest\_age\_seconds} &
+      unpublished events and the age of the oldest \\
+    \texttt{webhook\_broker\_consumer\_messages} & messages not yet delivered to or
+      acknowledged by the dispatcher \\
+    \texttt{webhook\_delivery\_queue} & jobs that are due, scheduled, and in progress \\
+    \texttt{webhook\_delivery\_queue\_oldest\_due\_seconds} & how long the oldest due job has
+      waited for a worker \\
+    \addlinespace
+    \texttt{webhook\_delivery\_completion\_seconds} & time from the event to the final state of
+      its delivery \\
+    \texttt{webhook\_delivery\_attempts\_total} & attempts by outcome \\
+    \texttt{webhook\_worker\_claim\_duration\_seconds} & duration of one claim \\
+    \texttt{webhook\_worker\_stale\_results\_total} & results rejected by the fencing token \\
+    \addlinespace
+    \texttt{postgresql\_active\_sessions} & database sessions by what they wait for \\
+    \texttt{container\_cpu\_utilization\_ratio} & processor use of every container \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The lengths of these three queues are enough to see where the pipeline is falling
+behind, and the ages of the oldest unpublished event and the oldest due job also
+show how long the wait is. If the outbox grows, the relay or the broker is slow. If messages
+accumulate in the broker, the dispatcher is. If due jobs accumulate, there are
+too few worker slots. The throughput measurements use the same signals to
+decide which component is the limit.
+
+Merchant identifiers are not used as metric labels by default, because the
+number of time series would grow with the number of merchants. The state of a
+single delivery is instead found in the database, where all its attempts are
+recorded, and in the logs, which are structured JSON records with the
+identifiers of the event, the delivery, and the merchant.
+
+\begin{figure}[ht]
+  \centering
+  \diagram[\linewidth]{trace}
+  \caption{One real trace, from the API request to receipt in the simulator;
+    waits between the operations are shown in grey}
+  \label{fig:trag}
+\end{figure}
+
+Traces show where a single event spent its time. In Figure~\ref{fig:trag},
+recorded under light load, the delivery took 209~ms, of which about 114~ms were
+spent waiting for the next round of the relay and of the worker. Both use an
+interval of 100~ms. The trace shows that at low load most of the latency comes
+from polling and the merchant's own response time, not from processing. The
+share of events that are traced is a setting, because a trace of every event
+costs processor time and storage at a high rate.

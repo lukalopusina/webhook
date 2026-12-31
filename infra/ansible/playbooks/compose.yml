@@ -1,0 +1,64 @@
+# make infra-deploy STAGE=<stage>: prepares every host, then starts each
+# role's part of the stage in dependency order.
+- name: Prepare hosts
+  hosts: variant_compose
+  become: true
+  pre_tasks:
+    - name: Check the deploy parameters
+      ansible.builtin.assert:
+        that: [stage is defined, image_tag is defined, ecr_registry is defined, repo_root is defined]
+        fail_msg: Run through make infra-deploy, which passes stage, image_tag, ecr_registry and repo_root.
+
+    - name: Wait for cloud-init to finish first boot
+      ansible.builtin.command: cloud-init status --wait
+      changed_when: false
+  roles:
+    - data_volume
+    - docker
+    - host_tuning
+    - compose_stack
+
+- name: Start observability
+  hosts: obs
+  become: true
+  tasks:
+    - name: Start services
+      ansible.builtin.include_role:
+        name: compose_stack
+        tasks_from: up
+
+- name: Start PostgreSQL and NATS
+  hosts: db:nats
+  become: true
+  tasks:
+    - name: Start services
+      ansible.builtin.include_role:
+        name: compose_stack
+        tasks_from: up
+
+- name: Start the merchant simulator
+  hosts: simulator
+  become: true
+  tasks:
+    - name: Start services
+      ansible.builtin.include_role:
+        name: compose_stack
+        tasks_from: up
+
+- name: Migrate and start the platform
+  hosts: platform
+  become: true
+  tasks:
+    - name: Start services
+      ansible.builtin.include_role:
+        name: compose_stack
+        tasks_from: up
+
+- name: Start the load host's collector
+  hosts: load
+  become: true
+  tasks:
+    - name: Start services
+      ansible.builtin.include_role:
+        name: compose_stack
+        tasks_from: up

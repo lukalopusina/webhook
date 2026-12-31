@@ -1,0 +1,5 @@
+k8s-node-1 -> db: rtt min/avg/max/mdev = 0.117/0.152/0.224/0.023 ms
+k8s-node-1 -> nats: rtt min/avg/max/mdev = 0.162/0.196/0.248/0.019 ms
+k8s-node-1 -> simulator: rtt min/avg/max/mdev = 0.134/0.180/0.218/0.023 ms
+load -> k8s-node-1: rtt min/avg/max/mdev = 0.134/0.164/0.188/0.015 ms
+nats -> db: rtt min/avg/max/mdev = 0.133/0.162/0.192/0.012 ms

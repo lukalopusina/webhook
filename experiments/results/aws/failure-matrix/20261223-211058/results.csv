@@ -1,0 +1,16 @@
+stage,case,rep,crashes,recovery_s,stale_results,orders,expected_events,missing_events,outbox_unpublished,duplicate_business,duplicate_broker,expected_deliveries,missing_deliveries,duplicate_records,succeeded,failed,open,attempts,attempts_after_success,attempts_unrecorded,receipts_after_accepted,duplicate_effects,accepted_failed,accepted_open,succeeded_without_receipt,unknown_receipts,not_delivered
+stage2-async-direct,none,1,0,,0,3601,7202,0,0,0,0,7202,0,0,7202,0,0,7202,0,0,0,0,0,0,0,0,0
+stage2-async-direct,none,2,0,,0,3600,7200,0,0,0,0,7200,0,0,7200,0,0,7200,0,0,0,0,0,0,0,0,0
+stage2-async-direct,none,3,0,,0,3600,7200,0,0,0,0,7200,0,0,7200,0,0,7200,0,0,0,0,0,0,0,0,0
+stage2-async-direct,api:after-db-commit,1,14,,0,3484,6960,14,0,0,0,6946,0,0,6946,0,0,6946,0,0,0,0,0,0,0,0,0
+stage2-async-direct,api:after-db-commit,2,17,,0,3394,6779,17,0,0,0,6762,0,0,6762,0,0,6762,0,0,0,0,0,0,0,0,0
+stage2-async-direct,api:after-db-commit,3,15,,0,3473,6941,15,0,0,0,6926,0,0,6926,0,0,6926,0,0,0,0,0,0,0,0,0
+stage2-async-direct,nats-outage:30,1,1,0,0,3600,7200,1266,0,0,0,5934,0,0,5934,0,0,5936,2,0,2,0,0,0,0,0,0
+stage2-async-direct,nats-outage:30,2,1,1,0,3600,7200,1260,0,0,0,5940,0,0,5940,0,0,5942,2,0,2,0,0,0,0,0,0
+stage2-async-direct,nats-outage:30,3,1,0,0,3601,7202,1230,0,0,0,5972,0,0,5972,0,0,5973,1,0,1,0,0,0,0,0,0
+stage2-async-direct,dispatcher:after-record-before-send,1,16,,0,3600,7200,0,0,0,0,7200,0,0,7200,0,0,7202,2,0,7,0,0,0,0,0,0
+stage2-async-direct,dispatcher:after-record-before-send,2,27,,0,3601,7202,0,0,0,0,7202,0,0,7202,0,0,7208,6,0,9,0,0,0,0,0,0
+stage2-async-direct,dispatcher:after-record-before-send,3,11,,0,3601,7202,0,0,0,0,7202,0,0,7202,0,0,7202,0,0,1,0,0,0,0,0,0
+stage2-async-direct,dispatcher:after-delivery-before-ack,1,17,,0,3600,7200,0,0,0,0,7200,0,0,7200,0,0,7228,28,0,44,0,0,0,0,0,0
+stage2-async-direct,dispatcher:after-delivery-before-ack,2,16,,0,3600,7200,0,0,0,0,7200,0,0,7200,0,0,7216,16,0,24,0,0,0,0,0,0
+stage2-async-direct,dispatcher:after-delivery-before-ack,3,16,,0,3600,7200,0,0,0,0,7200,0,0,7200,0,0,7216,16,0,17,0,0,0,0,0,0

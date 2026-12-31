@@ -1,0 +1,124 @@
+# Observability profile (obs):
+#   otel-collector   receives traces and metrics over OTLP, reads container
+#                    logs and Docker stats, and forwards everything to:
+#   victoriatraces   traces (Jaeger query API for Grafana)
+#   victoriametrics  metrics, queried with MetricsQL (PromQL-compatible)
+#   victorialogs     structured logs, queried with LogsQL
+#   grafana          provisioned data sources and dashboards from observability/grafana
+# Combined with compose.yml by the Makefile.
+
+services:
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    profiles: ["obs"]
+    command: ["--config=/etc/otelcol/config.yaml"]
+    # Root to read the Docker socket and the container log files.
+    user: "0:0"
+    volumes:
+      - ../../observability/otel-collector/config.yaml:/etc/otelcol/config.yaml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - otel-collector-data:/var/lib/otelcol
+    ports:
+      - "127.0.0.1:${OTLP_HTTP_PORT:-14318}:4318"
+    # Scratch image without wget, so no healthcheck. Services retry exports,
+    # so nothing has to wait for the collector.
+    depends_on:
+      victoriametrics:
+        condition: service_healthy
+      victorialogs:
+        condition: service_started
+      victoriatraces:
+        condition: service_started
+    restart: unless-stopped
+
+  victoriatraces:
+    image: victoriametrics/victoria-traces:v0.13.0
+    profiles: ["obs"]
+    command:
+      - -storageDataPath=/storage
+      - -retentionPeriod=7d
+    volumes:
+      - victoriatraces-data:/storage
+    ports:
+      - "127.0.0.1:${VICTORIATRACES_PORT:-20428}:10428"
+    restart: unless-stopped
+
+  victoriametrics:
+    image: victoriametrics/victoria-metrics:v1.159.0
+    profiles: ["obs"]
+    command:
+      - -storageDataPath=/storage
+      - -retentionPeriod=30d
+      - -promscrape.config=/etc/victoriametrics/scrape.yml
+      # Queries hide the newest samples for this long (default 30s); match the
+      # 5s export interval so live dashboards are not half a minute behind.
+      - -search.latencyOffset=5s
+      # OTLP names become Prometheus-style: webhook.delivery.attempts with
+      # unit s -> webhook_delivery_attempt_duration_seconds, counters get
+      # _total, attribute dots become underscores.
+      - -opentelemetry.usePrometheusNaming
+    volumes:
+      - victoriametrics-data:/storage
+      - ../../observability/victoriametrics/scrape.yml:/etc/victoriametrics/scrape.yml:ro
+    ports:
+      - "127.0.0.1:${VICTORIAMETRICS_PORT:-18428}:8428"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8428/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  victorialogs:
+    image: victoriametrics/victoria-logs:v1.56.0
+    profiles: ["obs"]
+    command:
+      - -storageDataPath=/storage
+      - -retentionPeriod=14d
+    volumes:
+      - victorialogs-data:/storage
+    ports:
+      - "127.0.0.1:${VICTORIALOGS_PORT:-19428}:9428"
+    # Scratch image without a shell or wget, so no healthcheck; the collector
+    # and Grafana retry until it accepts connections.
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.3.3
+    profiles: ["obs"]
+    environment:
+      # Local, single-user setup: no login.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_PLUGINS_PREINSTALL_SYNC: victoriametrics-logs-datasource
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/webhook-platform.json
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ../../observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../../observability/grafana/dashboards:/etc/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-13001}:3000"
+    depends_on:
+      victoriametrics:
+        condition: service_healthy
+      victorialogs:
+        condition: service_started
+      victoriatraces:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/api/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    restart: unless-stopped
+
+volumes:
+  otel-collector-data:
+  victoriatraces-data:
+  victoriametrics-data:
+  victorialogs-data:
+  grafana-data:

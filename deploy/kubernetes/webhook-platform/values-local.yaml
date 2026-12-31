@@ -1,0 +1,30 @@
+# k3d smoke test on one machine (see infra/README.md): the
+# dependencies run in the cluster, the image is imported into k3d, and the
+# platform runs stage 6 with small resources.
+local:
+  enabled: true
+
+image:
+  repository: webhook-platform/go
+  tag: local
+  pullPolicy: Never
+
+collector:
+  hostMetrics: false
+  resources:
+    cpu: 200m
+    memory: 256Mi
+
+settings:
+  COMPOSE_PROFILES: core,async,outbox,jobs
+  PIPELINE_MODE: durable-jobs
+  RETRY_STRATEGY: exponential-jitter
+  ISOLATION_MODE: none
+  METRICS_PER_MERCHANT: "true"
+  API_CPUS: "0.5"
+  DISPATCHER_CPUS: "0.5"
+  RELAY_CPUS: "0.25"
+  WORKER_CPUS: "0.25"
+
+replicas:
+  delivery-worker: 3

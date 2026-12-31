@@ -1,0 +1,56 @@
+\section{Tenant Isolation}
+\label{sec:izolacija}
+
+All merchants share the workers, and each worker has a limited number of slots,
+that is, of requests it can send at the same time. A slot is occupied until the
+endpoint answers or the timeout expires. A merchant whose endpoint answers slowly
+therefore holds slots for a long time, although others need them too. The setting
+\texttt{ISOLATION\_MODE} decides whose jobs a worker takes when more are due than
+it has slots.
+
+The three modes are explained on the same example: a worker has four free slots
+and no deliveries in progress, merchant A has 50 due jobs, and merchant B has
+one, which became due last.
+
+\begin{description}
+  \item[\texttt{none}] takes the oldest due jobs, whoever they belong to. In the
+    example, A gets all four slots and B waits. This is the fastest claim, and it
+    is used in the throughput measurements, but one merchant can occupy every
+    slot.
+  \item[\texttt{concurrency}] allows each merchant at most $K$ deliveries in
+    progress across all workers (\texttt{MERCHANT\_MAX\_IN\_FLIGHT}, 4 by
+    default). In the example with $K=2$, A gets two slots, B gets one, and one
+    stays empty although A has more jobs. That is the price of this mode, but in
+    return a slow merchant can never occupy more than $K$ slots.
+  \item[\texttt{fair}] divides the slots by max-min fairness \cite{demers1989}:
+    it hands them out one at a time, in turn, among the merchants that still have
+    jobs. In the example, B gets one slot, which is all it needs, and A gets the
+    other three. No slot is left empty within a claim while anyone has work, so
+    this is \term{workconserving}. The mode does not, however, keep any slots in
+    reserve: if only A had work, it would get all four, and B would have to wait
+    on arrival until one became free.
+\end{description}
+
+In the last two modes a claim is one transaction with four steps:
+
+\begin{enumerate}
+  \item The worker takes a PostgreSQL \term{advisorylock}, which allows only one
+    claim at a time. Without it, two workers could each see a merchant below its
+    limit and exceed it together. The lock is held for a few milliseconds and
+    never during an HTTP request.
+  \item It reads, for each merchant, how many jobs are due and how many are in
+    progress on all workers.
+  \item The function \texttt{Allocate} computes how many jobs to take from each
+    merchant. It does not touch the database, so it is covered by unit tests.
+  \item The jobs are claimed with one query, with the same lease and attempt
+    number as in Section~\ref{sec:preuzimanje}.
+\end{enumerate}
+
+A worker in these modes also claims again as soon as one of its slots becomes
+free, instead of waiting for the end of the 100~ms interval. Under a limit, a
+claim that returns few jobs does not mean that the queue is empty, and waiting
+would leave slots idle for no reason.
+
+The price of isolation is the lock: claims no longer run in parallel. How the
+modes compare in protection and cost is measured in
+Section~\ref{sec:izolacija-rezultati}.

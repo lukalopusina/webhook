@@ -1,0 +1,16 @@
+%%{init: {"themeVariables": {"fontSize": "22px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 26, "padding": 10, "wrappingWidth": 310, "subGraphTitleMargin": {"top": 4, "bottom": 12}}}}%%
+flowchart LR
+    subgraph P["Objavljivanje"]
+        direction TB
+        K["k6 / generator opterećenja"] --> API["Commerce API (Go)"]
+        API --> TX[("PostgreSQL: poslovni<br>podaci + izlazni red")]
+        TX --> R["Prenosilac izlaznog reda"]
+        R --> N["NATS JetStream"]
+    end
+    subgraph D["Isporuka"]
+        direction TB
+        DI["Dispečer događaja"] --> J[("PostgreSQL: ulazni red +<br>pretplate + poslovi isporuke")]
+        J --> W@{ shape: procs, label: "Radnici za isporuku 1..N" }
+        W --> M["HTTP krajnje tačke trgovaca"]
+    end
+    P --> D

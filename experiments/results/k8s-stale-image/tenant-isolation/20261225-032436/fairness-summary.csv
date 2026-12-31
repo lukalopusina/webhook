@@ -1,0 +1,5 @@
+scenario,mode,n,merchants_median,merchants_min,merchants_max,jain_median,jain_min,jain_max
+slow,concurrency,3,16.0,16.0,16.0,0.955,0.954,0.956
+slow,fair,3,16.0,16.0,16.0,0.999,0.999,0.999
+volume,concurrency,3,16.0,16.0,16.0,0.971,0.971,0.974
+volume,fair,3,16.0,16.0,16.0,1.0,1.0,1.0

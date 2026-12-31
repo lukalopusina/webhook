@@ -1,0 +1,9 @@
+scenario,mode,rep,group,deliveries,completed,completed_pct,unfinished,failed,oldest_open_s,p50_s,p95_s,p99_s,max_s,completed_per_s
+volume,concurrency,1,healthy,362,362,100.0,0,0,0,0.112,0.173,0.593,1.086,7.8
+volume,concurrency,1,noisy,3002,2244,74.8,758,0,23.6,12.119,22.218,22.865,23.537,48.1
+volume,concurrency-poll,1,healthy,362,362,100.0,0,0,0,0.150,0.236,0.476,0.600,7.7
+volume,concurrency-poll,1,noisy,3002,902,30.0,2100,0,36.9,18.067,34.836,36.472,36.794,19.2
+hang,concurrency,1,healthy,362,362,100.0,0,0,0,0.149,0.222,0.247,0.270,7.7
+hang,concurrency,1,noisy,302,0,0.0,302,0,45.7,,,,,0.0
+hang,concurrency-poll,1,healthy,362,362,100.0,0,0,0,0.149,0.238,0.405,0.555,7.6
+hang,concurrency-poll,1,noisy,300,0,0.0,300,0,45.9,,,,,0.0

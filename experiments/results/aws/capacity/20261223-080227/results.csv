@@ -1,0 +1,6 @@
+stage,rate,iterations,iterations_per_s,dropped,api_failed_pct,api_p50_ms,api_p95_ms,api_p99_ms,api_max_ms,committed_per_s,recorded_per_s,delivered_per_s,backlog_end,backlog_slope_per_s,drain_s,sustainable,api_cpu,relay_cpu,dispatcher_cpu,workers_cpu,postgres_cpu,nats_cpu,simulator_cpu
+stage6-scaling,25,3001,25.01,0,0,2.31,2.94,3.51,5.31,49.7,49.7,49.7,0,-0.0,1,1,0.043,0.018,0.036,0.042,0.136,0.021,
+stage6-scaling,50,6000,50.0,0,0,2.22,3.08,4.09,7.63,99.3,99.3,99.3,0,0.0,0,1,0.074,0.019,0.055,0.066,0.239,0.024,
+stage6-scaling,100,12001,100.0,0,0,2.17,3.37,5.67,9.78,198.5,198.5,198.5,0,0.0,0,1,0.131,0.023,0.095,0.11,0.432,0.029,
+stage6-scaling,200,24001,200.0,0,0,2.22,5.17,7.01,29.54,396.7,396.7,396.7,0,0.06,1,1,0.24,0.029,0.176,0.212,0.87,0.041,
+stage6-scaling,400,48000,399.97,0,0,3.03,7.11,9.01,33.48,793.1,793.1,701.7,10970,97.72,15,0,0.438,0.041,0.357,0.389,1.925,0.063,

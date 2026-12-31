@@ -1,0 +1,127 @@
+\section{Poslovi isporuke}
+\label{sec:poslovi}
+
+\subsection{Stanja posla}
+\label{sec:stanja}
+
+Posao nastaje u stanju \texttt{pending}, sa sledećim pokušajem koji odmah dospeva
+(slika~\ref{fig:stanja-posla}). Posebno stanje „u toku“ ne postoji. Posao je u
+toku kada ima \texttt{lease\_owner}, a njegov \texttt{next\_attempt\_at} tada
+sadrži vreme isteka zakupa. Posao radnika koji je pao tako sam ponovo dospeva i
+nije potreban poseban proces koji traži napuštene poslove.
+
+\begin{figure}[ht]
+  \centering
+  \diagram[0.7\linewidth]{delivery-job-states}
+  \caption{Stanja posla isporuke; nova privremena greška u stanju
+    \texttt{retrying} samo zakazuje sledeći pokušaj}
+  \label{fig:stanja-posla}
+\end{figure}
+
+\subsection{Preuzimanje}
+\label{sec:preuzimanje}
+
+Radnik preuzima poslove jednom naredbom, prikazanom na
+listingu~\ref{lst:preuzimanje}. Unutrašnji upit bira najstarije dospele poslove i
+preskače one koje su zaključali drugi radnici. Spoljašnja naredba ih dodeljuje
+radniku, postavlja zakup i povećava broj pokušaja. Vraća i sadržaj događaja, kao
+i adresu i ključ krajnje tačke, pa pre slanja ništa više ne mora da se čita.
+Transakcija se odmah potvrđuje.
+
+\begin{lstlisting}[language=SQL,float=htbp,caption={Preuzimanje poslova isporuke (skraćeno)},label={lst:preuzimanje}]
+WITH c AS (
+  SELECT id, lease_owner IS NOT NULL AS recovered
+  FROM webhooks.deliveries
+  WHERE status IN ('pending', 'retrying') AND next_attempt_at <= now()
+  ORDER BY next_attempt_at
+  LIMIT $3 FOR UPDATE SKIP LOCKED)
+UPDATE webhooks.deliveries d
+SET lease_owner = $1,
+    next_attempt_at = now() + make_interval(secs => $2),
+    attempt_count = d.attempt_count + 1
+FROM c, webhooks.events ev, webhooks.endpoints ep
+WHERE d.id = c.id AND ev.id = d.event_id AND ep.id = d.endpoint_id
+RETURNING d.id, d.attempt_count AS attempt, c.recovered,
+          ev.payload, ep.url, ep.secret, ep.enabled, d.traceparent
+\end{lstlisting}
+
+Unutrašnji upit koristi parcijalni indeks koji sadrži samo otvorene poslove. Broj
+pokušaja raste pri preuzimanju, a ne pri upisu rezultata. U suprotnom bi posao
+koji svaki put obori radnika bio pokušavan zauvek.
+
+\begin{unbroken}
+Radnik podrazumevano ima 32 mesta, po jednu gorutinu za svaki zahtev, i preuzima
+samo onoliko poslova koliko ima slobodnih mesta. Kada dobije manje nego što je
+tražio, čeka 100~ms pre sledećeg preuzimanja. Zakup traje 30 sekundi, duže od
+vremenskog ograničenja zahteva od deset sekundi, pa spor odgovor ne gubi zakup.
+Radnik od koga se zatraži da stane ne preuzima ništa novo i završava zahteve koje
+je započeo.
+\end{unbroken}
+
+\subsection{Upis ishoda}
+\label{sec:ishod}
+
+Posle odgovora radnik otvara drugu kratku transakciju. Upisuje pokušaj, a zatim
+menja stanje posla, ali samo uz uslov
+\texttt{lease\_owner = \$owner AND attempt\_count = \$attempt}. Broj pokušaja je
+\emph{fencing token}. Ako je zakup u međuvremenu istekao i posao je preuzeo drugi
+radnik, broj je porastao, pa zakasneli upis ne menja ništa. Izuzetak je zakasneli
+odgovor 2xx za još otvoren posao. U tom slučaju isporuka se evidentira kao uspešna jer
+je primalac potvrdio prijem.
+
+Uslov štiti bazu podataka, ali ne i trgovca. Radnik može da padne između slanja
+zahteva i njegovog upisa ili da bude zamrznut duže od svog zakupa, a u oba
+slučaja drugi radnik ponovo šalje istu isporuku. Trgovac je prepoznaje po
+zaglavlju \texttt{webhook-id}. To je duplikat koji isporuka najmanje jednom
+dozvoljava (odeljak~\ref{sec:semantika}).
+
+\section{Ponovni pokušaji}
+\label{sec:ponavljanje}
+
+Sledeće stanje biraju provere sa listinga~\ref{lst:odluka}, redom. Greška koja ne
+može da prođe, kao što je odgovor 404, odmah završava isporuku. Isto čini i osmi
+neuspeli pokušaj.
+
+\begin{lstlisting}[language=Go,float=htbp,caption={Izbor sledećeg stanja posla (skraćeno)},label={lst:odluka}]
+switch {
+case a.Succeeded():
+    return succeeded, "success"
+case !j.Enabled:
+    return failed, "endpoint_disabled"
+case !retry.Retryable(a.StatusCode):
+    return failed, "not_retryable"
+case j.RetryAttempt() >= w.Policy.MaxAttempts:
+    return failed, "attempts_exhausted"
+}
+return retrying, a.Outcome(), now.Add(w.Policy.Delay(j.RetryAttempt(), a.RetryAfter))
+\end{lstlisting}
+
+Podrazumevana strategija je eksponencijalno odlaganje sa punim nasumičnim
+odstupanjem, sa osnovnim odlaganjem od 1~s i gornjom granicom od 1~min. Bez
+nasumičnog odstupanja sedam odlaganja iznosilo bi 1, 2, 4, 8, 16, 32 i 60~s,
+ukupno 123~s; sa punim nasumičnim odstupanjem njihov zbir je u proseku oko
+polovine toga. Prema izrazu~\eqref{eq:terminal}, isporuka zato
+dostiže konačno stanje za najviše $8 \cdot 10 + 123 = 203$~s, ne računajući čekanje u
+redu. To pokriva ponovno pokretanje ili kratak prekid rada krajnje
+tačke, ali ne i višečasovni, za koji bi produkciona instalacija postavila više
+pokušaja i višu granicu. Ako krajnja tačka pošalje \texttt{Retry-After}, koristi
+se ta vrednost, ograničena istom granicom. Ako to čini posle svakog pokušaja, konačno
+stanje može da nastupi tek posle $8 \cdot 10 + 7 \cdot 60 = 500$~s.
+
+Dok čeka sledeći pokušaj, posao ostaje u bazi sa budućom vrednošću polja
+\texttt{next\_attempt\_at} i ne zauzima mesto. Brz odgovor sa greškom zato malo utiče
+na ostale isporuke. Mnogo više utiče krajnja tačka koja ne odgovori do isteka
+vremenskog ograničenja; time se bavi odeljak~\ref{sec:izolacija}.
+
+Odlaganje razmiče pokušaje jedne isporuke, ali kada se krajnja tačka oporavi, sve
+isporuke koje su je čekale dospevaju za kratko vreme. Radnik zato može da
+ograniči brzinu kojom šalje krajnjoj tački koja je nedavno otkazala. Ovo
+ograničenje je podrazumevano isključeno, a uključuje se podešavanjem
+\texttt{ENDPOINT\_RECOVERY\_RATE}, koje zadaje najveći broj zahteva u sekundi.
+Kada je uključeno, poslovi iznad granice odlažu se bez trošenja pokušaja.
+Ograničenje se čuva u memoriji svakog radnika, pa sa $n$ radnika krajnja tačka
+prima najviše $n$ puta veću brzinu od zadate.
+
+Isporuku koja je konačno propala trgovac može da ponovi preko API-ja kada popravi
+svoju krajnju tačku. Ona se vraća u stanje \texttt{pending} sa osam novih
+pokušaja, dok se numeracija pokušaja nastavlja, pa istorija ostaje potpuna.

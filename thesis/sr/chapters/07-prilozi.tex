@@ -1,0 +1,101 @@
+\chapter{Uputstvo za pokretanje}
+\label{app:pokretanje}
+
+Za lokalno pokretanje sistema potrebni su samo Docker sa dodatkom Docker Compose i
+alat Make. Za isprobavanje je dovoljan računar sa četiri jezgra i 8~GB memorije
+dostupne programu Docker. Sve komande pokreću se iz korenskog direktorijuma
+repozitorijuma, a \texttt{make help} ih ispisuje.
+
+\begin{lstlisting}[language=bash,texcl=true]
+make up STAGE=stage6-scaling       # ceo sistem
+make seed                          # demonstracioni trgovci i krajnje tačke
+make scale WORKERS=4               # broj radnika za isporuku
+make load RATE=20 DURATION=1m SCENARIO=baseline
+make down                          # zaustavljanje, podaci ostaju
+make clean                         # zaustavljanje i brisanje podataka
+\end{lstlisting}
+
+Alat za početne podatke ispisuje API ključ svakog trgovca. Kontrolna tabla
+simulacije je tada na adresi \nolinkurl{http://localhost:13000}, Grafana na
+\nolinkurl{http://localhost:13001}, a API na \nolinkurl{http://localhost:18080}.
+
+Svaki eksperiment pokreće se jednom komandom. Iste skripte rade lokalno i u oblaku,
+gde su im potrebni pristupni podaci za AWS i gde prave mašine koje se naplaćuju dok
+se ne obrišu:
+
+\begin{lstlisting}[language=bash,texcl=true]
+make experiment NAME=tenant-isolation    # lokalno
+make infra-up && make infra-push         # mašine i Docker slike u oblaku
+EXP_TARGET=aws experiments/capacity-suite.sh  # odeljak~\ref{sec:propusnost}
+make infra-down                          # brisanje mašina
+\end{lstlisting}
+
+Podešavanja najvažnija za propusnost navedena su u tabeli~\ref{tab:konfiguracija}.
+
+\begin{table}[ht]
+  \centering
+  \caption{Podešavanja koja utiču na propusnost}
+  \label{tab:konfiguracija}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lr>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Podešavanje & Vrednost & Značenje \\
+    \midrule
+    \texttt{WORKER\_CONCURRENCY} & 32 & broj mesta jednog radnika \\
+    \texttt{WORKER\_POLL\_INTERVAL} & 100~ms & čekanje radnika koji je našao premalo poslova \\
+    \texttt{WORKER\_LEASE} & 30~s & trajanje zakupa \\
+    \texttt{WEBHOOK\_TIMEOUT} & 10~s & najduže čekanje na krajnju tačku \\
+    \texttt{DISPATCHER\_CONCURRENCY} & 32 & broj poruka koje dispečer istovremeno obrađuje \\
+    \texttt{OUTBOX\_BATCH\_SIZE} & 100 & broj događaja po krugu prenosioca \\
+    \texttt{OUTBOX\_POLL\_INTERVAL} & 100~ms & čekanje prenosioca posle kruga koji nije bio pun \\
+    \texttt{DB\_MAX\_CONNS} & po servisu & broj veza jedne instance ka bazi \\
+    \texttt{ISOLATION\_MODE} & \texttt{none} & izolacija trgovaca \\
+    \texttt{INBOX\_RETENTION} & 24~h & koliko dugo se pamte obrađene poruke \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\chapter{Sirovi rezultati}
+\label{app:rezultati}
+
+\begin{sloppypar}
+Svako pokretanje eksperimenta ima sopstveni direktorijum
+\nolinkurl{experiments/results/<okruženje>/<eksperiment>/<vreme>}. On sadrži
+\texttt{results.csv} sa po jednim redom za pokretanje, \texttt{summary.csv} sa
+medijanom, minimumom i maksimumom, izlaz generatora opterećenja i provere gubitaka
+i direktorijum \texttt{manifest} sa podešavanjima, verzijama Docker slika i podacima o
+mašinama. Tabela~\ref{tab:pokretanja} navodi pokretanja iz kojih potiču tabele i
+slike.
+\end{sloppypar}
+
+\begin{table}[ht]
+  \centering
+  \caption[Pokretanja iza tabela i slika]{Pokretanja iza tabela i slika, u
+    direktorijumu \nolinkurl{experiments/results}}
+  \label{tab:pokretanja}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Tabele i slike & Pokretanja \\
+    \midrule
+    Tabela~\ref{tab:propusnost}, slika~\ref{fig:propusnost} & \texttt{aws/capacity/}: 20261224-222335,
+      20261228-101721, 20261228-104003, 20261228-111547, 20261228-115111; osam vCPU:
+      20261228-130726, 20261228-134255 \\
+    Tabela~\ref{tab:deset-minuta} & \texttt{aws/capacity/}: 20261228-121932, 20261228-123444,
+      20261228-135639, 20261228-141206, 20261228-143625 \\
+    Veći dispečer u odeljku~\ref{sec:usko-grlo} & \texttt{aws/capacity/20261228-124815} \\
+    Tabela~\ref{tab:skaliranje}, slika~\ref{fig:skaliranje} & \texttt{aws/scaling/}: 20261224-182220,
+      20261224-200729; \texttt{k8s/scaling/20261225-115559} \\
+    Tabela~\ref{tab:otkazi} & \texttt{aws/failure-matrix/20261224-105417};
+      Kubernetes: \texttt{k8s/k8s-failures/20261225-124115} \\
+    Tabela~\ref{tab:otkaz-odredista} & \texttt{aws/retry-strategies/20261224-122028} \\
+    Tabela~\ref{tab:izolacija}, slika~\ref{fig:izolacija} & \texttt{aws/tenant-isolation/20261224-203430};
+      Kubernetes: \texttt{k8s/tenant-isolation/}, šest pokretanja od 20261225-134625
+      do 20261225-155015 \\
+    \addlinespace
+    Podaci o izlaznom redu u odeljku~\ref{sec:outbox} & \texttt{aws/outbox-cost/20261224-014441},
+      \texttt{aws/failure-matrix/20261223-211058} \\
+    Veličina zapisa ulaznog reda u odeljku~\ref{sec:inbox} & \texttt{aws/inbox-cost/20261224-063242} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

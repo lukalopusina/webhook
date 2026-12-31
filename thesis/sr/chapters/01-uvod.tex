@@ -1,0 +1,94 @@
+\chapter{Uvod}
+\label{ch:uvod}
+
+% Uvod opisuje temu, cilj i strukturu rada; ne iznosi zaključke.
+
+\section{Motivacija}
+\label{sec:motivacija}
+
+Platforma za elektronsku trgovinu povezuje
+kupce sa trgovcima (engl.~merchants), firmama koje preko nje prodaju robu. Ona
+mora da obavesti trgovce kada kupac plati porudžbinu, kada plaćanje ne uspe ili kada
+pošiljka napusti skladište, a trgovci te informacije koriste u sopstvenim
+sistemima za zalihe, knjigovodstvo i komunikaciju sa kupcima. Jedan od najčešćih
+načina razmene ovih podataka jeste webhook. Čim nastane poslovni događaj, platforma
+šalje HTTP zahtev na adresu koju je trgovac unapred registrovao.
+
+Pouzdana isporuka više od hiljadu HTTP zahteva u sekundi sistemima nad kojima
+platforma nema kontrolu tipičan je problem distribuiranih sistema
+\cite{kleppmann2017ddia}. Proces može da stane između
+dva koraka, mreža može da izgubi odgovor, a primalac može biti spor, nedostupan
+ili vraćati greške. Kada zahtev istekne bez odgovora, platforma ne može da zna
+da li je trgovac obradio obaveštenje. Ako ga ponovi, trgovac može isto
+obaveštenje da primi dva puta; ako ga ne ponovi, obaveštenje može biti
+izgubljeno.
+
+Oba ishoda trgovcu nanose štetu: izgubljeno obaveštenje o uspešnom plaćanju znači
+porudžbinu koja neće biti obrađena, a duplirano može da dovede do dvostrukog
+slanja robe. Dodatni izazov predstavlja to što svi trgovci dele resurse platforme.
+Spor odziv sistema jednog trgovca ne bi smeo da odloži isporuke ostalima. Sistem zato
+mora da obezbedi visoku propusnost, pouzdanost i malu latenciju. Pri otkazu procesa
+mora da sačuva događaje, a pri uobičajenom opterećenju da spreči rast reda neobrađenih
+zahteva.
+
+\section{Cilj i opseg rada}
+\label{sec:cilj}
+
+Cilj rada je projektovanje i implementacija sistema visoke propusnosti za pouzdanu
+isporuku webhook obaveštenja u programskom jeziku Go. Merenjima se utvrđuju najveća
+održiva propusnost, latencija isporuke i usko grlo sistema. Sistem koristi PostgreSQL kao bazu podataka i
+trajni red poslova, a NATS JetStream kao posrednika poruka.
+
+Opseg rada ograničen je na sledeći način:
+
+\begin{itemize}
+  \item Sistem je projektovan za uslove rada u produkciji. Primenjuje trajne redove
+    čekanja (engl.~durable queues), ponovne pokušaje isporuke (engl.~retries),
+    međusobnu izolaciju trgovaca (engl.~tenant isolation), potpisane zahteve i nadzor. Ispitan je pod opterećenjem i uz namerno izazvane otkaze
+    (engl.~fault injection), kao što su pad servisa i nedostupnost primaoca.
+    Ispitivanja su sprovedena u kontrolisanom okruženju sa sintetičkim saobraćajem, pa
+    rezultate tek treba potvrditi u produkciji.
+  \item Baza podataka i posrednik poruka rade sa po jednim čvorom. Njihova
+    replikacija i visoka dostupnost nisu predmet rada.
+  \item Poslovni model obuhvata trgovce, porudžbine i promene stanja porudžbina koje
+    generišu događaje za isporuku.
+  \item Performanse su merene na konačnoj verziji sistema kao celini. Pojedina
+    projektna rešenja porede se sa alternativama kada takvo poređenje objašnjava
+    razloge za njihov izbor.
+\end{itemize}
+
+\section{Doprinos rada}
+\label{sec:doprinos}
+
+Doprinos rada je praktičan:
+
+\begin{enumerate}
+  \item Potpun dizajn i implementacija sistema za isporuku webhook obaveštenja
+    koji objedinjuje transakcioni izlazni red, ulazni red, trajne poslove
+    isporuke sa zakupima (engl.~leases), ponovne pokušaje i izolaciju trgovaca, sa razlozima
+    za svaku odluku.
+  \item Merenja celog toka obrade na namenskim mašinama u oblaku AWS:
+    najveća održiva propusnost u zavisnosti od broja radnika, latencija isporuke pri svakoj
+    brzini, komponenta koja ograničava propusnost i efekat njenog povećanja.
+  \item Provera ispravnosti sistema i raspodele resursa pri otkazu svakog od servisa,
+    nedostupnosti primalaca i nesrazmerno velikom opterećenju koje generiše jedan
+    trgovac.
+\end{enumerate}
+
+Kod, definicija infrastrukture, skripte eksperimenata i sirovi rezultati
+čuvaju se zajedno u repozitorijumu rada,
+\url{https://github.com/lukalopusina/webhook}.
+
+\section{Struktura rada}
+\label{sec:struktura}
+
+Poglavlje~\ref{ch:problem} opisuje webhook obaveštenja i poslovni slučaj,
+postavlja zahteve i garancije sistema i navodi tri pitanja na koja merenja
+odgovaraju. Poglavlje~\ref{ch:tehnologije} obrađuje pojmove i tehnologije na
+kojima se rešenje zasniva. Poglavlje~\ref{ch:resenje} predstavlja rešenje u
+dva dela: dizajn i implementaciju sistema (odeljci~\ref{sec:arhitektura}
+do~\ref{sec:implementacija}) i njegovu evaluaciju
+(odeljci~\ref{sec:metodologija} do~\ref{sec:diskusija}).
+Poglavlje~\ref{ch:zakljucak} odgovara na pitanja i navodi ograničenja i pravce
+daljeg rada. Prilozi objašnjavaju kako se sistem pokreće i gde se nalaze
+sirovi rezultati.

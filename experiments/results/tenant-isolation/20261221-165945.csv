@@ -1,0 +1,7 @@
+scenario,mode,group,deliveries,finished,unfinished,p50_s,p95_s,max_s,finished_per_s
+slow,none,healthy,242,77,165,17.273,24.147,25.067,2.3
+slow,none,noisy,202,62,140,17.440,24.425,25.407,1.8
+slow,concurrency,healthy,242,242,0,0.158,0.612,1.487,6.7
+slow,concurrency,noisy,200,25,175,19.014,27.128,28.118,0.7
+slow,fair,healthy,242,242,0,0.589,1.616,2.324,6.6
+slow,fair,noisy,202,51,151,18.021,25.245,26.051,1.4

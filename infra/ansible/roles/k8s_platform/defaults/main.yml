@@ -1,0 +1,2 @@
+# Helm on the k3s server, pinned like k3s (roles/k3s).
+helm_version: v3.22.2

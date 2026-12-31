@@ -1,0 +1,10 @@
+%%{init: {"themeCSS": ".edgeLabel, .edgeLabel p, .edgeLabel span, .labelBkg { background-color: #ffffff !important; opacity: 1 !important; } .edgeLabel rect { fill: #ffffff !important; background-color: #ffffff !important; opacity: 1 !important; }"}}%%
+stateDiagram-v2
+    [*] --> pending : dispatcher records the delivery
+    pending --> succeeded : 2xx response
+    pending --> retrying : transient error
+    retrying --> succeeded : 2xx response
+    pending --> failed : permanent error
+    retrying --> failed : permanent error or N attempts
+    failed --> pending : manual replay
+    succeeded --> [*]

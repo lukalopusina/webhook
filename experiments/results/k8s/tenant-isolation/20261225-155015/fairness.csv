@@ -1,0 +1,13 @@
+scenario,mode,rep,merchants,jain
+slow,concurrency,1,16,0.955
+slow,concurrency,2,16,0.955
+slow,concurrency,3,16,0.955
+slow,fair,1,16,1.000
+slow,fair,2,16,1.000
+slow,fair,3,16,1.000
+volume,concurrency,1,16,0.985
+volume,concurrency,2,16,0.992
+volume,concurrency,3,16,0.995
+volume,fair,1,16,1.000
+volume,fair,2,16,1.000
+volume,fair,3,16,1.000

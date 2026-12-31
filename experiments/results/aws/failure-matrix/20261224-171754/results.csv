@@ -1,0 +1,10 @@
+stage,case,rep,crashes,recovery_s,stale_results,orders,expected_events,missing_events,outbox_unpublished,duplicate_business,duplicate_broker,expected_deliveries,missing_deliveries,duplicate_records,succeeded,failed,open,attempts,attempts_after_success,attempts_unrecorded,receipts_after_accepted,duplicate_effects,accepted_failed,accepted_open,succeeded_without_receipt,unknown_receipts,not_delivered
+stage5-durable-jobs,none,1,0,,0,3600,7200,0,0,0,0,21600,0,0,21600,0,0,21600,0,0,0,0,0,0,0,0,0
+stage5-durable-jobs,none,2,0,,0,3601,7202,0,0,0,0,21606,0,0,21606,0,0,21606,0,0,0,0,0,0,0,0,0
+stage5-durable-jobs,none,3,0,,0,3601,7202,0,0,0,0,21606,0,0,21606,0,0,21606,0,0,0,0,0,0,0,0,0
+stage5-durable-jobs,worker:after-send-before-record,1,31,,0,3601,7202,0,0,0,0,21606,0,0,21606,0,0,21606,0,385,113,0,0,0,0,0,0
+stage5-durable-jobs,worker:after-send-before-record,2,22,,0,3601,7202,0,0,0,0,21606,0,0,21606,0,0,21606,0,502,95,0,0,0,0,0,0
+stage5-durable-jobs,worker:after-send-before-record,3,23,,0,3601,7202,0,0,0,0,21606,0,0,21606,0,0,21606,0,296,60,0,0,0,0,0,0
+stage5-durable-jobs,worker-kill,1,10,,0,3600,7200,0,0,0,0,21600,0,0,21600,0,0,21600,0,312,4,0,0,0,0,0,0
+stage5-durable-jobs,worker-kill,2,10,,0,3601,7202,0,0,0,0,21606,0,0,21606,0,0,21606,0,315,7,0,0,0,0,0,0
+stage5-durable-jobs,worker-kill,3,10,,0,3600,7200,0,0,0,0,21600,0,0,21600,0,0,21600,0,320,5,0,0,0,0,0,0

@@ -1,0 +1,229 @@
+\section{Propusnost}
+\label{sec:propusnost}
+
+\subsection{Ceo tok obrade}
+\label{sec:ceo-tok}
+
+U prvom eksperimentu brzina porudžbina raste u koracima od dva minuta dok neki
+korak više nije održan. Sve krajnje tačke imaju uobičajen odziv, a izolacija je isključena.
+Tabela~\ref{tab:propusnost} prikazuje korake oko granice, a
+slika~\ref{fig:propusnost} sve korake.
+
+\begin{table}[ht]
+  \centering
+  \caption[Propusnost i latencija celog toka obrade]{Propusnost i latencija celog
+    toka obrade sa četiri vCPU na serveru baze, koraci od dva minuta
+    (medijana tri pokretanja). U pokretanjima sa jednim radnikom latencija nije
+    beležena. Isporučeno je i bez zaostatka malo ispod ponuđenog, jer prosek
+    obuhvata i početak i kraj koraka.}
+  \label{tab:propusnost}
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabularx}{\linewidth}{@{}r>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}Xrrrrl@{}}
+    \toprule
+    & Ponuđeno & Isporučeno & \multicolumn{3}{c}{Latencija isporuke} & PostgreSQL, & \\
+    \cmidrule(lr){4-6}
+    Radnici & u sekundi & u sekundi & p50 & p95 & p99 & procesora & Održano \\
+    \midrule
+    1  & 600   & 595,0 & --      & --      & --      & 1,27 & da \\
+       & 800   & 734,6 & --      & --      & --      & 1,78 & ne \\
+    \addlinespace
+    2  & 1.200 & 1.189 & 216~ms  & 355~ms  & 427~ms  & 2,99 & da \\
+       & 1.400 & 1.131 & 14,2~s  & 22,5~s  & 22,7~s  & 3,35 & ne \\
+    \addlinespace
+    4  & 1.400 & 1.386 & 205~ms  & 264~ms  & 291~ms  & 3,27 & da \\
+       & 1.600 & 1.577 & 1,3~s   & 2,3~s   & 2,3~s   & 3,78 & da \\
+       & 1.800 & 1.497 & 11,7~s  & 19,4~s  & 19,8~s  & 3,82 & ne \\
+    \addlinespace
+    8  & 1.400 & 1.386 & 180~ms  & 244~ms  & 281~ms  & 3,27 & da \\
+       & 1.600 & 1.577 & 1,0~s   & 1,6~s   & 1,8~s   & 3,77 & da \\
+       & 1.800 & 1.518 & 10,4~s  & 17,9~s  & 18,3~s  & 3,81 & ne \\
+    \addlinespace
+    16 & 1.400 & 1.386 & 199~ms  & 455~ms  & 566~ms  & 3,37 & da \\
+       & 1.600 & 1.545 & 2,2~s   & 4,1~s   & 4,1~s   & 3,81 & ne \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{throughput}
+  \caption[Propusnost i p95 latencije isporuke u zavisnosti od ponuđene brzine]{Isporučena propusnost (levo) i p95 latencije isporuke (desno) u
+    zavisnosti od ponuđene brzine, koraci od dva minuta. Osa latencije je
+    logaritamska. Serija sa osam vCPU na serveru baze objašnjena je u
+    odeljku~\ref{sec:usko-grlo}.}
+  \label{fig:propusnost}
+\end{figure}
+
+Jedan radnik održao je 600 isporuka u sekundi, a dva radnika 1.200. Do te tačke
+granica su radnici i dodavanje radnika pomaže. Sa četiri i osam radnika propusnost je
+bila ista, dok je sa 16 bila nešto manja. Promenilo se i mesto zaostatka. Sa dva radnika čine ga dospeli poslovi
+koji čekaju slobodno mesto. Sa četiri ili više radnika poruke čekaju u sistemu
+JetStream, ispred dispečera.
+
+Dok su redovi kratki, latencija gotovo da ne zavisi od brzine. Pri 1.400 isporuka u
+sekundi polovina isporuka završena je za oko 200~ms, od čega je 20--50~ms vreme
+odziva krajnje tačke. Iznad granice održive propusnosti zaostatak neprekidno raste, a
+latencija dostiže više sekundi.
+
+\subsection{Održivost brzine tokom deset minuta}
+\label{sec:odrzana-brzina}
+
+\begin{unbroken}
+Za dva minuta mali zaostatak nema vremena da naraste, pa su najveće brzine
+ponovljene u koracima od deset minuta, po jednom (tabela~\ref{tab:deset-minuta}).
+Pri 1.600 isporuka u sekundi sistem je prošao sva tri
+kratka koraka, ali je tokom deset minuta završavao samo 1.522 u sekundi, a na
+kraju je čekalo 43.000 događaja i poslova. Pri 1.400 zaostatak nije rastao, a latencija je bila
+ista kao u kratkom koraku. Održiva propusnost sistema sa četiri vCPU na serveru baze
+zato je \textbf{oko 1.400 isporuka u sekundi}.
+\end{unbroken}
+
+\subsection{Šta ograničava tok obrade}
+\label{sec:usko-grlo}
+
+Na granici je PostgreSQL koristio 3,8 od svoja četiri procesora, dok su svi ostali
+servisi imali slobodnog kapaciteta: API je koristio najviše polovinu svoja dva
+procesora, dispečer 0,9 od dva, a NATS oko desetine jednog. Generator opterećenja i
+simulator takođe su uglavnom bili slobodni. To ukazuje na bazu, ali je zaostatak
+stajao ispred dispečera, koji istovremeno obrađuje 32 poruke i zato je i sam mogao
+da bude granica. Dva testa razdvajaju ta dva objašnjenja.
+
+\textbf{Veći dispečer.} Broj poruka koje dispečer istovremeno obrađuje udvostručen
+je na 64, a broj njegovih veza ka bazi na 40, sa četiri radnika. Da je dispečer
+granica, propusnost bi porasla. Umesto toga je pala: pri 1.600 isporuka u sekundi
+sistem je završavao 1.180 umesto 1.577. Zaostatak se preselio iz sistema JetStream u
+dospele poslove, a p95 preuzimanja porastao je sa 27~ms na 66~ms. Dispečer je brže
+pravio poslove, ali je procesorsko vreme za to najverovatnije oduzeo radnicima.
+
+\begin{table}[H]
+  \centering
+  \caption[Koraci od deset minuta, server baze sa četiri i osam vCPU]{Koraci od
+    deset minuta sa četiri i sa osam vCPU na serveru baze, po jedno
+    pokretanje; četiri radnika u prva dva reda, a osam u ostalima}
+  \label{tab:deset-minuta}
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}Xrrrrl@{}}
+    \toprule
+    & Ponuđeno & Isporučeno & \multicolumn{3}{c}{Latencija isporuke} & PostgreSQL, & \\
+    \cmidrule(lr){4-6}
+    PostgreSQL & u sekundi & u sekundi & p50 & p95 & p99 & procesora & Održano \\
+    \midrule
+    4 vCPU, osnovno  & 1.400 & 1.396 & 202~ms & 260~ms & 296~ms & 3,39 & da \\
+                    & 1.600 & 1.522 & 16,1~s & 27,5~s & 28,5~s & 3,86 & ne \\
+    \addlinespace
+    8 vCPU, osnovno  & 2.400 & 2.391 & 189~ms & 249~ms & 270~ms & 5,72 & da \\
+                    & 2.600 & 2.590 & 203~ms & 274~ms & 330~ms & 6,48 & da \\
+    \addlinespace
+    8 vCPU, podešeno & 2.400 & 2.391 & 189~ms & 253~ms & 271~ms & 5,68 & da \\
+                    & 2.600 & 2.590 & 194~ms & 262~ms & 297~ms & 6,39 & da \\
+                    & 2.800 & 2.705 & 9,7~s  & 19,4~s & 19,7~s & 7,02 & ne \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Veća baza.} PostgreSQL je zatim dobio osam vCPU, na mašini tipa
+m7g.2xlarge, sa istim ograničenjem memorije, istim podešavanjima i istim diskom. Sada
+su održana sva tri kratka koraka pri 2.400 isporuka u sekundi, a pri 1.600 je p95
+latencije sa istih osam radnika pao sa 1,6~s na 224~ms. Tokom deset minuta sistem je
+održao \textbf{oko 2.600 isporuka u sekundi}, 1,86 puta više nego ranije
+(tabela~\ref{tab:deset-minuta}). Ostale komponente nisu menjane. Rezultati ukazuju na
+procesorski kapacitet servera baze kao usko grlo.
+
+Cena jedne isporuke gotovo se nije promenila: oko 2,4~ms procesorskog vremena
+sistema PostgreSQL pri 1.400 isporuka u sekundi i 2,5~ms pri 2.600. Sledeća granica
+je blizu. Pri 2.800 isporuka u sekundi osnovna podešavanja nisu izdržala nijedan od
+tri kratka koraka, uz 6,8 od osam procesora sistema PostgreSQL i zaostatak ponovo
+ispred dispečera. Granica je verovatno opet baza, ali to nije posebno ispitano.
+
+\subsection{Podešavanje sistema PostgreSQL}
+\label{sec:podesavanje-baze}
+
+Poslednja serija menja samo podešavanja, a ne kod, na serveru baze sa osam vCPU:
+
+\begin{itemize}
+  \item ograničenje memorije od 24 umesto 12~GB i deljeni baferi (engl.~shared buffers) od 8 umesto 3~GB;
+  \item dnevnik transakcija (engl.~write-ahead log) do 16 umesto 1~GB između
+    kontrolnih tačaka (engl.~checkpoints), komprimovan algoritmom lz4;
+  \item automatsko čišćenje (engl.~autovacuum) koje počinje kada se promeni 2\,\% umesto 20\,\% tabele i
+    sme da uradi deset puta više posla pre pauze;
+  \item asinhrona potvrda transakcija (engl.~asynchronous commit), samo za radnike.
+\end{itemize}
+
+Sa poslednjim podešavanjem PostgreSQL potvrđuje transakciju radnika pre nego što je
+ona na disku \cite{postgresdocs}. Ako server baze padne, preuzimanja i rezultati iz
+poslednjeg delića sekunde mogu da se izgube, pa se ta obaveštenja šalju ponovo. Za
+trgovca se ništa ne gubi, jer API, prenosilac i dispečer i dalje potvrđuju sinhrono.
+Garancija isporuke najmanje jednom zato važi po dizajnu, ali pad baze sa ovim
+podešavanjem nije ispitan.
+
+Dobitak je bio mali. Pri 2.600 isporuka u sekundi p95 preuzimanja pao je sa 17 na
+14~ms, a p99 latencije sa 330 na 297~ms, ali je održiva propusnost ostala ista. Podešena
+baza jeste jednom prošla korak od dva minuta pri 2.800, gde osnovna nije nijednom od
+tri puta, ali tu brzinu nije održala deset minuta. U ovom sistemu procesori su bili
+mnogo važniji od podešavanja.
+
+\subsection{Skaliranje samih radnika}
+\label{sec:skaliranje-rezultati}
+
+U drugom eksperimentu radnici se mere bez ostatka toka obrade. Zaostatak se
+napravi dok nijedan radnik ne radi, zatim se radnici zajedno pokrenu i meri se
+vreme pražnjenja reda. API, prenosilac i dispečer ne mogu da ograniče rezultat. Da
+bi granica bili radnici, krajnje tačke su ovde sporije, sa stalnim vremenom odziva
+od 200~ms, a svaki radnik ima 16 mesta i pola procesora. Prema Litlovom zakonu
+jedan radnik tada može da završi najviše 80 isporuka u sekundi, a $N$ radnika
+$80N$.
+
+\begin{table}[ht]
+  \centering
+  \caption[Sami radnici nad pripremljenim zaostatkom]{Sami radnici nad pripremljenim
+    zaostatkom, krajnje tačke od 200~ms (medijana tri pokretanja). Do četiri
+    radnika zaostatak je imao 24.000 poslova, a od osam 120.000. Idealno je $80N$;
+    p95 preuzimanja je vreme u kome se završilo 95\,\% preuzimanja.}
+  \label{tab:skaliranje}
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabularx}{\linewidth}{@{}r>{\raggedleft\arraybackslash}Xrrrrrr@{}}
+    \toprule
+    & & \multicolumn{3}{c}{Jedan računar} & \multicolumn{3}{c}{Kubernetes, tri čvora} \\
+    \cmidrule(lr){3-5}\cmidrule(l){6-8}
+    Radnici & Mesta & Isporuke/s & Idealnog & p95 preuz. & Isporuke/s & Idealnog & p95 preuz. \\
+    \midrule
+    1  & 16  & 77,8  & 97\,\% & 2,9~ms  & --    & --     & -- \\
+    2  & 32  & 155,5 & 97\,\% & 3,0~ms  & --    & --     & -- \\
+    4  & 64  & 310,2 & 97\,\% & 3,0~ms  & --    & --     & -- \\
+    8  & 128 & 619,0 & 97\,\% & 3,4~ms  & 602,9 & 94\,\% & 3,4~ms \\
+    16 & 256 & 1.148 & 90\,\% & 16,0~ms & 1.141 & 89\,\% & 7,2~ms \\
+    24 & 384 & 1.595 & 83\,\% & 28,5~ms & 1.516 & 79\,\% & 27,2~ms \\
+    30 & 480 & --    & --     & --      & 1.764 & 74\,\% & 37,9~ms \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.75\linewidth]{scaling-throughput}
+  \caption{Propusnost samih radnika nad zaostatkom od 120.000 poslova i idealnih
+    $80N$ isporuka u sekundi}
+  \label{fig:skaliranje}
+\end{figure}
+
+Tabela~\ref{tab:skaliranje} i slika~\ref{fig:skaliranje} pokazuju gotovo linearan
+rast do osam radnika, a posle toga sve veće zaostajanje za idealnim. Trideset radnika isporučilo je
+1.764 isporuke u sekundi, 74\,\% idealnih. Propusnost je i dalje rasla, pa maksimum
+nije utvrđen. Takvo usporavanje opisuje univerzalni zakon skalabilnosti
+(izraz~\eqref{eq:usl}), ali njegovi parametri ovde nisu procenjivani.
+
+Zaostajanje ne potiče od računara koji radnici dele, jer je kriva gotovo ista kada su
+raspoređeni na tri. Ne potiče ni od iscrpljenog resursa: PostgreSQL je koristio
+najviše 2,3 od svoja četiri procesora, a sesije su retko čekale na zaključavanje.
+Menja se trajanje preuzimanja, koje raste sa 3~ms na 38~ms. Najverovatnije
+objašnjenje je da se sva preuzimanja nadmeću oko istog dela jednog indeksa. To je
+zaključak iz merenja, koja ne izoluju uzrok.
+
+Još dva rezultata, oba nad kraćim zaostatkom, važna su za praksu. Sa istih 256
+mesta četiri radnika isporučila su 1.200 isporuka u sekundi, a 16 radnika 1.172,
+pa je važan ukupan broj mesta, a ne broj procesa. Sa 24 radnika, ukupno 48 veza
+ka bazi dalo je 6\,\% veću propusnost nego 192 veze. Veze preko onih koje su
+potrebne za preuzimanje i upis rezultata samo štete.

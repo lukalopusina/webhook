@@ -1,0 +1,6 @@
+simulator	x.x.x.x	10.40.0.65	c7g.xlarge	i-034d945126b9a8245
+nats	x.x.x.x	10.40.0.174	m7g.large	i-094332d0f14d4b834
+obs	x.x.x.x	10.40.0.172	m7g.xlarge	i-08f1fb4d39f2b0496
+load	x.x.x.x	10.40.0.179	c7g.xlarge	i-0f247bc8110506c81
+platform	x.x.x.x	10.40.0.75	c7g.4xlarge	i-0360cdd114bc79f7a
+db	x.x.x.x	10.40.0.139	m7g.xlarge	i-09d767d2799ed934f

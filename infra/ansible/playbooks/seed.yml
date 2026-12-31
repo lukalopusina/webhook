@@ -1,0 +1,19 @@
+# make infra-seed [SEED_MERCHANTS=n] [SEED_ENDPOINTS=n]: demo merchants with simulator receivers (idempotent), run
+# from the load host against the platform and simulator hosts.
+- name: Seed demo data
+  hosts: load
+  become: true
+  tasks:
+    - name: Read the stage
+      ansible.builtin.include_role:
+        name: compose_stack
+        tasks_from: facts
+        public: true
+
+    - name: Run seed
+      ansible.builtin.command:
+        cmd: >-
+          {{ compose_cmd }} run --rm --no-deps
+          {{ '-e SEED_MERCHANTS=' ~ seed_merchants if seed_merchants | default('') else '' }}
+          {{ '-e SEED_ENDPOINTS=' ~ seed_endpoints if seed_endpoints | default('') else '' }} seed
+        chdir: "{{ project_dir }}"

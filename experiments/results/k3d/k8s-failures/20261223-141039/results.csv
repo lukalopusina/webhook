@@ -1,0 +1,5 @@
+case,rep,restarts,replicas_back_s,recovery_s,placement_before,placement_after,orders,expected_events,missing_events,outbox_unpublished,duplicate_business,duplicate_broker,expected_deliveries,missing_deliveries,duplicate_records,succeeded,failed,open,attempts,attempts_after_success,attempts_unrecorded,receipts_after_accepted,duplicate_effects,accepted_failed,accepted_open,succeeded_without_receipt,unknown_receipts,not_delivered
+none,1,0,,,k3d-wp-agent-0:1 k3d-wp-agent-1:1 k3d-wp-agent-2:1,k3d-wp-agent-0:1 k3d-wp-agent-1:1 k3d-wp-agent-2:1,201,402,0,0,0,0,402,0,0,402,0,0,402,0,0,0,0,0,0,0,0,0
+pod-delete,1,0,3,0.4,k3d-wp-agent-0:1 k3d-wp-agent-1:1 k3d-wp-agent-2:1,k3d-wp-agent-0:1 k3d-wp-agent-1:1 k3d-wp-agent-2:1,201,402,0,0,0,0,402,0,0,402,0,0,402,0,0,0,0,0,0,0,0,0
+pod-force,1,0,3,0.9,k3d-wp-agent-0:1 k3d-wp-agent-1:1 k3d-wp-agent-2:1,k3d-wp-agent-0:1 k3d-wp-agent-1:1 k3d-wp-agent-2:1,200,400,0,0,0,0,400,0,0,400,0,0,400,0,0,0,0,0,0,0,0,0
+rollout-restart,1,0,3,0.5,k3d-wp-agent-0:1 k3d-wp-agent-1:1 k3d-wp-agent-2:1,k3d-wp-agent-0:1 k3d-wp-agent-1:1 k3d-wp-agent-2:1,201,402,0,0,0,0,402,0,0,402,0,0,402,0,0,0,0,0,0,0,0,0

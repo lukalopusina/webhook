@@ -1,0 +1,23 @@
+# Mounts the instance's gp3 data volume (db, nats) as Docker's data root, so
+# Postgres and JetStream write to their own provisioned IOPS. Runs before the
+# docker role installs Docker into /var/lib/docker.
+- name: Mount the data volume as /var/lib/docker
+  when: data_volume_id | length > 0
+  block:
+    - name: Wait for the volume's NVMe device
+      ansible.builtin.wait_for:
+        path: "/dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_{{ data_volume_id | replace('-', '') }}"
+        timeout: 120
+
+    - name: Create the filesystem
+      community.general.filesystem:
+        dev: "/dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_{{ data_volume_id | replace('-', '') }}"
+        fstype: ext4
+
+    - name: Mount it
+      ansible.posix.mount:
+        path: /var/lib/docker
+        src: "/dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_{{ data_volume_id | replace('-', '') }}"
+        fstype: ext4
+        opts: defaults,noatime,nofail
+        state: mounted

@@ -1,0 +1,15 @@
+NAME                                  READY   STATUS      RESTARTS      AGE     IP           NODE             NOMINATED NODE   READINESS GATES
+commerce-api-869d556956-tvbvf         1/1     Running     0             67s     10.42.3.34   k3d-wp-agent-0   <none>           <none>
+delivery-worker-6c765f885-rt8fq       1/1     Running     0             56s     10.42.1.39   k3d-wp-agent-1   <none>           <none>
+merchant-simulator-7f75b8848-p9mkm    1/1     Running     0             5m      10.42.3.27   k3d-wp-agent-0   <none>           <none>
+migrate-sf4z8                         0/1     Completed   0             5m1s    10.42.1.27   k3d-wp-agent-1   <none>           <none>
+nats-7bdc874bbc-d48rv                 1/1     Running     0             5m1s    10.42.3.25   k3d-wp-agent-0   <none>           <none>
+otel-collector-4hz57                  1/1     Running     1 (95s ago)   5m1s    10.42.2.28   k3d-wp-agent-2   <none>           <none>
+otel-collector-cjn5c                  1/1     Running     0             5m1s    10.42.3.28   k3d-wp-agent-0   <none>           <none>
+otel-collector-g4mp5                  1/1     Running     0             5m1s    10.42.1.26   k3d-wp-agent-1   <none>           <none>
+outbox-relay-d7f58d86-f2dpm           1/1     Running     0             67s     10.42.1.37   k3d-wp-agent-1   <none>           <none>
+postgres-6c98f47cf9-btpg7             1/1     Running     0             5m1s    10.42.3.24   k3d-wp-agent-0   <none>           <none>
+victorialogs-7db74cc4d8-6n8ct         1/1     Running     0             4m59s   10.42.3.29   k3d-wp-agent-0   <none>           <none>
+victoriametrics-78947d8dfd-4lgq6      1/1     Running     0             5m1s    10.42.3.23   k3d-wp-agent-0   <none>           <none>
+victoriatraces-54dcd85dfc-8wvlp       1/1     Running     0             5m1s    10.42.3.22   k3d-wp-agent-0   <none>           <none>
+webhook-dispatcher-58fd84d47d-hp7mn   1/1     Running     0             67s     10.42.2.31   k3d-wp-agent-2   <none>           <none>

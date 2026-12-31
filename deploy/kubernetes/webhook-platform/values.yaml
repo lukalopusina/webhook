@@ -1,0 +1,68 @@
+# Defaults for the k3s variant on EC2; infra/ansible/roles/k8s_platform
+# writes the deployment's values over these (settings, external, image).
+
+image:
+  repository: webhook-platform/go
+  tag: local
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# Operator token of the commerce API (Secret); the default is for tests only.
+operatorToken: local-operator-token-change-me
+
+# Settings with the names of deploy/stages/*.env and deploy/compose/compose.yml
+# (COMPOSE_PROFILES, PIPELINE_MODE, WORKER_CPUS, ...), as strings. Each
+# service maps them to its environment and resources as compose.yml does,
+# with the same defaults. COMPOSE_PROFILES selects the services: core
+# (commerce-api), async (webhook-dispatcher), outbox (outbox-relay), jobs
+# (delivery-worker). Chart-only setting: WORKER_NODES, a comma-separated
+# list of bench/node values the workers may run on (empty: all nodes).
+settings:
+  COMPOSE_PROFILES: core
+
+# Per service, settings over the ones above (what `compose up` with shell
+# variables does for one service), e.g. delivery-worker: {WORKER_CPUS: "0.5"}.
+serviceSettings: {}
+
+# Replicas per service; 1 when not listed.
+replicas: {}
+
+# Node label that marks the benchmark nodes; platform pods run only there.
+nodeLabel: bench/node
+# The single-replica services each prefer a node of their own (label value)
+# and move when it is drained or lost; workers spread over all nodes.
+placement:
+  commerce-api: "1"
+  outbox-relay: "2"
+  webhook-dispatcher: "3"
+
+# A node that stops answering is tainted unreachable; its pods are moved
+# after this many seconds (Kubernetes default: 300).
+evictionSeconds: 30
+
+# Hosts outside the cluster, reached through selector-less Services of the
+# same name, so URLs such as postgres:5432 stay as in Compose:
+#   postgres: {ip: 10.0.1.10, ports: [5432]}
+external: {}
+
+# commerce-api: a LoadBalancer Service; k3s ServiceLB serves it on this port
+# of every node.
+api:
+  serviceType: LoadBalancer
+  port: 8080
+
+# OpenTelemetry Collector on every benchmark node: OTLP from the services,
+# per-container CPU and memory (kubelet), pod logs and host metrics, exported
+# to victoriametrics, victorialogs and victoriatraces.
+collector:
+  enabled: true
+  image: otel/opentelemetry-collector-contrib:0.167.0
+  hostMetrics: true
+  resources:
+    cpu: 500m
+    memory: 512Mi
+
+# k3d smoke tests only (values-local.yaml): PostgreSQL, NATS, the simulator
+# and the Victoria* backends run inside the cluster instead of `external`.
+local:
+  enabled: false

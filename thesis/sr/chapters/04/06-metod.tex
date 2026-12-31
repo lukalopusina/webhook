@@ -1,0 +1,127 @@
+\section{Metod evaluacije}
+\label{sec:metodologija}
+
+\subsection{Okruženje}
+\label{sec:okruzenje}
+
+Merenja se izvode na šest virtuelnih mašina u oblaku AWS
+(tabela~\ref{tab:ec2}), u jednoj zoni dostupnosti i blizu jedna drugoj u mreži,
+sa vremenom povratnog puta od oko 0,15~ms. Generator opterećenja, primaoci i
+nadzor imaju sopstvene mašine, pa ne oduzimaju procesorsko vreme sistemu. Sve
+mašine imaju Arm procesore Graviton i sistem Ubuntu 24.04.
+
+\begin{table}[ht]
+  \centering
+  \caption{Mašine ispitnog okruženja}
+  \label{tab:ec2}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xlrr@{}}
+    \toprule
+    Uloga & Servisi & Tip & vCPU & Memorija \\
+    \midrule
+    platform & API, prenosilac, dispečer, radnici & c7g.4xlarge & 16 & 32~GiB \\
+    db & PostgreSQL 17; SSD, 6.000 IOPS, 250~MB/s & m7g.xlarge & 4 & 16~GiB \\
+    nats & NATS JetStream 2.12; SSD, 3.000 IOPS & m7g.large & 2 & 8~GiB \\
+    simulator & simulator trgovaca & c7g.xlarge & 4 & 8~GiB \\
+    load & k6 & c7g.xlarge & 4 & 8~GiB \\
+    obs & kolektor, skladišta metrika i logova, Grafana & m7g.xlarge & 4 & 16~GiB \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Svaki servis ima fiksno ograničenje, navedeno u tabeli~\ref{tab:resursi} zajedno
+sa podešavanjima koja ograničavaju njegovu konkurentnost. Osim broja radnika, ove
+vrednosti su iste u svim merenjima propusnosti ako nije drugačije navedeno. U jednoj
+seriji PostgreSQL radi na dvostruko većoj mašini, m7g.2xlarge sa osam vCPU, kako
+bi se ispitalo da li je baza granica.
+
+\begin{table}[ht]
+  \centering
+  \caption{Ograničenja resursa i podešavanja konkurentnosti po instanci}
+  \label{tab:resursi}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lrrr>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Servis & CPU & Memorija & Veze & Konkurentnost \\
+    \midrule
+    Commerce API & 2 & 1~GB & 40 & jedna gorutina po zahtevu \\
+    Prenosilac & 1 & 512~MB & 5 & paketi od 100, interval 100~ms \\
+    Dispečer & 2 & 1~GB & 20 & 32 poruke istovremeno \\
+    Radnik & 1 & 512~MB & 10 & 32 mesta, interval 100~ms \\
+    PostgreSQL & 4 & 12~GB & 400 & -- \\
+    NATS JetStream & 2 & 6~GB & -- & 128 nepotvrđenih poruka \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Opterećenje i primaoci}
+\label{sec:opterecenja}
+
+Alat k6 zadatom brzinom pokreće \emph{iteracije}. Jedna iteracija pravi porudžbinu i
+zatim je plaća, što daje dva događaja. Četiri trgovca smenjuju se redom, a svaki ima
+jednu krajnju tačku pretplaćenu na sve tipove događaja, pa \textbf{jedna
+iteracija daje dva događaja i dve isporuke}. Propusnost se uvek navodi u isporukama u sekundi.
+
+Simulator trgovaca igra ulogu krajnjih tačaka. Krajnja tačka uobičajenog odziva
+odgovara za
+20--50~ms. Druge se mogu podesiti da budu spore (1--3~s), da vraćaju greške ili
+da prihvate vezu, a nikada ne odgovore. Simulator beleži svaki primljeni zahtev
+nezavisno od sistema, što omogućava da se gubici i duplikati prebroje.
+
+\subsection{Šta se meri}
+\label{sec:metrike}
+
+\begin{description}
+  \item[Propusnost] je broj isporuka završenih odgovorom 2xx u sekundi.
+  \item[Latencija isporuke] je vreme od promene porudžbine do zabeleženog uspeha
+    njene isporuke. Oba vremena potiču sa sata baze podataka, pa satovi različitih
+    mašina na nju ne utiču. Uključuje i 20--50~ms same krajnje tačke.
+  \item[Percentili] pokazuju raspodelu latencije: p50 (medijana) je vreme u kome se
+    završi polovina isporuka, a p95 i p99 vreme u kome se završi 95\,\%, odnosno
+    99\,\% isporuka.
+  \item[Zaostatak] je zbir neobjavljenih zapisa izlaznog reda, poruka koje
+    dispečer još nije potvrdio i dospelih poslova.
+  \item[Gubitak] se broji po identifikatoru. Posle svakog testa otkaza alat poredi
+    potvrđene promene porudžbina sa zabeleženim događajima, isporukama i
+    zahtevima koje je simulator prihvatio. Događaj ili isporuka koji na kraju
+    nedostaju su izgubljeni.
+  \item[Duplikati] se takođe broje po identifikatoru, posebno za svaku vrstu iz
+    tabele~\ref{tab:duplikati}.
+\end{description}
+
+Propusnost je \textbf{održiva} ako k6 odbaci najviše 1\,\% iteracija, ako je zaostatak na
+kraju koraka manji od broja događaja koji pristignu za dve sekunde ili raste sporije
+od 2\,\% brzine kojom događaji pristižu, i ako se redovi isprazne u roku od pet
+minuta posle koraka.
+Korak traje dva minuta, a najveće brzine
+ponavljaju se u trajanju od deset minuta, jer red koji sporo raste u kratkom koraku
+može da ostane neprimećen. U merenjima celog toka obrade prati se trag svakog
+događaja, pa je cena praćenja deo rezultata.
+
+Svaka konfiguracija pokreće se tri puta ako nije drugačije navedeno. Tabele daju
+medijanu, sa najmanjom i najvećom vrednošću u zagradama tamo gde su bitne. Svaki
+eksperiment pokreće se jednom komandom, a svako pokretanje uz rezultate čuva svoja
+podešavanja, verzije Docker slika i podatke o mašinama.
+
+Tabela~\ref{tab:eksperimenti} navodi eksperimente. Testovi otkaza i izolacije izvode
+se pri malom opterećenju kako bi se uticaj otkaza razdvojio od uticaja zasićenja
+sistema.
+
+\begin{table}[ht]
+  \centering
+  \caption{Eksperimenti i pitanja na koja odgovaraju}
+  \label{tab:eksperimenti}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xll@{}}
+    \toprule
+    Eksperiment & Pitanje & Odeljak \\
+    \midrule
+    Ceo tok obrade pri rastućoj brzini, 1 do 16 radnika & P1, P2 & \ref{sec:ceo-tok} \\
+    Veći dispečer, veća i podešena baza & P2 & \ref{sec:usko-grlo}, \ref{sec:podesavanje-baze} \\
+    Sami radnici nad pripremljenim zaostatkom, 1 do 30 radnika & P2 & \ref{sec:skaliranje-rezultati} \\
+    Pad svake komponente, prekid rada posrednika, gubitak mašine & P3 & \ref{sec:otkazi} \\
+    Otkaz svih krajnjih tačaka od 60~s & P3 & \ref{sec:otkazi-odredista} \\
+    Uticaj jednog trgovca na ostale & P3 & \ref{sec:izolacija-rezultati} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

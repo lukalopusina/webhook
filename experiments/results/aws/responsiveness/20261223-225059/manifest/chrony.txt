@@ -1,0 +1,84 @@
+== simulator
+Reference ID    : A9FEA97B (169.254.169.123)
+Stratum         : 4
+Ref time (UTC)  : Wed Dec 23 22:50:56 2026
+System time     : 0.000002276 seconds slow of NTP time
+Last offset     : -0.000001835 seconds
+RMS offset      : 0.000002150 seconds
+Frequency       : 15.633 ppm fast
+Residual freq   : -0.002 ppm
+Skew            : 0.073 ppm
+Root delay      : 0.000479977 seconds
+Root dispersion : 0.000431843 seconds
+Update interval : 32.1 seconds
+Leap status     : Normal
+== nats
+Reference ID    : A9FEA97B (169.254.169.123)
+Stratum         : 2
+Ref time (UTC)  : Wed Dec 23 22:50:51 2026
+System time     : 0.000000941 seconds slow of NTP time
+Last offset     : -0.000000674 seconds
+RMS offset      : 0.000001655 seconds
+Frequency       : 14.395 ppm fast
+Residual freq   : -0.001 ppm
+Skew            : 0.039 ppm
+Root delay      : 0.000119334 seconds
+Root dispersion : 0.000036038 seconds
+Update interval : 16.2 seconds
+Leap status     : Normal
+== obs
+Reference ID    : A9FEA97B (169.254.169.123)
+Stratum         : 2
+Ref time (UTC)  : Wed Dec 23 22:51:02 2026
+System time     : 0.000000159 seconds slow of NTP time
+Last offset     : +0.000000026 seconds
+RMS offset      : 0.000001099 seconds
+Frequency       : 13.004 ppm fast
+Residual freq   : +0.000 ppm
+Skew            : 0.021 ppm
+Root delay      : 0.000132492 seconds
+Root dispersion : 0.000026713 seconds
+Update interval : 16.3 seconds
+Leap status     : Normal
+== load
+Reference ID    : A9FEA97B (169.254.169.123)
+Stratum         : 4
+Ref time (UTC)  : Wed Dec 23 22:50:52 2026
+System time     : 0.000000553 seconds slow of NTP time
+Last offset     : -0.000001049 seconds
+RMS offset      : 0.000000886 seconds
+Frequency       : 13.365 ppm fast
+Residual freq   : -0.001 ppm
+Skew            : 0.033 ppm
+Root delay      : 0.000542968 seconds
+Root dispersion : 0.000490102 seconds
+Update interval : 16.2 seconds
+Leap status     : Normal
+== platform
+Reference ID    : A9FEA97B (169.254.169.123)
+Stratum         : 4
+Ref time (UTC)  : Wed Dec 23 22:50:57 2026
+System time     : 0.000000572 seconds fast of NTP time
+Last offset     : -0.000000669 seconds
+RMS offset      : 0.000001735 seconds
+Frequency       : 13.107 ppm fast
+Residual freq   : -0.000 ppm
+Skew            : 0.127 ppm
+Root delay      : 0.000559051 seconds
+Root dispersion : 0.000380389 seconds
+Update interval : 16.0 seconds
+Leap status     : Normal
+== db
+Reference ID    : A9FEA97B (169.254.169.123)
+Stratum         : 2
+Ref time (UTC)  : Wed Dec 23 22:50:51 2026
+System time     : 0.000000607 seconds fast of NTP time
+Last offset     : +0.000001406 seconds
+RMS offset      : 0.000001113 seconds
+Frequency       : 17.925 ppm fast
+Residual freq   : +0.001 ppm
+Skew            : 0.033 ppm
+Root delay      : 0.000144886 seconds
+Root dispersion : 0.000035618 seconds
+Update interval : 16.1 seconds
+Leap status     : Normal

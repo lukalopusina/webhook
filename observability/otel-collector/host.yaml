@@ -1,0 +1,29 @@
+# Added on AWS instances only (infra/ansible passes it as a second --config,
+# merged over config.yaml): per-instance CPU, memory, load, disk, filesystem
+# and paging metrics, read from the host root mounted at /hostfs. Used to
+# report host saturation next to throughput. Not used locally, where the
+# "host" would be the Docker Desktop VM.
+receivers:
+  hostmetrics:
+    root_path: /hostfs
+    collection_interval: 5s
+    scrapers:
+      cpu:
+        metrics:
+          system.cpu.utilization:
+            enabled: true
+      memory:
+        metrics:
+          system.memory.utilization:
+            enabled: true
+      load: {}
+      disk: {}
+      filesystem: {}
+      paging: {}
+
+service:
+  pipelines:
+    metrics/host:
+      receivers: [hostmetrics]
+      processors: [memory_limiter, resource/host]
+      exporters: [otlp_http/victoriametrics]

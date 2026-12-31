@@ -1,0 +1,43 @@
+{{- /*
+Hosts outside the cluster (PostgreSQL, NATS, the simulator, Victoria*):
+a Service without selector and an EndpointSlice with the host's private IP,
+so pods resolve postgres, nats, merchant-simulator, ... as under Compose.
+The migrate hook needs them before the release exists, so the deploy script
+applies this template first; the Helm labels let the release adopt them.
+*/ -}}
+{{- if not .Values.local.enabled }}
+{{- range $name, $host := .Values.external }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  {{- include "wp.helmOwned" $ | nindent 2 }}
+spec:
+  ports:
+    {{- range $host.ports }}
+    - name: p{{ . }}
+      port: {{ . }}
+      targetPort: {{ . }}
+    {{- end }}
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: {{ $name }}
+  {{- include "wp.helmOwned" $ | nindent 2 }}
+    kubernetes.io/service-name: {{ $name }}
+    endpointslice.kubernetes.io/managed-by: helm
+addressType: IPv4
+ports:
+  {{- range $host.ports }}
+  - name: p{{ . }}
+    port: {{ . }}
+    protocol: TCP
+  {{- end }}
+endpoints:
+  - addresses: [{{ $host.ip | quote }}]
+    conditions:
+      ready: true
+{{- end }}
+{{- end }}

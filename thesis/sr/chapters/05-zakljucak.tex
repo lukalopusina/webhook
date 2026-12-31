@@ -1,0 +1,82 @@
+\chapter{Zaključak}
+\label{ch:zakljucak}
+
+U radu je projektovan i implementiran sistem za isporuku webhook obaveštenja u
+jeziku Go i izmeren je kao celina. Promena porudžbine i njen događaj čuvaju se u
+jednoj transakciji, prenosilac objavljuje događaj u sistem NATS JetStream, dispečer
+ga pretvara u trajne poslove isporuke, a proizvoljan broj radnika izvršava poslove uz
+ponovne pokušaje, zakupe i izolaciju trgovaca. Svako stanje koje mora da preživi pad
+nalazi se u bazi PostgreSQL ili kod posrednika.
+
+\section{Odgovori na pitanja}
+\label{sec:odgovori}
+
+\textbf{P1 (kapacitet).} Sa četiri vCPU na serveru baze ceo tok obrade
+održao je oko 1.400 isporuka u sekundi tokom deset minuta, pri čemu je polovina
+isporuka završena za oko 200~ms, a 95\,\% za 260~ms. Sa osam vCPU održao je oko
+2.600 u sekundi uz gotovo istu latenciju (odeljak~\ref{sec:odrzana-brzina}).
+
+\textbf{P2 (usko grlo).} Sa jednim ili dva radnika propusnost ograničavaju radnici, a
+od četiri nadalje server baze. Sa dvostruko više vCPU propusnost je bila 1,86 puta
+veća, a više radnika, veći
+dispečer i promenjena podešavanja nisu je povećali (odeljci~\ref{sec:usko-grlo}
+i~\ref{sec:podesavanje-baze}). Mereni sami, radnici se skaliraju gotovo linearno do
+osam instanci (odeljak~\ref{sec:skaliranje-rezultati}).
+
+\textbf{P3 (ispravnost i pravednost).} U svim testovima otkaza sačuvani su svi
+događaji i sve isporuke. Padovi radnika izazvali su duplirane prijeme, najviše 21
+na oko 7.200 isporuka, koje primalac prepoznaje po zaglavlju \texttt{webhook-id}
+(odeljak~\ref{sec:otkazi}). Zbog jednog trgovca čija krajnja tačka ne odgovara, bez
+izolacije je do kraja merenja završeno samo 6\,\% isporuka ostalih trgovaca. Uz bilo koji režim
+izolacije završene su sve (odeljak~\ref{sec:izolacija-rezultati}).
+
+\section{Ispunjenost zahteva}
+\label{sec:zahtevi-ispunjenost}
+
+Sistem implementira sve funkcionalne zahteve iz tabele~\ref{tab:funkcionalni}.
+Nefunkcionalni zahtevi iz tabele~\ref{tab:nefunkcionalni} ispunjeni su na sledeći
+način:
+
+\begin{itemize}
+  \item \textbf{NZ1} (propusnost) ispunjen je do zasićenja baze. Dalji rast
+    propusnosti ostvaren je povećanjem procesorskog kapaciteta servera baze.
+  \item \textbf{NZ2} (latencija) ispunjen je ispod granice. API ne čeka krajnje tačke:
+    sa podrazumevanim podešavanjima 95\,\% njegovih zahteva trajalo je najviše oko
+    20~ms, čak i u koracima u kojima je zaostatak rastao.
+  \item \textbf{NZ3} (pouzdanost) ispunjen je u svim ispitanim otkazima.
+  \item \textbf{NZ4} (oporavak) delimično je ispunjen. Uz ograničenje pri oporavku
+    zaostatak otkaza od 60 sekundi isporučen je 44~s posle oporavka, ali je vrh
+    zahteva i dalje bio 3,3 puta veći od uobičajene brzine.
+  \item \textbf{NZ5} (izolacija) ispunjavaju oba režima u ispitanim slučajevima, uz
+    različitu latenciju i iskorišćenost kapaciteta.
+  \item \textbf{NZ6} (obzervabilnost) i \textbf{NZ7} (bezbednost) ispunjavaju mehanizmi
+    iz odeljaka~\ref{sec:obzervabilnost} i~\ref{sec:bezbednost}. Korišćeni su tokom celog rada, ali nisu mereni.
+\end{itemize}
+
+\section{Pravci daljeg razvoja}
+\label{sec:dalji-razvoj}
+
+Pre primene sistema u produkciji potrebno je proveriti njegovo ponašanje u uslovima
+stvarnog saobraćaja.
+Najvažniji pravci daljeg razvoja su:
+
+\begin{itemize}
+  \item \textbf{Visoka dostupnost.} PostgreSQL sa sinhronom replikom i automatskim
+    preuzimanjem uloge (engl.~failover) i NATS JetStream sa tri čvora, a zatim novo merenje propusnosti i
+    otkaza tih servera.
+  \item \textbf{Manje posla u bazi po isporuci.} Upis više rezultata u jednoj
+    transakciji i podela tabele poslova po vremenu, tako da se stari redovi uklanjaju
+    bez brisanja.
+  \item \textbf{Podela po trgovcima.} Više baza, svaka sa delom trgovaca, kada jedan
+    server više ne bude dovoljan.
+  \item \textbf{Duži i raznovrsniji testovi.} Pokretanja od više sati, mešavina sporih
+    i neispravnih krajnjih tačaka pri velikim brzinama i padovi pri najvećoj održivoj
+    propusnosti.
+  \item \textbf{Automatsko skaliranje.} Broj radnika mogao bi da prati starost
+    najstarijeg dospelog posla umesto da bude fiksan.
+\end{itemize}
+
+Rezultati pokazuju da je u ispitanim uslovima moguće postići visoku propusnost uz
+pouzdanu isporuku. Jedan PostgreSQL server sa osam vCPU, uz kratke transakcije i
+\texttt{SKIP LOCKED}, podržao je trajan red poslova sa oko 2.600 isporuka u sekundi.
+Samo merenje celog toka obrade moglo je da pokaže gde je njegova granica.

@@ -1,0 +1,197 @@
+{
+    "metrics": {
+        "http_req_failed": {
+            "fails": 4807,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_sending": {
+            "avg": 0.015967212190555424,
+            "min": 0.005252,
+            "med": 0.016688,
+            "p(90)": 0.0230862,
+            "p(95)": 0.0258884,
+            "p(99)": 0.034966199999999996,
+            "max": 0.056855
+        },
+        "http_req_duration{name:create order}": {
+            "p(90)": 2.655329,
+            "p(95)": 2.755045,
+            "p(99)": 3.210999,
+            "max": 4.067797,
+            "avg": 2.491837171178673,
+            "min": 2.057442,
+            "med": 2.465905,
+            "thresholds": {
+                "p(99)<60000": false
+            }
+        },
+        "vus_max": {
+            "value": 500,
+            "min": 500,
+            "max": 500
+        },
+        "http_req_receiving": {
+            "p(95)": 0.0437483,
+            "p(99)": 0.05319677999999999,
+            "max": 0.097086,
+            "avg": 0.03406378760141456,
+            "min": 0.015355,
+            "med": 0.033879,
+            "p(90)": 0.0411368
+        },
+        "data_sent": {
+            "count": 1278263,
+            "rate": 10650.822117923648
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 2.2920586675681265,
+            "min": 0.86775,
+            "med": 2.281501,
+            "p(90)": 2.5945716,
+            "p(95)": 2.6862546999999997,
+            "p(99)": 3.076759039999999,
+            "max": 4.260807
+        },
+        "iterations": {
+            "count": 2401,
+            "rate": 20.005760868565137
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 4802,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_req_connecting": {
+            "avg": 0.02958710318285833,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0.22281040000000002,
+            "p(95)": 0.26031979999999993,
+            "p(99)": 0.29780922000000004,
+            "max": 4.303178
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0
+        },
+        "http_req_waiting": {
+            "max": 4.210028,
+            "avg": 2.242027667776167,
+            "min": 0.752118,
+            "med": 2.232768,
+            "p(90)": 2.5376762,
+            "p(95)": 2.6301465,
+            "p(99)": 3.0178678
+        },
+        "http_req_blocked": {
+            "min": 0.001658,
+            "med": 0.003219,
+            "p(90)": 0.2670136,
+            "p(95)": 0.3117974,
+            "p(99)": 0.3562333,
+            "max": 4.360215,
+            "avg": 0.037825698148533454
+        },
+        "http_reqs": {
+            "rate": 40.053183046727455,
+            "count": 4807
+        },
+        "iteration_duration": {
+            "p(95)": 5.47028,
+            "p(99)": 6.039754,
+            "max": 9.206783,
+            "avg": 4.918038727197016,
+            "min": 3.934584,
+            "med": 4.866535,
+            "p(90)": 5.256159
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 0
+        },
+        "data_received": {
+            "count": 3690443,
+            "rate": 30749.737674748074
+        },
+        "http_req_duration{name:pay order}": {
+            "p(99)": 2.914722,
+            "max": 4.260807,
+            "avg": 2.0940246130778863,
+            "min": 1.605418,
+            "med": 2.072555,
+            "p(90)": 2.216925,
+            "p(95)": 2.281729,
+            "thresholds": {
+                "p(99)<60000": false
+            }
+        },
+        "http_req_duration": {
+            "avg": 2.2920586675681265,
+            "min": 0.86775,
+            "med": 2.281501,
+            "p(90)": 2.5945716,
+            "p(95)": 2.6862546999999997,
+            "p(99)": 3.076759039999999,
+            "max": 4.260807
+        }
+    },
+    "setup_data": {
+        "merchants": [
+            {
+                "auth": "Bearer mk_REDACTED",
+                "id": "mer_01majhkcqqrnsvs5f9d7r43cjm",
+                "name": "Acme Outdoor"
+            },
+            {
+                "auth": "Bearer mk_REDACTED",
+                "id": "mer_01majhkcqyataa8tm1vn4mr025",
+                "name": "Legacy Furniture"
+            },
+            {
+                "auth": "Bearer mk_REDACTED",
+                "id": "mer_01majhkcr3hytbj7nhn08ftjv1",
+                "name": "Flaky Gadgets"
+            },
+            {
+                "auth": "Bearer mk_REDACTED",
+                "id": "mer_01majhkcr73njdx6xyy0p2c54x",
+                "name": "Offline Books"
+            }
+        ]
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "status is 201": {
+                "name": "status is 201",
+                "path": "::status is 201",
+                "id": "ec8c9afd59577ad0eb26fbf150ecf791",
+                "passes": 2401,
+                "fails": 0
+            },
+            "status is 200": {
+                "name": "status is 200",
+                "path": "::status is 200",
+                "id": "6210a8cd14cd70477eba5c5e4cb3fb5f",
+                "passes": 2401,
+                "fails": 0
+            }
+        }
+    }
+}

@@ -1,0 +1,40 @@
+# make infra-stack-down [VOLUMES=1]: stops every container; with volumes=true
+# also deletes their data (Postgres, JetStream, metrics, ...).
+- name: Stop the Compose project
+  hosts: variant_compose
+  become: true
+  vars:
+    volumes: false
+  tasks:
+    - name: Check for a deployment
+      ansible.builtin.stat:
+        path: "{{ project_dir }}/.stage"
+      register: stage_file
+
+    - name: Stop containers
+      when: stage_file.stat.exists
+      block:
+        - name: Read the stage
+          ansible.builtin.include_role:
+            name: compose_stack
+            tasks_from: facts
+            public: true
+
+        - name: Run compose down
+          ansible.builtin.command:
+            cmd: "{{ compose_cmd }} --profile '*' down {{ '--volumes' if volumes | bool else '' }}"
+            chdir: "{{ project_dir }}"
+
+# The k3s platform release, if any, goes with the shared hosts' containers.
+- name: Remove the platform release
+  hosts: k8s_server
+  become: true
+  tasks:
+    - name: Run helm uninstall
+      ansible.builtin.command:
+        cmd: helm uninstall webhook-platform -n webhook-platform --ignore-not-found --wait
+        removes: /usr/local/bin/helm
+      environment:
+        KUBECONFIG: /etc/rancher/k3s/k3s.yaml
+      register: uninstall
+      changed_when: "'uninstalled' in uninstall.stdout"

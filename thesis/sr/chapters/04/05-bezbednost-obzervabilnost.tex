@@ -1,0 +1,114 @@
+\section{Bezbednost}
+\label{sec:bezbednost}
+
+\subsection{Potpisani zahtevi}
+\label{sec:potpisivanje}
+
+Primalac mora da može da proveri da je zahtev došao od platforme i da nije
+izmenjen usput. Svaki zahtev se zato potpisuje prema specifikaciji Standard
+Webhooks \cite{standardwebhooks}. Nosi tri zaglavlja: \texttt{webhook-id},
+identifikator isporuke, isti u svim njenim pokušajima;
+\texttt{webhook-timestamp}, vreme pokušaja; i \texttt{webhook-signature},
+HMAC-SHA256 nad identifikatorom, vremenom i telom, izračunat ključem koji
+poznaju samo platforma i trgovac. Ključ se pravi pri registraciji krajnje tačke.
+Pošto je vreme deo potpisanog sadržaja, primalac može da odbije stare zahteve i
+tako ograniči period u kome bi presretnut zahtev mogao ponovo da se pošalje.
+Svaki ponovni pokušaj potpisuje se iznova.
+
+\subsection{Pristup API-ju}
+\label{sec:autorizacija}
+
+Svaki trgovac ima API ključ od 256 nasumičnih bitova. Prikazuje se jednom, pri
+izdavanju, a čuva se samo njegov heš SHA-256. Ključ daje pristup samo trgovcu
+kome pripada, a svaki upit nad porudžbinama, krajnjim tačkama, događajima i
+isporukama filtrira se po tom trgovcu. Putanje koje obuhvataju više trgovaca
+traže poseban token operatera. Bez TLS-a ključevi putuju kao otvoren tekst, pa je
+TLS ispred API-ja preduslov za upotrebu izvan privatne mreže.
+
+\subsection{Zaštita od krivotvorenih internih zahteva}
+\label{sec:ssrf}
+
+Adresu bira trgovac, ali zahtev šalje platforma iz sopstvene mreže. Zlonameran
+trgovac mogao bi da registruje adresu internog servisa i da navede platformu da ga
+pozove. Taj napad poznat je kao krivotvorenje zahteva na strani servera (engl.~server-side request forgery, SSRF)
+\cite{owaspssrf}. Adresa se zato proverava dva puta. Pri registraciji API
+razrešava ime i odbija svaku adresu koja nije javna, kao što su adrese samog računara
+(engl.~loopback), privatne adrese i adrese lokalne veze (engl.~link-local), među kojima je i servis metapodataka pružalaca usluga u
+oblaku. Pošto se ime kasnije može razrešiti drugačije, HTTP klijent pri svakom
+povezivanju ponovo proverava stvarnu adresu, posle razrešavanja imena. Uz to ne
+prati preusmerenja, zanemaruje podešavanja proksi servera iz okruženja i
+čita samo ograničen deo odgovora.
+
+\section{Obzervabilnost}
+\label{sec:obzervabilnost}
+
+Događaj na putu do trgovca čeka u tri reda: u izlaznom redu, u posredniku i među
+poslovima isporuke. Usporavanje neke komponente ne mora izazvati grešku, ali se
+ispoljava kroz rast reda ispred te komponente i sve duže čekanje.
+Najvažnije metrike zato prate dužinu tih redova i vreme čekanja u njima.
+Tabela~\ref{tab:metrike} navodi metrike koje se koriste u ovom radu. Svi servisi
+šalju ih kolektoru svakih pet sekundi, a Grafana ih prikazuje kao grafikone na
+kontrolnim tablama (engl.~dashboards). Kada se doda novi radnik, njegove metrike
+se tamo pojavljuju same, bez ikakvog podešavanja.
+
+\begin{table}[ht]
+  \centering
+  \caption{Glavne metrike}
+  \label{tab:metrike}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Metrika & Značenje \\
+    \midrule
+    \texttt{webhook\_outbox\_pending}, \texttt{webhook\_outbox\_oldest\_age\_seconds} &
+      neobjavljeni događaji i starost najstarijeg \\
+    \texttt{webhook\_broker\_consumer\_messages} & poruke koje dispečeru još nisu isporučene
+      ili ih on nije potvrdio \\
+    \texttt{webhook\_delivery\_queue} & poslovi koji su dospeli, zakazani i u toku \\
+    \texttt{webhook\_delivery\_queue\_oldest\_due\_seconds} & koliko dugo najstariji dospeli
+      posao čeka radnika \\
+    \addlinespace
+    \texttt{webhook\_delivery\_completion\_seconds} & vreme od događaja do konačnog stanja
+      njegove isporuke \\
+    \texttt{webhook\_delivery\_attempts\_total} & pokušaji po ishodu \\
+    \texttt{webhook\_worker\_claim\_duration\_seconds} & trajanje jednog preuzimanja \\
+    \texttt{webhook\_worker\_stale\_results\_total} & rezultati koje je odbio \emph{fencing token} \\
+    \addlinespace
+    \texttt{postgresql\_active\_sessions} & sesije baze prema onome na šta čekaju \\
+    \texttt{container\_cpu\_utilization\_ratio} & iskorišćenost procesora svakog kontejnera \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Dužina ova tri reda dovoljna je da se vidi gde tok obrade zaostaje, a starost
+najstarijeg neobjavljenog događaja i najstarijeg dospelog posla pokazuje i koliko
+dugo se čeka. Ako raste izlazni red, spor je prenosilac ili posrednik. Ako se poruke gomilaju u
+posredniku, spor je dispečer. Ako se gomilaju dospeli poslovi, radnici imaju
+premalo mesta. Merenja propusnosti koriste iste signale da odrede koja komponenta
+je granica.
+
+\begin{unbroken}
+Identifikatori trgovaca podrazumevano se ne koriste kao oznake metrika, jer bi
+broj vremenskih serija rastao sa brojem trgovaca. Stanje pojedinačne isporuke
+umesto toga nalazi se u bazi podataka, gde su zabeleženi svi njeni pokušaji, i u
+logovima, koji su strukturirani JSON objekti sa identifikatorima događaja,
+isporuke i trgovca.
+\end{unbroken}
+
+\begin{figure}[ht]
+  \centering
+  \diagram[\linewidth]{trace}
+  \caption{Jedan stvarni trag, od API zahteva do prijema u simulatoru; čekanja
+    između operacija prikazana su sivom bojom}
+  \label{fig:trag}
+\end{figure}
+
+\begin{unbroken}
+Tragovi pokazuju gde je pojedinačni događaj proveo vreme. Na
+slici~\ref{fig:trag}, snimljenoj pod malim opterećenjem, isporuka je trajala
+209~ms, od čega je oko 114~ms potrošeno na čekanje sledećeg kruga prenosioca i
+radnika. Oba koriste interval od 100~ms. Trag pokazuje da pri malom opterećenju
+najveći deo latencije potiče od periodičnog proveravanja i vremena odziva samog trgovca, a ne
+od obrade. Udeo događaja koji se prate je podešavanje, jer trag svakog događaja
+pri velikoj brzini troši procesorsko vreme i prostor.
+\end{unbroken}

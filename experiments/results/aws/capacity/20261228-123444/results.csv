@@ -1,0 +1,2 @@
+stage,rate,rep,iterations,iterations_per_s,dropped,api_failed_pct,api_p50_ms,api_p95_ms,api_p99_ms,api_max_ms,committed_per_s,recorded_per_s,delivered_per_s,backlog_end,backlog_slope_per_s,drain_s,sustainable,api_cpu,relay_cpu,dispatcher_cpu,workers_cpu,postgres_cpu,nats_cpu,simulator_cpu
+stage6-scaling,700,1,420001,699.98,0,0,7.25,15.25,19.86,75.74,1396.0,1396.0,1396.0,0,0.01,0,1,0.806,0.068,0.747,0.981,3.386,0.103,0.23

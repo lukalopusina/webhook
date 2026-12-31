@@ -1,0 +1,6 @@
+obs cpus=4 memory=16426852352 kernel=7.0.0-1021-aws os="Ubuntu 24.04.5 LTS" docker=29.10.2 k3s=
+load cpus=4 memory=8132399104 kernel=7.0.0-1021-aws os="Ubuntu 24.04.5 LTS" docker=29.10.2 k3s=
+platform cpus=16 memory=33012973568 kernel=7.0.0-1021-aws os="Ubuntu 24.04.5 LTS" docker=29.10.2 k3s=
+db cpus=4 memory=16426852352 kernel=7.0.0-1021-aws os="Ubuntu 24.04.5 LTS" docker=29.10.2 k3s=
+simulator cpus=4 memory=8132399104 kernel=7.0.0-1021-aws os="Ubuntu 24.04.5 LTS" docker=29.10.2 k3s=
+nats cpus=2 memory=8132861952 kernel=7.0.0-1021-aws os="Ubuntu 24.04.5 LTS" docker=29.10.2 k3s=

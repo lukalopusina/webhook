@@ -1,0 +1,1367 @@
+09:13:39  === stage6-scaling
+/usr/local/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' instead. This feature will be removed from collection 'amazon.aws' in a release after 2026-12-01.
+[WARNING]: Found variable using reserved name 'tags'.
+Origin: <unknown>
+
+tags
+
+
+PLAY [Stop the Compose project] ************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [Check for a deployment] **************************************************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [Read the stage] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-obs, webhook-platform-bench-compose-nats, webhook-platform-bench-compose-db, webhook-platform-bench-compose-platform, webhook-platform-bench-compose-load, webhook-platform-bench-compose-simulator
+
+TASK [compose_stack : Read the deployed stage] *********************************
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-nats]
+
+TASK [compose_stack : Use the deployed stage] **********************************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Read the stage's Compose profiles] ***********************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [Run compose down] ********************************************************
+changed: [webhook-platform-bench-compose-load]
+changed: [webhook-platform-bench-compose-simulator]
+changed: [webhook-platform-bench-compose-platform]
+changed: [webhook-platform-bench-compose-nats]
+changed: [webhook-platform-bench-compose-obs]
+changed: [webhook-platform-bench-compose-db]
+
+PLAY RECAP *********************************************************************
+webhook-platform-bench-compose-db : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+webhook-platform-bench-compose-load : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+webhook-platform-bench-compose-nats : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+webhook-platform-bench-compose-obs : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+webhook-platform-bench-compose-platform : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+webhook-platform-bench-compose-simulator : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+Deploying stage6-scaling with images tagged latest
+/usr/local/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' instead. This feature will be removed from collection 'amazon.aws' in a release after 2026-12-01.
+[DEPRECATION WARNING]: ansible.builtin.apt_repository has been deprecated. Use deb822_repository instead. This feature will be removed from ansible-core version 2.25.
+Origin: /Users/lukalopusina/Projects/webhook-platform/infra/ansible/roles/docker/tasks/main.yml:10:3
+
+ 8
+ 9 - name: Add Docker's apt repository
+10   ansible.builtin.apt_repository:
+     ^ column 3
+
+[WARNING]: Found variable using reserved name 'tags'.
+Origin: <unknown>
+
+tags
+
+
+PLAY [Prepare hosts] ***********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [Check the deploy parameters] *********************************************
+ok: [webhook-platform-bench-compose-simulator] => 
+    changed: false
+    msg: All assertions passed
+ok: [webhook-platform-bench-compose-platform] => 
+    changed: false
+    msg: All assertions passed
+ok: [webhook-platform-bench-compose-obs] => 
+    changed: false
+    msg: All assertions passed
+ok: [webhook-platform-bench-compose-nats] => 
+    changed: false
+    msg: All assertions passed
+ok: [webhook-platform-bench-compose-db] => 
+    changed: false
+    msg: All assertions passed
+ok: [webhook-platform-bench-compose-load] => 
+    changed: false
+    msg: All assertions passed
+
+TASK [Wait for cloud-init to finish first boot] ********************************
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [data_volume : Wait for the volume's NVMe device] *************************
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+
+TASK [data_volume : Create the filesystem] *************************************
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+
+TASK [data_volume : Mount it] **************************************************
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+
+TASK [docker : Add Docker's signing key] ***************************************
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-platform]
+
+TASK [docker : Add Docker's apt repository] ************************************
+[DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /Users/lukalopusina/Projects/webhook-platform/infra/ansible/roles/docker/tasks/main.yml:11:11
+
+ 9 - name: Add Docker's apt repository
+10   ansible.builtin.apt_repository:
+11     repo: >-
+             ^ column 11
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [docker : Install Docker and the ECR credential helper] *******************
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [docker : Configure the Docker daemon] ************************************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [docker : Create root's Docker client directory] **************************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [docker : Use the ECR credential helper for the registry] *****************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [docker : Let the ubuntu user run docker] *********************************
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+
+TASK [docker : Start Docker] ***************************************************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [host_tuning : Set network and file limits] *******************************
+ok: [webhook-platform-bench-compose-obs] => (item={'key': 'fs.file-max', 'value': 2097152})
+ok: [webhook-platform-bench-compose-platform] => (item={'key': 'fs.file-max', 'value': 2097152})
+ok: [webhook-platform-bench-compose-db] => (item={'key': 'fs.file-max', 'value': 2097152})
+ok: [webhook-platform-bench-compose-platform] => (item={'key': 'net.core.somaxconn', 'value': 65535})
+ok: [webhook-platform-bench-compose-obs] => (item={'key': 'net.core.somaxconn', 'value': 65535})
+ok: [webhook-platform-bench-compose-db] => (item={'key': 'net.core.somaxconn', 'value': 65535})
+ok: [webhook-platform-bench-compose-simulator] => (item={'key': 'fs.file-max', 'value': 2097152})
+ok: [webhook-platform-bench-compose-platform] => (item={'key': 'net.core.netdev_max_backlog', 'value': 16384})
+ok: [webhook-platform-bench-compose-obs] => (item={'key': 'net.core.netdev_max_backlog', 'value': 16384})
+ok: [webhook-platform-bench-compose-db] => (item={'key': 'net.core.netdev_max_backlog', 'value': 16384})
+ok: [webhook-platform-bench-compose-obs] => (item={'key': 'net.ipv4.tcp_max_syn_backlog', 'value': 65535})
+ok: [webhook-platform-bench-compose-nats] => (item={'key': 'fs.file-max', 'value': 2097152})
+ok: [webhook-platform-bench-compose-db] => (item={'key': 'net.ipv4.tcp_max_syn_backlog', 'value': 65535})
+ok: [webhook-platform-bench-compose-load] => (item={'key': 'fs.file-max', 'value': 2097152})
+ok: [webhook-platform-bench-compose-simulator] => (item={'key': 'net.core.somaxconn', 'value': 65535})
+ok: [webhook-platform-bench-compose-nats] => (item={'key': 'net.core.somaxconn', 'value': 65535})
+ok: [webhook-platform-bench-compose-load] => (item={'key': 'net.core.somaxconn', 'value': 65535})
+ok: [webhook-platform-bench-compose-simulator] => (item={'key': 'net.core.netdev_max_backlog', 'value': 16384})
+ok: [webhook-platform-bench-compose-load] => (item={'key': 'net.core.netdev_max_backlog', 'value': 16384})
+ok: [webhook-platform-bench-compose-simulator] => (item={'key': 'net.ipv4.tcp_max_syn_backlog', 'value': 65535})
+ok: [webhook-platform-bench-compose-platform] => (item={'key': 'net.ipv4.tcp_max_syn_backlog', 'value': 65535})
+ok: [webhook-platform-bench-compose-simulator] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '1024 65535'})
+ok: [webhook-platform-bench-compose-load] => (item={'key': 'net.ipv4.tcp_max_syn_backlog', 'value': 65535})
+ok: [webhook-platform-bench-compose-obs] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '1024 65535'})
+ok: [webhook-platform-bench-compose-platform] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '1024 65535'})
+ok: [webhook-platform-bench-compose-db] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '1024 65535'})
+ok: [webhook-platform-bench-compose-simulator] => (item={'key': 'net.ipv4.tcp_tw_reuse', 'value': 1})
+ok: [webhook-platform-bench-compose-platform] => (item={'key': 'net.ipv4.tcp_tw_reuse', 'value': 1})
+ok: [webhook-platform-bench-compose-nats] => (item={'key': 'net.core.netdev_max_backlog', 'value': 16384})
+ok: [webhook-platform-bench-compose-db] => (item={'key': 'net.ipv4.tcp_tw_reuse', 'value': 1})
+ok: [webhook-platform-bench-compose-nats] => (item={'key': 'net.ipv4.tcp_max_syn_backlog', 'value': 65535})
+ok: [webhook-platform-bench-compose-nats] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '1024 65535'})
+ok: [webhook-platform-bench-compose-load] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '1024 65535'})
+ok: [webhook-platform-bench-compose-obs] => (item={'key': 'net.ipv4.tcp_tw_reuse', 'value': 1})
+ok: [webhook-platform-bench-compose-nats] => (item={'key': 'net.ipv4.tcp_tw_reuse', 'value': 1})
+ok: [webhook-platform-bench-compose-load] => (item={'key': 'net.ipv4.tcp_tw_reuse', 'value': 1})
+
+TASK [host_tuning : Stop automatic package upgrades] ***************************
+ok: [webhook-platform-bench-compose-simulator] => (item=unattended-upgrades.service)
+ok: [webhook-platform-bench-compose-load] => (item=unattended-upgrades.service)
+ok: [webhook-platform-bench-compose-obs] => (item=unattended-upgrades.service)
+ok: [webhook-platform-bench-compose-nats] => (item=unattended-upgrades.service)
+ok: [webhook-platform-bench-compose-simulator] => (item=apt-daily.timer)
+ok: [webhook-platform-bench-compose-load] => (item=apt-daily.timer)
+ok: [webhook-platform-bench-compose-obs] => (item=apt-daily.timer)
+ok: [webhook-platform-bench-compose-nats] => (item=apt-daily.timer)
+ok: [webhook-platform-bench-compose-db] => (item=unattended-upgrades.service)
+ok: [webhook-platform-bench-compose-obs] => (item=apt-daily-upgrade.timer)
+ok: [webhook-platform-bench-compose-nats] => (item=apt-daily-upgrade.timer)
+ok: [webhook-platform-bench-compose-db] => (item=apt-daily.timer)
+ok: [webhook-platform-bench-compose-simulator] => (item=apt-daily-upgrade.timer)
+ok: [webhook-platform-bench-compose-platform] => (item=unattended-upgrades.service)
+ok: [webhook-platform-bench-compose-load] => (item=apt-daily-upgrade.timer)
+ok: [webhook-platform-bench-compose-db] => (item=apt-daily-upgrade.timer)
+ok: [webhook-platform-bench-compose-platform] => (item=apt-daily.timer)
+ok: [webhook-platform-bench-compose-platform] => (item=apt-daily-upgrade.timer)
+
+TASK [compose_stack : Read the deployed stage] *********************************
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-nats]
+skipping: [webhook-platform-bench-compose-db]
+skipping: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Use the deployed stage] **********************************
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-nats]
+skipping: [webhook-platform-bench-compose-db]
+skipping: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Read the stage's Compose profiles] ***********************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [compose_stack : Create project directories] ******************************
+ok: [webhook-platform-bench-compose-simulator] => (item=deploy/compose)
+ok: [webhook-platform-bench-compose-platform] => (item=deploy/compose)
+ok: [webhook-platform-bench-compose-obs] => (item=deploy/compose)
+ok: [webhook-platform-bench-compose-nats] => (item=deploy/compose)
+ok: [webhook-platform-bench-compose-db] => (item=deploy/compose)
+ok: [webhook-platform-bench-compose-load] => (item=deploy/compose)
+ok: [webhook-platform-bench-compose-simulator] => (item=deploy/stages)
+ok: [webhook-platform-bench-compose-platform] => (item=deploy/stages)
+ok: [webhook-platform-bench-compose-obs] => (item=deploy/stages)
+ok: [webhook-platform-bench-compose-nats] => (item=deploy/stages)
+ok: [webhook-platform-bench-compose-load] => (item=deploy/stages)
+ok: [webhook-platform-bench-compose-db] => (item=deploy/stages)
+ok: [webhook-platform-bench-compose-simulator] => (item=observability)
+ok: [webhook-platform-bench-compose-platform] => (item=observability)
+ok: [webhook-platform-bench-compose-obs] => (item=observability)
+ok: [webhook-platform-bench-compose-nats] => (item=observability)
+ok: [webhook-platform-bench-compose-load] => (item=observability)
+ok: [webhook-platform-bench-compose-db] => (item=observability)
+
+TASK [compose_stack : Copy Compose files, stage files and observability configuration] ***
+ok: [webhook-platform-bench-compose-simulator] => (item=deploy/compose/compose.yml)
+ok: [webhook-platform-bench-compose-platform] => (item=deploy/compose/compose.yml)
+ok: [webhook-platform-bench-compose-nats] => (item=deploy/compose/compose.yml)
+ok: [webhook-platform-bench-compose-obs] => (item=deploy/compose/compose.yml)
+ok: [webhook-platform-bench-compose-db] => (item=deploy/compose/compose.yml)
+ok: [webhook-platform-bench-compose-load] => (item=deploy/compose/compose.yml)
+ok: [webhook-platform-bench-compose-platform] => (item=deploy/compose/compose.obs.yml)
+ok: [webhook-platform-bench-compose-nats] => (item=deploy/compose/compose.obs.yml)
+ok: [webhook-platform-bench-compose-simulator] => (item=deploy/compose/compose.obs.yml)
+ok: [webhook-platform-bench-compose-obs] => (item=deploy/compose/compose.obs.yml)
+ok: [webhook-platform-bench-compose-db] => (item=deploy/compose/compose.obs.yml)
+ok: [webhook-platform-bench-compose-load] => (item=deploy/compose/compose.obs.yml)
+ok: [webhook-platform-bench-compose-platform] => (item=deploy/stages/)
+ok: [webhook-platform-bench-compose-obs] => (item=deploy/stages/)
+ok: [webhook-platform-bench-compose-simulator] => (item=deploy/stages/)
+ok: [webhook-platform-bench-compose-db] => (item=deploy/stages/)
+ok: [webhook-platform-bench-compose-load] => (item=deploy/stages/)
+ok: [webhook-platform-bench-compose-nats] => (item=deploy/stages/)
+ok: [webhook-platform-bench-compose-platform] => (item=observability/)
+ok: [webhook-platform-bench-compose-obs] => (item=observability/)
+ok: [webhook-platform-bench-compose-db] => (item=observability/)
+ok: [webhook-platform-bench-compose-simulator] => (item=observability/)
+ok: [webhook-platform-bench-compose-load] => (item=observability/)
+ok: [webhook-platform-bench-compose-nats] => (item=observability/)
+
+TASK [compose_stack : Copy load/lib and load/scenarios] ************************
+skipping: [webhook-platform-bench-compose-simulator] => (item=load/lib/) 
+skipping: [webhook-platform-bench-compose-simulator] => (item=load/scenarios/) 
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-platform] => (item=load/lib/) 
+skipping: [webhook-platform-bench-compose-platform] => (item=load/scenarios/) 
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-obs] => (item=load/lib/) 
+skipping: [webhook-platform-bench-compose-obs] => (item=load/scenarios/) 
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-nats] => (item=load/lib/) 
+skipping: [webhook-platform-bench-compose-nats] => (item=load/scenarios/) 
+skipping: [webhook-platform-bench-compose-nats]
+skipping: [webhook-platform-bench-compose-db] => (item=load/lib/) 
+skipping: [webhook-platform-bench-compose-db] => (item=load/scenarios/) 
+skipping: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load] => (item=load/lib/)
+ok: [webhook-platform-bench-compose-load] => (item=load/scenarios/)
+
+TASK [compose_stack : Create the results directory] ****************************
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-nats]
+skipping: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : List the services defined in the Compose files] **********
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Check that every service has a role] *********************
+ok: [webhook-platform-bench-compose-simulator]
+
+TASK [compose_stack : Generate the collector configuration for this host] ******
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Generate the per-host Compose override] ******************
+changed: [webhook-platform-bench-compose-simulator]
+changed: [webhook-platform-bench-compose-platform]
+changed: [webhook-platform-bench-compose-obs]
+changed: [webhook-platform-bench-compose-load]
+changed: [webhook-platform-bench-compose-db]
+changed: [webhook-platform-bench-compose-nats]
+
+TASK [compose_stack : Generate aws.env] ****************************************
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [compose_stack : Install the compose wrapper for this host's deployment] ***
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Record the deployed stage] *******************************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-nats]
+
+TASK [compose_stack : List the stage's services] *******************************
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [compose_stack : Remember the stage's services] ***************************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Pull images] *********************************************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-nats]
+
+PLAY [Start observability] *****************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-obs]
+
+TASK [Start services] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-obs
+
+TASK [compose_stack : List running services] ***********************************
+ok: [webhook-platform-bench-compose-obs]
+
+TASK [compose_stack : Stop services outside the stage] *************************
+skipping: [webhook-platform-bench-compose-obs]
+
+TASK [compose_stack : Apply database migrations] *******************************
+skipping: [webhook-platform-bench-compose-obs]
+
+TASK [compose_stack : Start services] ******************************************
+changed: [webhook-platform-bench-compose-obs]
+
+PLAY [Start PostgreSQL and NATS] ***********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [Start services] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-db, webhook-platform-bench-compose-nats
+
+TASK [compose_stack : List running services] ***********************************
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+
+TASK [compose_stack : Stop services outside the stage] *************************
+skipping: [webhook-platform-bench-compose-db]
+skipping: [webhook-platform-bench-compose-nats]
+
+TASK [compose_stack : Apply database migrations] *******************************
+skipping: [webhook-platform-bench-compose-db]
+skipping: [webhook-platform-bench-compose-nats]
+
+TASK [compose_stack : Start services] ******************************************
+changed: [webhook-platform-bench-compose-db]
+changed: [webhook-platform-bench-compose-nats]
+
+PLAY [Start the merchant simulator] ********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-simulator]
+
+TASK [Start services] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-simulator
+
+TASK [compose_stack : List running services] ***********************************
+ok: [webhook-platform-bench-compose-simulator]
+
+TASK [compose_stack : Stop services outside the stage] *************************
+skipping: [webhook-platform-bench-compose-simulator]
+
+TASK [compose_stack : Apply database migrations] *******************************
+skipping: [webhook-platform-bench-compose-simulator]
+
+TASK [compose_stack : Start services] ******************************************
+changed: [webhook-platform-bench-compose-simulator]
+
+PLAY [Migrate and start the platform] ******************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-platform]
+
+TASK [Start services] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-platform
+
+TASK [compose_stack : List running services] ***********************************
+ok: [webhook-platform-bench-compose-platform]
+
+TASK [compose_stack : Stop services outside the stage] *************************
+skipping: [webhook-platform-bench-compose-platform]
+
+TASK [compose_stack : Apply database migrations] *******************************
+changed: [webhook-platform-bench-compose-platform]
+
+TASK [compose_stack : Start services] ******************************************
+changed: [webhook-platform-bench-compose-platform]
+
+PLAY [Start the load host's collector] *****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-load]
+
+TASK [Start services] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-load
+
+TASK [compose_stack : List running services] ***********************************
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Stop services outside the stage] *************************
+skipping: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Apply database migrations] *******************************
+skipping: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Start services] ******************************************
+changed: [webhook-platform-bench-compose-load]
+
+PLAY RECAP *********************************************************************
+webhook-platform-bench-compose-db : ok=32   changed=2    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
+webhook-platform-bench-compose-load : ok=31   changed=2    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
+webhook-platform-bench-compose-nats : ok=32   changed=2    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
+webhook-platform-bench-compose-obs : ok=29   changed=2    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
+webhook-platform-bench-compose-platform : ok=30   changed=3    unreachable=0    failed=0    skipped=8    rescued=0    ignored=0   
+webhook-platform-bench-compose-simulator : ok=30   changed=2    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
+
+/usr/local/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' instead. This feature will be removed from collection 'amazon.aws' in a release after 2026-12-01.
+[WARNING]: Found variable using reserved name 'tags'.
+Origin: <unknown>
+
+tags
+
+
+PLAY [Seed demo data] **********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-load]
+
+TASK [Read the stage] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-load
+
+TASK [compose_stack : Read the deployed stage] *********************************
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Use the deployed stage] **********************************
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Read the stage's Compose profiles] ***********************
+ok: [webhook-platform-bench-compose-load]
+
+TASK [Run seed] ****************************************************************
+changed: [webhook-platform-bench-compose-load]
+
+PLAY RECAP *********************************************************************
+webhook-platform-bench-compose-load : ok=6    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+09:16:30  --- stage6-scaling / scaling
+08:16:39  results in experiments/results/aws/scaling/20261223-081639
+08:17:08  building the backlog: workers stopped, 200 flows/s for 1m
+08:18:10  backlog: 24000 jobs
+08:18:11  series A: 1 workers x 16 slots, 8 DB connections each (rep 1)
+08:23:31    77.9 deliveries/s (ideal 80.0) in 307.96s
+08:23:32  series A: 1 workers x 16 slots, 8 DB connections each (rep 2)
+08:28:51    77.9 deliveries/s (ideal 80.0) in 307.91s
+08:28:53  series A: 1 workers x 16 slots, 8 DB connections each (rep 3)
+08:34:13    77.9 deliveries/s (ideal 80.0) in 308.24s
+08:34:14  series A: 2 workers x 16 slots, 8 DB connections each (rep 1)
+08:37:02    155.5 deliveries/s (ideal 160.0) in 154.31s
+08:37:03  series A: 2 workers x 16 slots, 8 DB connections each (rep 2)
+08:39:50    155.6 deliveries/s (ideal 160.0) in 154.21s
+08:39:51  series A: 2 workers x 16 slots, 8 DB connections each (rep 3)
+08:42:37    155.8 deliveries/s (ideal 160.0) in 154.06s
+08:42:38  series A: 4 workers x 16 slots, 8 DB connections each (rep 1)
+08:44:08    310.9 deliveries/s (ideal 320.0) in 77.19s
+08:44:09  series A: 4 workers x 16 slots, 8 DB connections each (rep 2)
+08:45:38    310.8 deliveries/s (ideal 320.0) in 77.22s
+08:45:40  series A: 4 workers x 16 slots, 8 DB connections each (rep 3)
+08:47:09    310.7 deliveries/s (ideal 320.0) in 77.24s
+08:47:10  series A: 8 workers x 16 slots, 8 DB connections each (rep 1)
+08:48:01    612.9 deliveries/s (ideal 640.0) in 39.16s
+08:48:03  series A: 8 workers x 16 slots, 8 DB connections each (rep 2)
+08:48:55    612.4 deliveries/s (ideal 640.0) in 39.19s
+08:48:56  series A: 8 workers x 16 slots, 8 DB connections each (rep 3)
+08:49:48    613.2 deliveries/s (ideal 640.0) in 39.14s
+08:49:49  series A: 16 workers x 16 slots, 8 DB connections each (rep 1)
+08:50:23    1140.1 deliveries/s (ideal 1280.0) in 21.05s
+08:50:24  series A: 16 workers x 16 slots, 8 DB connections each (rep 2)
+08:50:58    1177.0 deliveries/s (ideal 1280.0) in 20.39s
+08:50:59  series A: 16 workers x 16 slots, 8 DB connections each (rep 3)
+08:51:33    1108.5 deliveries/s (ideal 1280.0) in 21.65s
+08:51:34  series A: 24 workers x 16 slots, 8 DB connections each (rep 1)
+08:52:04    1541.4 deliveries/s (ideal 1920.0) in 15.57s
+08:52:05  series A: 24 workers x 16 slots, 8 DB connections each (rep 2)
+08:52:35    1528.7 deliveries/s (ideal 1920.0) in 15.70s
+08:52:36  series A: 24 workers x 16 slots, 8 DB connections each (rep 3)
+08:53:05    1508.5 deliveries/s (ideal 1920.0) in 15.91s
+08:53:06  series B: 1 workers x 16 slots, 16 DB connections each (rep 1)
+08:58:27    77.9 deliveries/s (ideal 80.0) in 307.96s
+08:58:28  series B: 1 workers x 16 slots, 16 DB connections each (rep 2)
+09:03:48    77.9 deliveries/s (ideal 80.0) in 308.14s
+09:03:49  series B: 1 workers x 16 slots, 16 DB connections each (rep 3)
+09:09:09    77.8 deliveries/s (ideal 80.0) in 308.35s
+09:09:10  series B: 2 workers x 16 slots, 16 DB connections each (rep 1)
+09:11:57    155.6 deliveries/s (ideal 160.0) in 154.23s
+09:11:58  series B: 2 workers x 16 slots, 16 DB connections each (rep 2)
+09:14:44    155.8 deliveries/s (ideal 160.0) in 154.04s
+09:14:45  series B: 2 workers x 16 slots, 16 DB connections each (rep 3)
+09:17:31    155.9 deliveries/s (ideal 160.0) in 153.99s
+09:17:32  series B: 4 workers x 16 slots, 16 DB connections each (rep 1)
+09:19:01    311.0 deliveries/s (ideal 320.0) in 77.18s
+09:19:03  series B: 4 workers x 16 slots, 16 DB connections each (rep 2)
+09:20:32    310.8 deliveries/s (ideal 320.0) in 77.22s
+09:20:33  series B: 4 workers x 16 slots, 16 DB connections each (rep 3)
+09:22:03    310.8 deliveries/s (ideal 320.0) in 77.23s
+09:22:04  series B: 8 workers x 16 slots, 8 DB connections each (rep 1)
+09:22:55    612.9 deliveries/s (ideal 640.0) in 39.16s
+09:22:57  series B: 8 workers x 16 slots, 8 DB connections each (rep 2)
+09:23:49    613.5 deliveries/s (ideal 640.0) in 39.12s
+09:23:51  series B: 8 workers x 16 slots, 8 DB connections each (rep 3)
+09:24:42    613.0 deliveries/s (ideal 640.0) in 39.15s
+09:24:43  series B: 16 workers x 16 slots, 4 DB connections each (rep 1)
+09:25:17    1180.5 deliveries/s (ideal 1280.0) in 20.33s
+09:25:18  series B: 16 workers x 16 slots, 4 DB connections each (rep 2)
+09:25:51    1175.9 deliveries/s (ideal 1280.0) in 20.41s
+09:25:53  series B: 16 workers x 16 slots, 4 DB connections each (rep 3)
+09:26:26    1176.5 deliveries/s (ideal 1280.0) in 20.40s
+09:26:27  series B: 24 workers x 16 slots, 2 DB connections each (rep 1)
+09:26:55    1643.8 deliveries/s (ideal 1920.0) in 14.60s
+09:26:57  series B: 24 workers x 16 slots, 2 DB connections each (rep 2)
+09:27:25    1645.0 deliveries/s (ideal 1920.0) in 14.59s
+09:27:26  series B: 24 workers x 16 slots, 2 DB connections each (rep 3)
+09:27:55    1642.7 deliveries/s (ideal 1920.0) in 14.61s
+09:27:57  series E: 4 workers x 4 slots, 8 DB connections each (rep 1)
+09:33:17    77.9 deliveries/s (ideal 80.0) in 308.25s
+09:33:18  series E: 4 workers x 4 slots, 8 DB connections each (rep 2)
+09:38:39    77.8 deliveries/s (ideal 80.0) in 308.45s
+09:38:40  series E: 4 workers x 4 slots, 8 DB connections each (rep 3)
+09:44:02    77.8 deliveries/s (ideal 80.0) in 308.63s
+09:44:03  series E: 4 workers x 8 slots, 8 DB connections each (rep 1)
+09:46:50    155.4 deliveries/s (ideal 160.0) in 154.46s
+09:46:51  series E: 4 workers x 8 slots, 8 DB connections each (rep 2)
+09:49:38    155.6 deliveries/s (ideal 160.0) in 154.28s
+09:49:39  series E: 4 workers x 8 slots, 8 DB connections each (rep 3)
+09:52:25    155.6 deliveries/s (ideal 160.0) in 154.20s
+09:52:26  series E: 4 workers x 16 slots, 8 DB connections each (rep 1)
+09:53:55    310.9 deliveries/s (ideal 320.0) in 77.19s
+09:53:56  series E: 4 workers x 16 slots, 8 DB connections each (rep 2)
+09:55:26    310.9 deliveries/s (ideal 320.0) in 77.20s
+09:55:28  series E: 4 workers x 16 slots, 8 DB connections each (rep 3)
+09:56:57    311.0 deliveries/s (ideal 320.0) in 77.18s
+09:56:58  series E: 4 workers x 32 slots, 8 DB connections each (rep 1)
+09:57:49    615.9 deliveries/s (ideal 640.0) in 38.97s
+09:57:50  series E: 4 workers x 32 slots, 8 DB connections each (rep 2)
+09:58:42    615.7 deliveries/s (ideal 640.0) in 38.98s
+09:58:43  series E: 4 workers x 32 slots, 8 DB connections each (rep 3)
+09:59:34    616.2 deliveries/s (ideal 640.0) in 38.95s
+09:59:35  series E: 4 workers x 64 slots, 8 DB connections each (rep 1)
+10:00:07    1206.0 deliveries/s (ideal 1280.0) in 19.90s
+10:00:08  series E: 4 workers x 64 slots, 8 DB connections each (rep 2)
+10:00:40    1200.0 deliveries/s (ideal 1280.0) in 20.00s
+10:00:42  series E: 4 workers x 64 slots, 8 DB connections each (rep 3)
+10:01:14    1200.6 deliveries/s (ideal 1280.0) in 19.99s
+series  workers  concurrency  conns_per_worker  conns_total  n  latency_ms  jobs     seconds  deliveries_per_s  ideal_per_s  attempt_p50_ms  claim_p95_ms  postgres_cpu  workers_cpu  simulator_cpu  lock_wait_sessions
+A       1        16           8                 8            3  200.0       24000.0  307.96   77.9              80.0         255.288         3.122         0.159         0.056        0.028          0.0
+A       2        16           8                 16           3  200.0       24000.0  154.21   155.6             160.0        255.288         3.129         0.263         0.112        0.043          0.0
+A       4        16           8                 32           3  200.0       24000.0  77.22    310.8             320.0        255.288         3.129         0.471         0.233        0.07           0.0
+A       8        16           8                 64           3  200.0       24000.0  39.16    612.9             640.0        255.288         3.383         0.862         0.494        0.114          0.0
+A       16       16           8                 128          3  200.0       24000.0  21.05    1140.1            1280.0       255.288         9.735         1.578         1.077        0.148          0.0
+A       24       16           8                 192          3  200.0       24000.0  15.7     1528.7            1920.0       255.288         25.199        1.734         1.51         0.205          0.0
+B       1        16           16                16           3  200.0       24000.0  308.14   77.9              80.0         255.288         3.133         0.165         0.056        0.028          0.0
+B       2        16           16                32           3  200.0       24000.0  154.04   155.8             160.0        255.288         3.126         0.262         0.113        0.043          0.0
+B       4        16           16                64           3  200.0       24000.0  77.22    310.8             320.0        255.288         3.129         0.461         0.237        0.07           0.0
+B       8        16           8                 64           3  200.0       24000.0  39.15    613.0             640.0        255.288         3.58          0.875         0.498        0.113          0.0
+B       16       16           4                 64           3  200.0       24000.0  20.4     1176.5            1280.0       255.288         5.403         1.473         1.143        0.162          0.0
+B       24       16           2                 48           3  200.0       24000.0  14.6     1643.8            1920.0       255.288         9.261         1.725         1.88         0.204          0.0
+E       4        4            8                 32           3  200.0       24000.0  308.45   77.8              80.0         255.288         3.144         0.173         0.092        0.027          0.0
+E       4        8            8                 32           3  200.0       24000.0  154.28   155.6             160.0        255.288         3.132         0.272         0.138        0.042          0.0
+E       4        16           8                 32           3  200.0       24000.0  77.19    310.9             320.0        255.288         3.127         0.462         0.233        0.071          0.0
+E       4        32           8                 32           3  200.0       24000.0  38.97    615.9             640.0        255.288         3.182         0.782         0.434        0.108          0.0
+E       4        64           8                 32           3  200.0       24000.0  19.99    1200.6            1280.0       255.288         5.348         1.081         0.673        0.164          0.0
+11:01:19  === stage1-sync
+/usr/local/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' instead. This feature will be removed from collection 'amazon.aws' in a release after 2026-12-01.
+[WARNING]: Found variable using reserved name 'tags'.
+Origin: <unknown>
+
+tags
+
+
+PLAY [Stop the Compose project] ************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-simulator]
+
+TASK [Check for a deployment] **************************************************
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [Read the stage] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-simulator, webhook-platform-bench-compose-platform, webhook-platform-bench-compose-nats, webhook-platform-bench-compose-obs, webhook-platform-bench-compose-db, webhook-platform-bench-compose-load
+
+TASK [compose_stack : Read the deployed stage] *********************************
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-platform]
+
+TASK [compose_stack : Use the deployed stage] **********************************
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-platform]
+
+TASK [compose_stack : Read the stage's Compose profiles] ***********************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [Run compose down] ********************************************************
+changed: [webhook-platform-bench-compose-simulator]
+changed: [webhook-platform-bench-compose-load]
+changed: [webhook-platform-bench-compose-platform]
+changed: [webhook-platform-bench-compose-nats]
+changed: [webhook-platform-bench-compose-db]
+changed: [webhook-platform-bench-compose-obs]
+
+PLAY RECAP *********************************************************************
+webhook-platform-bench-compose-db : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+webhook-platform-bench-compose-load : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+webhook-platform-bench-compose-nats : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+webhook-platform-bench-compose-obs : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+webhook-platform-bench-compose-platform : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+webhook-platform-bench-compose-simulator : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+Deploying stage1-sync with images tagged latest
+/usr/local/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' instead. This feature will be removed from collection 'amazon.aws' in a release after 2026-12-01.
+[DEPRECATION WARNING]: ansible.builtin.apt_repository has been deprecated. Use deb822_repository instead. This feature will be removed from ansible-core version 2.25.
+Origin: /Users/lukalopusina/Projects/webhook-platform/infra/ansible/roles/docker/tasks/main.yml:10:3
+
+ 8
+ 9 - name: Add Docker's apt repository
+10   ansible.builtin.apt_repository:
+     ^ column 3
+
+[WARNING]: Found variable using reserved name 'tags'.
+Origin: <unknown>
+
+tags
+
+
+PLAY [Prepare hosts] ***********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-nats]
+
+TASK [Check the deploy parameters] *********************************************
+ok: [webhook-platform-bench-compose-platform] => 
+    changed: false
+    msg: All assertions passed
+ok: [webhook-platform-bench-compose-simulator] => 
+    changed: false
+    msg: All assertions passed
+ok: [webhook-platform-bench-compose-obs] => 
+    changed: false
+    msg: All assertions passed
+ok: [webhook-platform-bench-compose-nats] => 
+    changed: false
+    msg: All assertions passed
+ok: [webhook-platform-bench-compose-db] => 
+    changed: false
+    msg: All assertions passed
+ok: [webhook-platform-bench-compose-load] => 
+    changed: false
+    msg: All assertions passed
+
+TASK [Wait for cloud-init to finish first boot] ********************************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [data_volume : Wait for the volume's NVMe device] *************************
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [data_volume : Create the filesystem] *************************************
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [data_volume : Mount it] **************************************************
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [docker : Add Docker's signing key] ***************************************
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [docker : Add Docker's apt repository] ************************************
+[DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /Users/lukalopusina/Projects/webhook-platform/infra/ansible/roles/docker/tasks/main.yml:11:11
+
+ 9 - name: Add Docker's apt repository
+10   ansible.builtin.apt_repository:
+11     repo: >-
+             ^ column 11
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [docker : Install Docker and the ECR credential helper] *******************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [docker : Configure the Docker daemon] ************************************
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+
+TASK [docker : Create root's Docker client directory] **************************
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [docker : Use the ECR credential helper for the registry] *****************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [docker : Let the ubuntu user run docker] *********************************
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-simulator]
+
+TASK [docker : Start Docker] ***************************************************
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [host_tuning : Set network and file limits] *******************************
+ok: [webhook-platform-bench-compose-nats] => (item={'key': 'fs.file-max', 'value': 2097152})
+ok: [webhook-platform-bench-compose-db] => (item={'key': 'fs.file-max', 'value': 2097152})
+ok: [webhook-platform-bench-compose-obs] => (item={'key': 'fs.file-max', 'value': 2097152})
+ok: [webhook-platform-bench-compose-load] => (item={'key': 'fs.file-max', 'value': 2097152})
+ok: [webhook-platform-bench-compose-platform] => (item={'key': 'fs.file-max', 'value': 2097152})
+ok: [webhook-platform-bench-compose-nats] => (item={'key': 'net.core.somaxconn', 'value': 65535})
+ok: [webhook-platform-bench-compose-db] => (item={'key': 'net.core.somaxconn', 'value': 65535})
+ok: [webhook-platform-bench-compose-obs] => (item={'key': 'net.core.somaxconn', 'value': 65535})
+ok: [webhook-platform-bench-compose-platform] => (item={'key': 'net.core.somaxconn', 'value': 65535})
+ok: [webhook-platform-bench-compose-load] => (item={'key': 'net.core.somaxconn', 'value': 65535})
+ok: [webhook-platform-bench-compose-nats] => (item={'key': 'net.core.netdev_max_backlog', 'value': 16384})
+ok: [webhook-platform-bench-compose-db] => (item={'key': 'net.core.netdev_max_backlog', 'value': 16384})
+ok: [webhook-platform-bench-compose-obs] => (item={'key': 'net.core.netdev_max_backlog', 'value': 16384})
+ok: [webhook-platform-bench-compose-simulator] => (item={'key': 'fs.file-max', 'value': 2097152})
+ok: [webhook-platform-bench-compose-nats] => (item={'key': 'net.ipv4.tcp_max_syn_backlog', 'value': 65535})
+ok: [webhook-platform-bench-compose-db] => (item={'key': 'net.ipv4.tcp_max_syn_backlog', 'value': 65535})
+ok: [webhook-platform-bench-compose-obs] => (item={'key': 'net.ipv4.tcp_max_syn_backlog', 'value': 65535})
+ok: [webhook-platform-bench-compose-nats] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '1024 65535'})
+ok: [webhook-platform-bench-compose-db] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '1024 65535'})
+ok: [webhook-platform-bench-compose-obs] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '1024 65535'})
+ok: [webhook-platform-bench-compose-nats] => (item={'key': 'net.ipv4.tcp_tw_reuse', 'value': 1})
+ok: [webhook-platform-bench-compose-db] => (item={'key': 'net.ipv4.tcp_tw_reuse', 'value': 1})
+ok: [webhook-platform-bench-compose-obs] => (item={'key': 'net.ipv4.tcp_tw_reuse', 'value': 1})
+ok: [webhook-platform-bench-compose-platform] => (item={'key': 'net.core.netdev_max_backlog', 'value': 16384})
+ok: [webhook-platform-bench-compose-load] => (item={'key': 'net.core.netdev_max_backlog', 'value': 16384})
+ok: [webhook-platform-bench-compose-platform] => (item={'key': 'net.ipv4.tcp_max_syn_backlog', 'value': 65535})
+ok: [webhook-platform-bench-compose-load] => (item={'key': 'net.ipv4.tcp_max_syn_backlog', 'value': 65535})
+ok: [webhook-platform-bench-compose-simulator] => (item={'key': 'net.core.somaxconn', 'value': 65535})
+ok: [webhook-platform-bench-compose-platform] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '1024 65535'})
+ok: [webhook-platform-bench-compose-simulator] => (item={'key': 'net.core.netdev_max_backlog', 'value': 16384})
+ok: [webhook-platform-bench-compose-simulator] => (item={'key': 'net.ipv4.tcp_max_syn_backlog', 'value': 65535})
+ok: [webhook-platform-bench-compose-simulator] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '1024 65535'})
+ok: [webhook-platform-bench-compose-load] => (item={'key': 'net.ipv4.ip_local_port_range', 'value': '1024 65535'})
+ok: [webhook-platform-bench-compose-simulator] => (item={'key': 'net.ipv4.tcp_tw_reuse', 'value': 1})
+ok: [webhook-platform-bench-compose-platform] => (item={'key': 'net.ipv4.tcp_tw_reuse', 'value': 1})
+ok: [webhook-platform-bench-compose-load] => (item={'key': 'net.ipv4.tcp_tw_reuse', 'value': 1})
+
+TASK [host_tuning : Stop automatic package upgrades] ***************************
+ok: [webhook-platform-bench-compose-platform] => (item=unattended-upgrades.service)
+ok: [webhook-platform-bench-compose-simulator] => (item=unattended-upgrades.service)
+ok: [webhook-platform-bench-compose-load] => (item=unattended-upgrades.service)
+ok: [webhook-platform-bench-compose-nats] => (item=unattended-upgrades.service)
+ok: [webhook-platform-bench-compose-db] => (item=unattended-upgrades.service)
+ok: [webhook-platform-bench-compose-platform] => (item=apt-daily.timer)
+ok: [webhook-platform-bench-compose-simulator] => (item=apt-daily.timer)
+ok: [webhook-platform-bench-compose-nats] => (item=apt-daily.timer)
+ok: [webhook-platform-bench-compose-db] => (item=apt-daily.timer)
+ok: [webhook-platform-bench-compose-platform] => (item=apt-daily-upgrade.timer)
+ok: [webhook-platform-bench-compose-nats] => (item=apt-daily-upgrade.timer)
+ok: [webhook-platform-bench-compose-obs] => (item=unattended-upgrades.service)
+ok: [webhook-platform-bench-compose-db] => (item=apt-daily-upgrade.timer)
+ok: [webhook-platform-bench-compose-simulator] => (item=apt-daily-upgrade.timer)
+ok: [webhook-platform-bench-compose-obs] => (item=apt-daily.timer)
+ok: [webhook-platform-bench-compose-load] => (item=apt-daily.timer)
+ok: [webhook-platform-bench-compose-obs] => (item=apt-daily-upgrade.timer)
+ok: [webhook-platform-bench-compose-load] => (item=apt-daily-upgrade.timer)
+
+TASK [compose_stack : Read the deployed stage] *********************************
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-nats]
+skipping: [webhook-platform-bench-compose-db]
+skipping: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Use the deployed stage] **********************************
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-nats]
+skipping: [webhook-platform-bench-compose-db]
+skipping: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Read the stage's Compose profiles] ***********************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Create project directories] ******************************
+ok: [webhook-platform-bench-compose-platform] => (item=deploy/compose)
+ok: [webhook-platform-bench-compose-obs] => (item=deploy/compose)
+ok: [webhook-platform-bench-compose-simulator] => (item=deploy/compose)
+ok: [webhook-platform-bench-compose-nats] => (item=deploy/compose)
+ok: [webhook-platform-bench-compose-load] => (item=deploy/compose)
+ok: [webhook-platform-bench-compose-db] => (item=deploy/compose)
+ok: [webhook-platform-bench-compose-platform] => (item=deploy/stages)
+ok: [webhook-platform-bench-compose-obs] => (item=deploy/stages)
+ok: [webhook-platform-bench-compose-simulator] => (item=deploy/stages)
+ok: [webhook-platform-bench-compose-nats] => (item=deploy/stages)
+ok: [webhook-platform-bench-compose-load] => (item=deploy/stages)
+ok: [webhook-platform-bench-compose-db] => (item=deploy/stages)
+ok: [webhook-platform-bench-compose-platform] => (item=observability)
+ok: [webhook-platform-bench-compose-obs] => (item=observability)
+ok: [webhook-platform-bench-compose-nats] => (item=observability)
+ok: [webhook-platform-bench-compose-simulator] => (item=observability)
+ok: [webhook-platform-bench-compose-load] => (item=observability)
+ok: [webhook-platform-bench-compose-db] => (item=observability)
+
+TASK [compose_stack : Copy Compose files, stage files and observability configuration] ***
+ok: [webhook-platform-bench-compose-simulator] => (item=deploy/compose/compose.yml)
+ok: [webhook-platform-bench-compose-nats] => (item=deploy/compose/compose.yml)
+ok: [webhook-platform-bench-compose-obs] => (item=deploy/compose/compose.yml)
+ok: [webhook-platform-bench-compose-load] => (item=deploy/compose/compose.yml)
+ok: [webhook-platform-bench-compose-db] => (item=deploy/compose/compose.yml)
+ok: [webhook-platform-bench-compose-platform] => (item=deploy/compose/compose.yml)
+ok: [webhook-platform-bench-compose-simulator] => (item=deploy/compose/compose.obs.yml)
+ok: [webhook-platform-bench-compose-obs] => (item=deploy/compose/compose.obs.yml)
+ok: [webhook-platform-bench-compose-nats] => (item=deploy/compose/compose.obs.yml)
+ok: [webhook-platform-bench-compose-load] => (item=deploy/compose/compose.obs.yml)
+ok: [webhook-platform-bench-compose-db] => (item=deploy/compose/compose.obs.yml)
+ok: [webhook-platform-bench-compose-platform] => (item=deploy/compose/compose.obs.yml)
+ok: [webhook-platform-bench-compose-simulator] => (item=deploy/stages/)
+ok: [webhook-platform-bench-compose-platform] => (item=deploy/stages/)
+ok: [webhook-platform-bench-compose-nats] => (item=deploy/stages/)
+ok: [webhook-platform-bench-compose-obs] => (item=deploy/stages/)
+ok: [webhook-platform-bench-compose-load] => (item=deploy/stages/)
+ok: [webhook-platform-bench-compose-db] => (item=deploy/stages/)
+ok: [webhook-platform-bench-compose-platform] => (item=observability/)
+ok: [webhook-platform-bench-compose-obs] => (item=observability/)
+ok: [webhook-platform-bench-compose-load] => (item=observability/)
+ok: [webhook-platform-bench-compose-nats] => (item=observability/)
+ok: [webhook-platform-bench-compose-db] => (item=observability/)
+ok: [webhook-platform-bench-compose-simulator] => (item=observability/)
+
+TASK [compose_stack : Copy load/lib and load/scenarios] ************************
+skipping: [webhook-platform-bench-compose-simulator] => (item=load/lib/) 
+skipping: [webhook-platform-bench-compose-simulator] => (item=load/scenarios/) 
+skipping: [webhook-platform-bench-compose-platform] => (item=load/lib/) 
+skipping: [webhook-platform-bench-compose-platform] => (item=load/scenarios/) 
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-obs] => (item=load/lib/) 
+skipping: [webhook-platform-bench-compose-obs] => (item=load/scenarios/) 
+skipping: [webhook-platform-bench-compose-nats] => (item=load/lib/) 
+skipping: [webhook-platform-bench-compose-nats] => (item=load/scenarios/) 
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-db] => (item=load/lib/) 
+skipping: [webhook-platform-bench-compose-db] => (item=load/scenarios/) 
+skipping: [webhook-platform-bench-compose-nats]
+skipping: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load] => (item=load/lib/)
+ok: [webhook-platform-bench-compose-load] => (item=load/scenarios/)
+
+TASK [compose_stack : Create the results directory] ****************************
+skipping: [webhook-platform-bench-compose-simulator]
+skipping: [webhook-platform-bench-compose-platform]
+skipping: [webhook-platform-bench-compose-obs]
+skipping: [webhook-platform-bench-compose-nats]
+skipping: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : List the services defined in the Compose files] **********
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Check that every service has a role] *********************
+ok: [webhook-platform-bench-compose-simulator]
+
+TASK [compose_stack : Generate the collector configuration for this host] ******
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Generate the per-host Compose override] ******************
+changed: [webhook-platform-bench-compose-nats]
+changed: [webhook-platform-bench-compose-obs]
+changed: [webhook-platform-bench-compose-db]
+changed: [webhook-platform-bench-compose-load]
+changed: [webhook-platform-bench-compose-simulator]
+changed: [webhook-platform-bench-compose-platform]
+
+TASK [compose_stack : Generate aws.env] ****************************************
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [compose_stack : Install the compose wrapper for this host's deployment] ***
+changed: [webhook-platform-bench-compose-simulator]
+changed: [webhook-platform-bench-compose-platform]
+changed: [webhook-platform-bench-compose-obs]
+changed: [webhook-platform-bench-compose-nats]
+changed: [webhook-platform-bench-compose-load]
+changed: [webhook-platform-bench-compose-db]
+
+TASK [compose_stack : Record the deployed stage] *******************************
+changed: [webhook-platform-bench-compose-simulator]
+changed: [webhook-platform-bench-compose-platform]
+changed: [webhook-platform-bench-compose-obs]
+changed: [webhook-platform-bench-compose-nats]
+changed: [webhook-platform-bench-compose-load]
+changed: [webhook-platform-bench-compose-db]
+
+TASK [compose_stack : List the stage's services] *******************************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Remember the stage's services] ***************************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-obs]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Pull images] *********************************************
+ok: [webhook-platform-bench-compose-simulator]
+ok: [webhook-platform-bench-compose-platform]
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-load]
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-obs]
+
+PLAY [Start observability] *****************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-obs]
+
+TASK [Start services] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-obs
+
+TASK [compose_stack : List running services] ***********************************
+ok: [webhook-platform-bench-compose-obs]
+
+TASK [compose_stack : Stop services outside the stage] *************************
+skipping: [webhook-platform-bench-compose-obs]
+
+TASK [compose_stack : Apply database migrations] *******************************
+skipping: [webhook-platform-bench-compose-obs]
+
+TASK [compose_stack : Start services] ******************************************
+changed: [webhook-platform-bench-compose-obs]
+
+PLAY [Start PostgreSQL and NATS] ***********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-db]
+ok: [webhook-platform-bench-compose-nats]
+
+TASK [Start services] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-db, webhook-platform-bench-compose-nats
+
+TASK [compose_stack : List running services] ***********************************
+ok: [webhook-platform-bench-compose-nats]
+ok: [webhook-platform-bench-compose-db]
+
+TASK [compose_stack : Stop services outside the stage] *************************
+skipping: [webhook-platform-bench-compose-db]
+skipping: [webhook-platform-bench-compose-nats]
+
+TASK [compose_stack : Apply database migrations] *******************************
+skipping: [webhook-platform-bench-compose-db]
+skipping: [webhook-platform-bench-compose-nats]
+
+TASK [compose_stack : Start services] ******************************************
+changed: [webhook-platform-bench-compose-nats]
+changed: [webhook-platform-bench-compose-db]
+
+PLAY [Start the merchant simulator] ********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-simulator]
+
+TASK [Start services] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-simulator
+
+TASK [compose_stack : List running services] ***********************************
+ok: [webhook-platform-bench-compose-simulator]
+
+TASK [compose_stack : Stop services outside the stage] *************************
+skipping: [webhook-platform-bench-compose-simulator]
+
+TASK [compose_stack : Apply database migrations] *******************************
+skipping: [webhook-platform-bench-compose-simulator]
+
+TASK [compose_stack : Start services] ******************************************
+changed: [webhook-platform-bench-compose-simulator]
+
+PLAY [Migrate and start the platform] ******************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-platform]
+
+TASK [Start services] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-platform
+
+TASK [compose_stack : List running services] ***********************************
+ok: [webhook-platform-bench-compose-platform]
+
+TASK [compose_stack : Stop services outside the stage] *************************
+skipping: [webhook-platform-bench-compose-platform]
+
+TASK [compose_stack : Apply database migrations] *******************************
+changed: [webhook-platform-bench-compose-platform]
+
+TASK [compose_stack : Start services] ******************************************
+changed: [webhook-platform-bench-compose-platform]
+
+PLAY [Start the load host's collector] *****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-load]
+
+TASK [Start services] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-load
+
+TASK [compose_stack : List running services] ***********************************
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Stop services outside the stage] *************************
+skipping: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Apply database migrations] *******************************
+skipping: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Start services] ******************************************
+changed: [webhook-platform-bench-compose-load]
+
+PLAY RECAP *********************************************************************
+webhook-platform-bench-compose-db : ok=32   changed=4    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
+webhook-platform-bench-compose-load : ok=31   changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
+webhook-platform-bench-compose-nats : ok=32   changed=4    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
+webhook-platform-bench-compose-obs : ok=29   changed=4    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
+webhook-platform-bench-compose-platform : ok=30   changed=5    unreachable=0    failed=0    skipped=8    rescued=0    ignored=0   
+webhook-platform-bench-compose-simulator : ok=30   changed=4    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
+
+/usr/local/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' instead. This feature will be removed from collection 'amazon.aws' in a release after 2026-12-01.
+[WARNING]: Found variable using reserved name 'tags'.
+Origin: <unknown>
+
+tags
+
+
+PLAY [Seed demo data] **********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webhook-platform-bench-compose-load]
+
+TASK [Read the stage] **********************************************************
+included: compose_stack for webhook-platform-bench-compose-load
+
+TASK [compose_stack : Read the deployed stage] *********************************
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Use the deployed stage] **********************************
+ok: [webhook-platform-bench-compose-load]
+
+TASK [compose_stack : Read the stage's Compose profiles] ***********************
+ok: [webhook-platform-bench-compose-load]
+
+TASK [Run seed] ****************************************************************
+changed: [webhook-platform-bench-compose-load]
+
+PLAY RECAP *********************************************************************
+webhook-platform-bench-compose-load : ok=6    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+11:03:59  --- stage1-sync / failure-matrix
+10:04:07  results in experiments/results/aws/failure-matrix/20261223-100407
+10:04:37  stage1-sync / none (rep 1): 20 flows/s for 1m
+10:05:48    crashes 0; missing events 0; not delivered 0
+10:05:51  stage1-sync / none (rep 2): 20 flows/s for 1m
+10:07:03    crashes 0; missing events 0; not delivered 0
+10:07:06  stage1-sync / none (rep 3): 20 flows/s for 1m
+10:08:17    crashes 0; missing events 0; not delivered 0
+10:08:20  stage1-sync / api:after-db-commit (rep 1): 20 flows/s for 1m
+10:22:23  timed out waiting for: pipeline_idle 2026-12-23T10:08:24.495143Z
+10:22:23    not quiet after 600s; reconciling anyway
+10:22:24    crashes 5; missing events 5; not delivered 2
+10:22:28  stage1-sync / api:after-db-commit (rep 2): 20 flows/s for 1m
+10:36:29  timed out waiting for: pipeline_idle 2026-12-23T10:22:32.219100Z
+10:36:29    not quiet after 600s; reconciling anyway
+10:36:30    crashes 6; missing events 7; not delivered 6
+10:36:34  stage1-sync / api:after-db-commit (rep 3): 20 flows/s for 1m
+10:50:30  timed out waiting for: pipeline_idle 2026-12-23T10:36:38.542552Z
+10:50:30    not quiet after 600s; reconciling anyway
+10:50:32    crashes 7; missing events 8; not delivered 3
+10:50:35  stage1-sync / api:after-record-before-send (rep 1): 20 flows/s for 1m
+11:04:35  timed out waiting for: pipeline_idle 2026-12-23T10:50:39.469618Z
+11:04:35    not quiet after 600s; reconciling anyway
+11:04:36    crashes 5; missing events 0; not delivered 10
+11:04:40  stage1-sync / api:after-record-before-send (rep 2): 20 flows/s for 1m
+11:18:33  timed out waiting for: pipeline_idle 2026-12-23T11:04:44.417958Z
+11:18:33    not quiet after 600s; reconciling anyway
+11:18:35    crashes 5; missing events 0; not delivered 9
+11:18:39  stage1-sync / api:after-record-before-send (rep 3): 20 flows/s for 1m
+11:32:41  timed out waiting for: pipeline_idle 2026-12-23T11:18:42.938442Z
+11:32:41    not quiet after 600s; reconciling anyway
+11:32:42    crashes 5; missing events 0; not delivered 8
+stage        case                          n  crashes  stale_results  orders  expected_events  missing_events  outbox_unpublished  duplicate_business  duplicate_broker  expected_deliveries  missing_deliveries  duplicate_records  succeeded  failed  open  attempts  attempts_after_success  attempts_unrecorded  receipts_after_accepted  duplicate_effects  accepted_failed  accepted_open  succeeded_without_receipt  unknown_receipts  not_delivered
+stage1-sync  none                          3  0.0      0.0            1200.0  2400.0           0.0             0.0                 0.0                 0.0               2400.0               0.0                 0.0                2400.0     0.0     0.0   2400.0    0.0                     0.0                  0.0                      0.0                0.0              0.0            0.0                        0.0               0.0
+stage1-sync  api:after-db-commit           3  6.0      0.0            1150.0  2295.0           7.0             0.0                 0.0                 0.0               2288.0               0.0                 0.0                2282.0     0.0     3.0   2282.0    0.0                     0.0                  0.0                      0.0                0.0              0.0            0.0                        0.0               3.0
+stage1-sync  api:after-record-before-send  3  5.0      0.0            1176.0  2348.0           0.0             0.0                 0.0                 0.0               2348.0               0.0                 0.0                2340.0     0.0     9.0   2340.0    0.0                     0.0                  0.0                      0.0                0.0              0.0            0.0                        0.0               9.0
+12:32:48  suite finished; results in experiments/results/aws/

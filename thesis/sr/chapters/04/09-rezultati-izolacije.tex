@@ -1,0 +1,91 @@
+\section{Pravednost među trgovcima}
+\label{sec:izolacija-rezultati}
+
+Poslednji test pokazuje kako jedan trgovac (u nastavku „sused“, prema pojavi bučnog
+suseda iz odeljka~\ref{sec:skalabilnost-teorija}) utiče na preostala tri. Kapacitet
+je namerno mali, jedan radnik sa četiri mesta, tako da jedan trgovac može sam da ga
+zauzme. Ostali trgovci zajedno dobijaju 12 isporuka u sekundi. Sused je redom \emph{spor} (njegova krajnja tačka odgovara za 1--3~s), \emph{velikog obima}
+(100 isporuka u sekundi ka krajnjoj tački uobičajenog odziva) ili \emph{ne odgovara} (njegova
+krajnja tačka nikada ne odgovori, pa svaki pokušaj traje punih deset sekundi).
+Opterećenje traje jedan minut, a 30~s kasnije test broji koje su isporuke
+završene. Ukupna propusnost računa se na svih 90 sekundi, pa je manja od brzine slanja.
+U slučaju bez suseda istih 12 isporuka u sekundi dele sva četiri trgovca. U režimu \texttt{concurrency} svaki trgovac sme da ima najviše dve
+isporuke u toku ($K=2$).
+
+\begin{table}[ht]
+  \centering
+  \caption[Uticaj jednog trgovca na ostale]{Isporuke ostalim trgovcima i ukupna
+  propusnost u isporukama u sekundi tokom 90 sekundi
+    testa (medijana tri pokretanja). Latencija obuhvata samo završene isporuke.}
+  \label{tab:izolacija}
+  \small
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    & & \multicolumn{3}{c}{Ostali trgovci} & Ukupno \\
+    \cmidrule(lr){3-5}
+    Sused & Režim & završeno & p50 (s) & p95 (s) & u sekundi \\
+    \midrule
+    nema          & \texttt{none}        & 100\,\% & 0,15 & 0,21 & 7,9 \\
+    \addlinespace
+    spor          & \texttt{none}        & 29\,\%  & 35,9 & 68,9 & 4,2 \\
+                  & \texttt{concurrency} & 100\,\% & 0,15 & 0,22 & 8,9 \\
+                  & \texttt{fair}        & 100\,\% & 0,47 & 1,43 & 9,7 \\
+    \addlinespace
+    velikog obima & \texttt{none}        & 100\,\% & 3,43 & 6,37 & 73,8 \\
+                  & \texttt{concurrency} & 100\,\% & 0,11 & 0,16 & 55,0 \\
+                  & \texttt{fair}        & 100\,\% & 0,11 & 0,16 & 73,7 \\
+    \addlinespace
+    ne odgovara   & \texttt{none}        & 6\,\%   & 38,9 & 86,9 & 0,5 \\
+                  & \texttt{concurrency} & 100\,\% & 0,15 & 0,22 & 7,9 \\
+                  & \texttt{fair}        & 100\,\% & 4,65 & 9,10 & 7,9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{isolation-cdf}
+  \caption{Udeo isporuka ostalim trgovcima završenih u datom vremenu, po režimu
+  izolacije i za svaku vrstu suseda}
+  \label{fig:izolacija}
+\end{figure}
+
+Kada jedna krajnja tačka nije odgovarala, bez izolacije je do kraja merenja završeno
+samo 6\,\% isporuka ostalim trgovcima (tabela~\ref{tab:izolacija} i
+slika~\ref{fig:izolacija}). Četiri mesta, svako blokirano deset sekundi, završe najviše 0,4
+pokušaja u sekundi.
+
+Oba režima izolacije završila su sve isporuke ostalim trgovcima u svakom slučaju, ali prave
+različite kompromise:
+
+\begin{itemize}
+  \item \interlinepenalty=10000\relax
+    \texttt{concurrency} daje najmanju latenciju. Dva mesta su uvek van
+    domašaja suseda, pa ga ostali i ne primećuju. Cena je neiskorišćen
+    kapacitet: pored suseda velikog obima ukupno je bilo 55,0 isporuka u sekundi
+    umesto 73,8, a 28\,\% isporuka samog tog trgovca nije završeno do kraja
+    merenja.
+  \item \texttt{fair} ne rasipa gotovo ništa, 73,7 prema 73,8 isporuka u sekundi.
+    Ne drži, međutim, nijedno mesto u rezervi, pa novi posao ostalih trgovaca možda
+    mora da
+    sačeka kraj nekog zahteva u toku. Pored suseda koji ne odgovara to čekanje
+    dostiglo je nekoliko sekundi.
+\end{itemize}
+
+Test je ponovljen na platformi Kubernetes sa jednim, tri i šest radnika i sa 4 i
+16 trgovaca, sa sporim i susedom velikog obima. U svih 72 pokretanja ponovo su
+završene sve isporuke ostalim trgovcima. Više radnika otklanja i slabost režima
+\texttt{fair} pored sporog suseda: medijana latencije za ostale pala je sa 0,46~s sa jednim
+radnikom na 0,14~s sa šest, jer je tada slobodno mesto gotovo uvek na
+raspolaganju. Tu se videla i cena zaključavanja. Sa 16 trgovaca i šest radnika
+95\,\% preuzimanja u režimu \texttt{concurrency} pored suseda velikog obima trajalo
+je do 50~ms, prema približno 5~ms sa četiri trgovca i jednim radnikom. Porast nije
+bio pravilan, jer su isti trgovci sa tri radnika ostali na oko 5~ms, pa ostaje
+otvoreno kako se ova cena menja na većoj instalaciji.
+
+Za platformu sa mnogo trgovaca i mnogo mesta \texttt{fair} je bolji podrazumevani
+izbor, uz kratko vremensko ograničenje zahteva. Režim \texttt{concurrency}
+odgovara platformama kojima je mala latencija ostalih trgovaca važnija od
+korišćenja svakog mesta. Režimi izolacije nisu mereni pri brzinama iz
+odeljka~\ref{sec:propusnost}, a pošto se njihova preuzimanja izvršavaju jedno po
+jedno, njihova najveća propusnost može biti manja nego u režimu \texttt{none}.

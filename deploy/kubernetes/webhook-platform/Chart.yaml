@@ -1,0 +1,9 @@
+apiVersion: v2
+name: webhook-platform
+description: >-
+  The Go platform services (commerce API, webhook dispatcher, outbox relay,
+  delivery workers) on Kubernetes, with PostgreSQL, NATS, the merchant
+  simulator and the observability backends outside the cluster.
+type: application
+version: 0.1.0
+appVersion: "1.0"

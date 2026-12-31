@@ -1,0 +1,10 @@
+%%{init: {"themeCSS": ".edgeLabel, .edgeLabel p, .edgeLabel span, .labelBkg { background-color: #ffffff !important; opacity: 1 !important; } .edgeLabel rect { fill: #ffffff !important; background-color: #ffffff !important; opacity: 1 !important; }"}}%%
+stateDiagram-v2
+    [*] --> pending : dispečer beleži isporuku
+    pending --> succeeded : odgovor 2xx
+    pending --> retrying : privremena greška
+    retrying --> succeeded : odgovor 2xx
+    pending --> failed : trajna greška
+    retrying --> failed : trajna greška ili N pokušaja
+    failed --> pending : ručno ponavljanje
+    succeeded --> [*]

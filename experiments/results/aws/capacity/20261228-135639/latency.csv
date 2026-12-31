@@ -1,0 +1,2 @@
+stage,workers,rate,rep,deliveries,completed,p50_ms,p95_ms,p99_ms,max_ms,claim_p95_ms,lock_sessions,lwlock_sessions,io_sessions,k6_cpu
+stage6-scaling,8,1400,1,1680006,1680006,9676.0,19390.4,19679.6,19818.4,16.246,3.333,17.767,1.018,0.939

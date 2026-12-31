@@ -1,0 +1,239 @@
+\section{Throughput}
+\label{sec:propusnost}
+
+\subsection{The Whole Pipeline}
+\label{sec:ceo-tok}
+
+In the first experiment the rate of orders rises in steps of two minutes until
+a step is no longer sustained. The endpoints are healthy and isolation is
+switched off. Table~\ref{tab:propusnost} shows the steps around the limit, and
+Figure~\ref{fig:propusnost} all of them.
+
+\begin{table}[ht]
+  \centering
+  \caption[Throughput and latency of the whole pipeline]{Throughput and latency
+    of the whole pipeline with PostgreSQL on four processors, steps of two
+    minutes (median of three runs). Latency was not recorded in the runs with one
+    worker. Delivered stays slightly below offered even without a backlog,
+    because the average includes the edges of the step.}
+  \label{tab:propusnost}
+  \small
+  \begin{tabularx}{\linewidth}{@{}r>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}Xrrrrl@{}}
+    \toprule
+    & Offered & Delivered & \multicolumn{3}{c}{Delivery latency} & PostgreSQL & \\
+    \cmidrule(lr){4-6}
+    Workers & per second & per second & p50 & p95 & p99 & CPUs used & Sustained \\
+    \midrule
+    1  & 600   & 595.0 & --      & --      & --      & 1.27 & yes \\
+       & 800   & 734.6 & --      & --      & --      & 1.78 & no \\
+    \addlinespace
+    2  & 1,200 & 1,189 & 216~ms  & 355~ms  & 427~ms  & 2.99 & yes \\
+       & 1,400 & 1,131 & 14.2~s  & 22.5~s  & 22.7~s  & 3.35 & no \\
+    \addlinespace
+    4  & 1,400 & 1,386 & 205~ms  & 264~ms  & 291~ms  & 3.27 & yes \\
+       & 1,600 & 1,577 & 1.3~s   & 2.3~s   & 2.3~s   & 3.78 & yes \\
+       & 1,800 & 1,497 & 11.7~s  & 19.4~s  & 19.8~s  & 3.82 & no \\
+    \addlinespace
+    8  & 1,400 & 1,386 & 180~ms  & 244~ms  & 281~ms  & 3.27 & yes \\
+       & 1,600 & 1,577 & 1.0~s   & 1.6~s   & 1.8~s   & 3.77 & yes \\
+       & 1,800 & 1,518 & 10.4~s  & 17.9~s  & 18.3~s  & 3.81 & no \\
+    \addlinespace
+    16 & 1,400 & 1,386 & 199~ms  & 455~ms  & 566~ms  & 3.37 & yes \\
+       & 1,600 & 1,545 & 2.2~s   & 4.1~s   & 4.1~s   & 3.81 & no \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{throughput}
+  \caption[Throughput and p95 delivery latency by offered rate]{Delivered throughput (left) and p95 delivery latency (right) by
+    offered rate, steps of two minutes. The latency axis is logarithmic. The
+    series with PostgreSQL on eight processors is explained in
+    Section~\ref{sec:usko-grlo}.}
+  \label{fig:propusnost}
+\end{figure}
+
+\begin{unbroken}
+One worker sustained 600 deliveries per second and two workers 1,200. Up to
+that point the workers are the limit, and adding one helps. From four workers
+on, more of them change nothing: four and eight workers reach the same rate, and
+16 are slightly worse. The place of the backlog says the same. With two workers
+it consists of due jobs that wait for a free slot. With four or more, the
+messages wait in JetStream, before the dispatcher.
+\end{unbroken}
+
+As long as the queues are short, the latency hardly depends on the rate. At
+1,400 deliveries per second half of the deliveries were completed within about
+200~ms, of which 20--50~ms is the response time of the endpoint. Above the
+limit every further second of load adds to the backlog, and the latency rises to
+many seconds.
+
+\subsection{How Long the Rate Lasts}
+\label{sec:odrzana-brzina}
+
+In two minutes a small backlog has no time to grow, so the highest rates were
+repeated with steps of ten minutes, once each (Table~\ref{tab:deset-minuta}).
+The check was needed. At 1,600 deliveries per second the system had passed all
+three short steps, but over ten minutes it completed only 1,522 per second, and
+at the end 43,000 items were waiting. At 1,400 the backlog did not grow and the
+latency was the same as in the short step. The sustained rate of the system
+with a database on four processors is therefore \textbf{about 1,400 deliveries
+per second}.
+
+\subsection{What Limits the Pipeline}
+\label{sec:usko-grlo}
+
+At the limit PostgreSQL used 3.8 of its four processors, while every other
+service had capacity to spare: the API used at most half of its two processors,
+the dispatcher 0.9 of two, and NATS about a tenth of one. The load generator and
+the simulator were mostly idle as well. This points to the database, but the
+backlog stood in front of the dispatcher, which handles 32 messages at a time
+and could have been the limit for that reason. Two tests separate the two
+explanations.
+
+\textbf{A larger dispatcher.} The number of messages the dispatcher handles at
+a time was doubled to 64 and its database connections to 40, with four
+workers. If the dispatcher were the limit, throughput would rise. Instead it
+fell: at 1,600 deliveries per second the system completed 1,180 instead of
+1,577. The backlog moved from JetStream to the due jobs, and the claim p95 rose
+from 27~ms to 66~ms. The dispatcher created jobs faster, but most likely
+took the processor time for that from the workers.
+
+\begin{table}[H]
+  \centering
+  \caption[Steps of ten minutes, PostgreSQL on four and eight processors]{Steps
+    of ten minutes with PostgreSQL on four and on eight processors, one run
+    each; four workers in the first two rows and eight in the others}
+  \label{tab:deset-minuta}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}Xrrrrl@{}}
+    \toprule
+    & Offered & Delivered & \multicolumn{3}{c}{Delivery latency} & PostgreSQL & \\
+    \cmidrule(lr){4-6}
+    PostgreSQL & per second & per second & p50 & p95 & p99 & CPUs used & Sustained \\
+    \midrule
+    4 vCPUs, basic & 1,400 & 1,396 & 202~ms & 260~ms & 296~ms & 3.39 & yes \\
+                  & 1,600 & 1,522 & 16.1~s & 27.5~s & 28.5~s & 3.86 & no \\
+    \addlinespace
+    8 vCPUs, basic & 2,400 & 2,391 & 189~ms & 249~ms & 270~ms & 5.72 & yes \\
+                  & 2,600 & 2,590 & 203~ms & 274~ms & 330~ms & 6.48 & yes \\
+    \addlinespace
+    8 vCPUs, tuned & 2,400 & 2,391 & 189~ms & 253~ms & 271~ms & 5.68 & yes \\
+                  & 2,600 & 2,590 & 194~ms & 262~ms & 297~ms & 6.39 & yes \\
+                  & 2,800 & 2,705 & 9.7~s  & 19.4~s & 19.7~s & 7.02 & no \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{A larger database.} PostgreSQL was then given eight processors, on a
+machine of the type m7g.2xlarge, with the same memory limit, the same settings,
+and the same disk. Now all three short steps at 2,400 deliveries per second
+were sustained, and at 1,600 the p95 latency fell from 1.6~s to 224~ms with the
+same eight workers. Over ten minutes the system sustained \textbf{about 2,600
+deliveries per second}, 1.86 times as many as before
+(Table~\ref{tab:deset-minuta}). No other component was changed, so the limit
+was in the database server, and the measured load points to its processors.
+
+The cost of one delivery hardly changed: about 2.4~ms of PostgreSQL processor time
+at 1,400 deliveries per second and 2.5~ms at 2,600. The next limit is close.
+At 2,800 deliveries per second the basic settings failed in all three short
+steps, with PostgreSQL at 6.8 of eight processors and the backlog again
+before the dispatcher. It is probably the database again, but this was not
+tested separately.
+
+\subsection{Tuning PostgreSQL}
+\label{sec:podesavanje-baze}
+
+The last series changes only settings, not code, on the database with eight
+processors:
+
+\begin{itemize}
+  \item memory limit of 24 instead of 12~GB, and shared buffers of 8 instead of
+    3~GB;
+  \item a write-ahead log of up to 16 instead of 1~GB between checkpoints,
+    compressed with lz4;
+  \item autovacuum that starts after 2\,\% instead of 20\,\% of a table has
+    changed, and may do ten times more work before it pauses;
+  \item asynchronous commit for the workers only.
+\end{itemize}
+
+With the last setting PostgreSQL confirms a worker's transaction before it is
+on disk \cite{postgresdocs}. If the database server crashes, the last fraction
+of a second of claims and results can be lost, and those webhooks are sent
+again. Nothing is lost for the merchant, because the API, the relay, and the
+dispatcher still commit synchronously. The guarantee of at-least-once delivery
+therefore holds by design, although a crash of the database with this setting
+was not tested.
+
+The gain was small. At 2,600 deliveries per second the claim p95 fell from 17
+to 14~ms and the latency p99 from 330 to 297~ms, but the sustained rate stayed the
+same. The tuned database did pass a two-minute step at 2,800, once, where the
+basic one failed three times, but it did not hold that rate for ten minutes. In
+this system processors mattered far more than settings.
+
+\subsection{Scaling the Workers Alone}
+\label{sec:skaliranje-rezultati}
+
+In the second experiment the workers are measured without the rest of the
+pipeline. A backlog is built while no worker is running, then the workers are
+started together, and the time to empty the queue is measured. The API, the
+relay, and the dispatcher cannot limit the result. To make the workers the
+limit, the endpoints are slower here, with a fixed response time of 200~ms, and
+each worker has 16 slots and half a processor. By Little's law one worker can
+then complete at most 80 deliveries per second, and $N$ workers $80N$.
+
+\begin{table}[ht]
+  \centering
+  \caption[Workers alone on a prepared backlog]{Workers alone on a prepared
+    backlog, endpoints of 200~ms (median of three runs). Up to four workers
+    the backlog had 24,000 jobs, from eight on 120,000. Ideal is $80N$; the claim
+    p95 is the time within which 95\,\% of the claims finished.}
+  \label{tab:skaliranje}
+  \small
+  \begin{tabularx}{\linewidth}{@{}r>{\raggedleft\arraybackslash}Xrrrrrr@{}}
+    \toprule
+    & & \multicolumn{3}{c}{One machine} & \multicolumn{3}{c}{Kubernetes, three nodes} \\
+    \cmidrule(lr){3-5}\cmidrule(l){6-8}
+    Workers & Slots & Deliveries/s & Of ideal & Claim p95 & Deliveries/s & Of ideal & Claim p95 \\
+    \midrule
+    1  & 16  & 77.8  & 97\,\% & 2.9~ms  & --    & --     & -- \\
+    2  & 32  & 155.5 & 97\,\% & 3.0~ms  & --    & --     & -- \\
+    4  & 64  & 310.2 & 97\,\% & 3.0~ms  & --    & --     & -- \\
+    8  & 128 & 619.0 & 97\,\% & 3.4~ms  & 602.9 & 94\,\% & 3.4~ms \\
+    16 & 256 & 1,148 & 90\,\% & 16.0~ms & 1,141 & 89\,\% & 7.2~ms \\
+    24 & 384 & 1,595 & 83\,\% & 28.5~ms & 1,516 & 79\,\% & 27.2~ms \\
+    30 & 480 & --    & --     & --      & 1,764 & 74\,\% & 37.9~ms \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.75\linewidth]{scaling-throughput}
+  \caption{Throughput of the workers alone on a backlog of 120,000 jobs, and the
+    ideal of $80N$ deliveries per second}
+  \label{fig:skaliranje}
+\end{figure}
+
+Table~\ref{tab:skaliranje} and Figure~\ref{fig:skaliranje} show almost linear
+growth up to eight workers and a growing loss after that. Thirty workers
+delivered 1,764 deliveries per second, 74\,\% of the ideal, and throughput was
+still rising. The highest point was therefore not reached. The Universal Scalability
+Law (Equation~\eqref{eq:usl}) describes this kind of slowdown, but its parameters were
+not estimated here.
+
+The loss does not come from the machine the workers share, because the curve
+is nearly the same when they are spread over three. It also does not come from an
+exhausted resource: PostgreSQL used at most 2.3 of its four processors, and
+sessions rarely waited for a lock. What does change is the time of a claim,
+which grows from 3~ms to 38~ms. The most likely explanation is that all claims
+compete for the same part of one index. This is an inference from the
+measurements, which do not isolate the cause.
+
+Two further results, both on the shorter backlog, matter in practice. With the
+same 256 slots, four workers delivered 1,200 deliveries per second and 16
+workers 1,172, so what counts is the total number of slots and not the number
+of processes. With 24 workers, a total of 48 connections to the database gave 6\,\%
+more throughput than 192. Connections beyond those needed for claims and
+results do harm.

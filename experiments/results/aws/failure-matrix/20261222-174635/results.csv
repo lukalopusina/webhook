@@ -1,0 +1,6 @@
+stage,case,rep,crashes,recovery_s,stale_results,orders,expected_events,missing_events,outbox_unpublished,duplicate_business,duplicate_broker,expected_deliveries,missing_deliveries,duplicate_records,succeeded,failed,open,attempts,attempts_after_success,attempts_unrecorded,receipts_after_accepted,duplicate_effects,accepted_failed,accepted_open,succeeded_without_receipt,unknown_receipts,not_delivered
+stage1-sync,none,1,0,,0,1201,2402,0,0,0,0,2402,0,0,2402,0,0,2402,0,0,0,0,0,0,0,0,0
+stage1-sync,none,2,0,,0,1200,2400,0,0,0,0,2400,0,0,2400,0,0,2400,0,0,0,0,0,0,0,0,0
+stage1-sync,none,3,0,,0,1200,2400,0,0,0,0,2400,0,0,2400,0,0,2400,0,0,0,0,0,0,0,0,0
+stage1-sync,api:after-db-commit,1,0,,0,1201,2402,0,0,0,0,2402,0,0,2402,0,0,2402,0,0,0,0,0,0,0,0,0
+stage1-sync,api:after-db-commit,2,5,,0,1159,2315,6,0,0,0,2309,0,0,2306,0,3,2306,0,0,0,0,0,0,0,0,3

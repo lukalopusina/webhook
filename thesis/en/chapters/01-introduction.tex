@@ -1,0 +1,94 @@
+\chapter{Introduction}
+\label{ch:uvod}
+
+% The introduction describes the topic, goal, and structure; no conclusions.
+
+\section{Motivation}
+\label{sec:motivacija}
+
+Modern platforms rarely work alone. An e-commerce platform must tell merchants
+when a customer pays for an order, when a payment fails, or when a shipment
+leaves the warehouse, and merchants use this information in their own systems
+for inventory, accounting, and customer communication. The most common way to
+send such notifications is the webhook: when an event occurs, the platform
+sends an HTTP request to an address the merchant has registered in advance.
+
+Sending one HTTP request is simple. Sending more than a thousand of them every
+second, to systems the platform does not control, without losing any, is a
+distributed systems problem \cite{kleppmann2017ddia}. A process can stop
+between two steps, the network can lose a response, and the receiver can be
+slow, unavailable, or return errors. When a request times out, the platform
+cannot know whether the merchant processed the notification. If it retries,
+the merchant may receive the same notification twice; if it does not, the
+notification may be lost.
+
+Both outcomes harm the merchant: a lost notification of a successful
+payment means an order that is not fulfilled, and a duplicated one can lead to
+goods being shipped twice. In addition, all merchants are served by the same
+system, so one slow merchant must not delay the notifications of everyone
+else. A system for this task therefore has to be fast and correct at the same
+time: high throughput is of little use if events are lost when a process
+crashes, and reliability is of little use if notifications arrive an hour
+late because the queue cannot be drained.
+
+\section{Goal and Scope}
+\label{sec:cilj}
+
+The goal of this thesis is to design and implement a webhook delivery system
+in Go that sustains a high rate of deliveries without giving up reliability,
+and to measure how many deliveries per second it sustains, at what latency,
+and what limits it. The system uses PostgreSQL as its database and durable job
+queue and NATS JetStream as its message broker.
+
+The scope is limited as follows:
+
+\begin{itemize}
+  \item The system is \emph{production-oriented}: it applies the techniques
+    production requires, such as durable queues, retries, tenant isolation,
+    signed requests, and monitoring, and it is tested under load and injected
+    failures. It has not carried real traffic, and it is not presented as
+    proven production software.
+  \item The database and the message broker each run as a single node. Their
+    replication and high availability are not the subject of the thesis.
+  \item The business domain is kept to a minimum: merchants, orders, and the
+    changes of an order's state. It serves as a source of events.
+  \item The thesis describes the final design of the system and measures it as
+    a whole. It does not compare the development stages that led to it;
+    where a design decision is best explained by what happens without it, one
+    such comparison is quoted.
+\end{itemize}
+
+\section{Contribution}
+\label{sec:doprinos}
+
+The contribution of the thesis is practical:
+
+\begin{enumerate}
+  \item A complete design and implementation of a webhook delivery system that
+    combines a transactional outbox, an inbox, durable delivery jobs with
+    leases, retries, and tenant isolation, with the reasons for each decision.
+  \item Measurements of the whole pipeline on dedicated machines in the AWS cloud: the
+    highest sustained rate by number of workers, the delivery latency at each
+    rate, the component that limits it, and the effect of enlarging it.
+  \item A check that the same system stays correct and fair: tests with
+    crashes of every service, with an outage of the receivers, and with
+    merchants that overload the system.
+\end{enumerate}
+
+The code, the infrastructure definition, the experiment scripts, and the raw
+results are kept together in the repository of the thesis,
+\url{https://github.com/lukalopusina/webhook}.
+
+\section{Structure of the Thesis}
+\label{sec:struktura}
+
+Chapter~\ref{ch:problem} describes webhooks and the business use case, sets the
+requirements and guarantees of the system, and states the three questions the
+measurements answer. Chapter~\ref{ch:tehnologije} covers the concepts and
+technologies the solution is built on. Chapter~\ref{ch:resenje} presents the
+solution in two parts: the design and implementation of the system
+(Sections~\ref{sec:arhitektura} to~\ref{sec:implementacija}) and its
+evaluation (Sections~\ref{sec:metodologija} to~\ref{sec:diskusija}).
+Chapter~\ref{ch:zakljucak} answers the questions and lists limitations and
+future work. The appendices explain how to run the system and where the raw
+results are.

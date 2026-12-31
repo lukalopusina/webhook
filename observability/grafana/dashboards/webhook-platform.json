@@ -1,0 +1,1280 @@
+{
+  "uid": "webhook-platform",
+  "title": "Webhook Platform",
+  "tags": [
+    "webhook-platform"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "type": "row",
+      "title": "API responsiveness (RQ1)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "panels": [],
+      "id": 1
+    },
+    {
+      "type": "timeseries",
+      "title": "Write request latency (POST)",
+      "description": "p50/p95/p99 of commerce API POST requests. In sync mode this includes webhook delivery.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "p50",
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(http_server_request_duration_seconds_bucket{service_name=\"commerce-api\",http_request_method=\"POST\"}[$__rate_interval])))"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "p95",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_seconds_bucket{service_name=\"commerce-api\",http_request_method=\"POST\"}[$__rate_interval])))"
+        },
+        {
+          "refId": "C",
+          "legendFormat": "p99",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_seconds_bucket{service_name=\"commerce-api\",http_request_method=\"POST\"}[$__rate_interval])))"
+        }
+      ],
+      "id": 2
+    },
+    {
+      "type": "timeseries",
+      "title": "Request rate by route and status",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{http_request_method}} {{http_route}} {{http_response_status_code}}",
+          "expr": "sum by (http_request_method, http_route, http_response_status_code) (rate(http_server_request_duration_seconds_count{service_name=\"commerce-api\"}[$__rate_interval]))"
+        }
+      ],
+      "id": 3
+    },
+    {
+      "type": "row",
+      "title": "Load generator (k6)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 9
+      },
+      "panels": [],
+      "id": 21
+    },
+    {
+      "type": "timeseries",
+      "title": "Client-side latency p95 (k6)",
+      "description": "Latency as seen by the load generator, per request type and stage. Histogram buckets are coarse (5, 10, 25, 50 ms ...); exact percentiles are in the k6 summary in load/results/.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{stage}} {{name}}",
+          "expr": "histogram_quantile(0.95, sum by (le, stage, name) (rate(k6_http_req_duration_milliseconds_bucket{name=~\"create order|pay order\"}[$__rate_interval])))"
+        }
+      ],
+      "id": 22
+    },
+    {
+      "type": "timeseries",
+      "title": "Offered load and failures (k6)",
+      "description": "Order flows started per second, and what went wrong: failed requests, flows k6 could not start (dropped: the API was too slow for the arrival rate), and committed orders whose event did not reach the pipeline.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{stage}} flows/s",
+          "expr": "sum by (stage) (rate(k6_iterations_total[$__rate_interval]))"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "{{stage}} failed requests/s",
+          "expr": "sum by (stage) (rate(k6_http_req_failed_total{condition=\"nonzero\"}[$__rate_interval]))"
+        },
+        {
+          "refId": "C",
+          "legendFormat": "{{stage}} dropped flows/s",
+          "expr": "sum by (stage) (rate(k6_dropped_iterations_total[$__rate_interval]))"
+        },
+        {
+          "refId": "D",
+          "legendFormat": "{{stage}} hand-off failed/s",
+          "expr": "sum by (stage) (rate(k6_webhook_handoff_failed_total[$__rate_interval]))"
+        }
+      ],
+      "id": 23
+    },
+    {
+      "type": "timeseries",
+      "title": "Virtual users (k6)",
+      "description": "Concurrent requests in flight. At a constant arrival rate, rising VUs mean each flow takes longer: the API is slowing down.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{stage}}",
+          "expr": "sum by (stage) (k6_vus)"
+        }
+      ],
+      "id": 24
+    },
+    {
+      "type": "row",
+      "title": "Webhook delivery",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 18
+      },
+      "panels": [],
+      "id": 4
+    },
+    {
+      "type": "timeseries",
+      "title": "Delivery attempts by outcome",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 19
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "custom": {
+            "stacking": {
+              "mode": "normal"
+            },
+            "fillOpacity": 30
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{outcome}}",
+          "expr": "sum by (outcome) (rate(webhook_delivery_attempts_total[$__rate_interval]))"
+        }
+      ],
+      "id": 5
+    },
+    {
+      "type": "timeseries",
+      "title": "Attempt duration p95 by outcome",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 19
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{outcome}}",
+          "expr": "histogram_quantile(0.95, sum by (le, outcome) (rate(webhook_delivery_attempt_duration_seconds_bucket[$__rate_interval])))"
+        }
+      ],
+      "id": 6
+    },
+    {
+      "type": "timeseries",
+      "title": "Time the API request spends in the pipeline (p95)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 19
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{mode}}",
+          "expr": "histogram_quantile(0.95, sum by (le, mode) (rate(webhook_publish_duration_seconds_bucket[$__rate_interval])))"
+        }
+      ],
+      "id": 7
+    },
+    {
+      "type": "row",
+      "title": "Asynchronous pipeline (broker and dispatcher)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 27
+      },
+      "panels": [],
+      "id": 8
+    },
+    {
+      "type": "timeseries",
+      "title": "End-to-end delivery lag by mode",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 28
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "p50 {{mode}}",
+          "expr": "histogram_quantile(0.50, sum by (le, mode) (rate(webhook_event_delivery_lag_seconds_bucket[$__rate_interval])))"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "p95 {{mode}}",
+          "expr": "histogram_quantile(0.95, sum by (le, mode) (rate(webhook_event_delivery_lag_seconds_bucket[$__rate_interval])))"
+        }
+      ],
+      "description": "Time from the business event to the end of each delivery attempt. Comparable across all pipeline modes.",
+      "id": 9
+    },
+    {
+      "type": "timeseries",
+      "title": "Broker backlog (consumer webhook-dispatcher)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 28
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{state}}",
+          "expr": "max by (state) (webhook_broker_consumer_messages)"
+        }
+      ],
+      "description": "pending: in the stream, not yet handed to a dispatcher. ack_pending: handed out, not yet acknowledged.",
+      "id": 10
+    },
+    {
+      "type": "timeseries",
+      "title": "Dispatcher results, redeliveries, lost publishes",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 28
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "custom": {
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{result}}",
+          "expr": "sum by (result) (rate(webhook_dispatcher_messages_total[$__rate_interval]))"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "redelivered",
+          "expr": "sum(rate(webhook_dispatcher_redeliveries_total[$__rate_interval]))"
+        },
+        {
+          "refId": "C",
+          "legendFormat": "publish errors {{mode}}",
+          "expr": "sum by (mode) (rate(webhook_publish_errors_total[$__rate_interval]))"
+        }
+      ],
+      "id": 11
+    },
+    {
+      "type": "row",
+      "title": "Outbox (stage 3+)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 36
+      },
+      "panels": [],
+      "id": 25
+    },
+    {
+      "type": "timeseries",
+      "title": "Outbox backlog",
+      "description": "Events committed but not yet published, and the age of the oldest. Grows while NATS or the relay is down, then drains.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 37
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "pending",
+          "expr": "max(webhook_outbox_pending)"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "oldest age (s)",
+          "expr": "max(webhook_outbox_oldest_age_seconds)"
+        }
+      ],
+      "id": 26
+    },
+    {
+      "type": "timeseries",
+      "title": "Publication delay (commit to broker ack)",
+      "description": "Time an event waits in the outbox: polling interval, batch size, and NOTIFY decide it. This is the latency the outbox adds.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 37
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "p50",
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(webhook_outbox_publish_delay_seconds_bucket[$__rate_interval])))"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "p95",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(webhook_outbox_publish_delay_seconds_bucket[$__rate_interval])))"
+        },
+        {
+          "refId": "C",
+          "legendFormat": "p99",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(webhook_outbox_publish_delay_seconds_bucket[$__rate_interval])))"
+        }
+      ],
+      "id": 27
+    },
+    {
+      "type": "timeseries",
+      "title": "Relay throughput and errors",
+      "description": "Events published per second, publish failures (retried later), republished events the broker discarded as duplicates, and the average batch size.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 37
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "published/s",
+          "expr": "sum(rate(webhook_outbox_published_total[$__rate_interval]))"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "errors/s",
+          "expr": "sum(rate(webhook_outbox_publish_errors_total[$__rate_interval]))"
+        },
+        {
+          "refId": "D",
+          "legendFormat": "duplicates/s",
+          "expr": "sum(rate(webhook_outbox_duplicates_total[$__rate_interval]))"
+        },
+        {
+          "refId": "C",
+          "legendFormat": "avg batch size",
+          "expr": "sum(rate(webhook_outbox_batch_size_sum[$__rate_interval])) / sum(rate(webhook_outbox_batch_size_count[$__rate_interval]))"
+        }
+      ],
+      "id": 28
+    },
+    {
+      "type": "row",
+      "title": "Inbox (stage 4+)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 45
+      },
+      "panels": [],
+      "id": 29
+    },
+    {
+      "type": "timeseries",
+      "title": "Inbox: new vs duplicate messages",
+      "description": "Messages the dispatcher checked against the inbox. Duplicates come from broker redelivery (crash before ack, ack timeout) or republishing after the JetStream duplicate window.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 46
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{result}}/s",
+          "expr": "sum by (result) (rate(webhook_inbox_messages_total[$__rate_interval]))"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "broker redeliveries/s",
+          "expr": "sum(rate(webhook_dispatcher_redeliveries_total[$__rate_interval]))"
+        }
+      ],
+      "id": 30
+    },
+    {
+      "type": "timeseries",
+      "title": "Duplicate webhooks seen by receivers",
+      "description": "Webhook IDs the merchant simulator accepted more than once. The inbox should keep this at zero except for crashes during the HTTP call itself.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 46
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "duplicates/s",
+          "expr": "sum(rate(simulator_webhooks_received_total{duplicate=\"true\"}[$__rate_interval]))"
+        }
+      ],
+      "id": 31
+    },
+    {
+      "type": "timeseries",
+      "title": "Inbox storage",
+      "description": "Inbox rows (planner estimate) and table size with indexes; bounded by INBOX_RETENTION. Feeds the RQ2 storage-growth result.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 46
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "rows",
+          "expr": "max(webhook_inbox_rows)"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "purged/min",
+          "expr": "sum(rate(webhook_inbox_purged_total[$__rate_interval])) * 60"
+        },
+        {
+          "refId": "C",
+          "legendFormat": "size (MiB)",
+          "expr": "max(webhook_inbox_size_bytes) / 1048576"
+        }
+      ],
+      "id": 32
+    },
+    {
+      "type": "row",
+      "title": "Delivery jobs (stage 5+)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 54
+      },
+      "panels": [],
+      "id": 33
+    },
+    {
+      "type": "timeseries",
+      "title": "Job queue",
+      "description": "Open delivery jobs: due (waiting for a worker), scheduled (waiting for their retry time), leased (being attempted). Every worker reports the same table, hence max.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 0,
+        "y": 55
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{state}}",
+          "expr": "max by (state) (webhook_delivery_queue)"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "oldest due (s)",
+          "expr": "max(webhook_delivery_queue_oldest_due_seconds)"
+        }
+      ],
+      "id": 34
+    },
+    {
+      "type": "timeseries",
+      "title": "Attempt results",
+      "description": "Job state after each attempt: succeeded, retrying (with the failure kind), or failed (terminal, with the reason).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 6,
+        "y": 55
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{status}} {{reason}}",
+          "expr": "sum by (status, reason) (rate(webhook_delivery_transitions_total[$__rate_interval]))"
+        }
+      ],
+      "id": 35
+    },
+    {
+      "type": "timeseries",
+      "title": "Retry amplification and completion time",
+      "description": "Attempts per finished delivery (left) and time from the business event to the final state (p95, right axis). Compare across RETRY_STRATEGY.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 12,
+        "y": 55
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "completion p95 (s)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "attempts/delivery (avg) {{strategy}}",
+          "expr": "sum by (strategy) (rate(webhook_delivery_attempts_per_delivery_sum[$__rate_interval])) / sum by (strategy) (rate(webhook_delivery_attempts_per_delivery_count[$__rate_interval]))"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "completion p95 (s)",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(webhook_delivery_completion_seconds_bucket[$__rate_interval])))"
+        }
+      ],
+      "id": 36
+    },
+    {
+      "type": "timeseries",
+      "title": "Worker reliability",
+      "description": "Claims of jobs whose lease expired (a worker died or was too slow) and attempt results discarded because the lease was lost.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 55
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "recovered claims/s",
+          "expr": "sum(rate(webhook_worker_claimed_total{recovered=\"true\"}[$__rate_interval]))"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "stale results/s",
+          "expr": "sum(rate(webhook_worker_stale_results_total[$__rate_interval]))"
+        },
+        {
+          "refId": "C",
+          "legendFormat": "in flight",
+          "expr": "sum(webhook_worker_in_flight)"
+        }
+      ],
+      "id": 37
+    },
+    {
+      "type": "row",
+      "title": "Scaling and isolation (stage 6)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 63
+      },
+      "id": 38,
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "title": "Successful deliveries per merchant",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 0,
+        "y": 64
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "worker replicas"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{merchant_id}}",
+          "expr": "sum by (merchant_id) (rate(webhook_delivery_transitions_total{status=\"succeeded\",merchant_id!=\"\"}[$__rate_interval]))"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "total",
+          "expr": "sum(rate(webhook_delivery_transitions_total{status=\"succeeded\"}[$__rate_interval]))"
+        },
+        {
+          "refId": "C",
+          "legendFormat": "worker replicas",
+          "expr": "count(count by (service_instance_id) (webhook_worker_in_flight))"
+        }
+      ],
+      "id": 39,
+      "description": "Deliveries reaching succeeded per second, per merchant (needs METRICS_PER_MERCHANT=true), and the worker replica count."
+    },
+    {
+      "type": "timeseries",
+      "title": "Completion time p95 per merchant",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 6,
+        "y": 64
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{merchant_id}}",
+          "expr": "histogram_quantile(0.95, sum by (le, merchant_id) (rate(webhook_delivery_completion_seconds_bucket{status=\"succeeded\",merchant_id!=\"\"}[$__rate_interval])))"
+        }
+      ],
+      "id": 40,
+      "description": "Business event to final state for deliveries that succeeded. A noisy neighbour shows up as the healthy merchants' line rising."
+    },
+    {
+      "type": "timeseries",
+      "title": "Claim cost and worker occupancy",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 12,
+        "y": 64
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "jobs in flight"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "claim p95 {{isolation}}",
+          "expr": "histogram_quantile(0.95, sum by (le, isolation) (rate(webhook_worker_claim_duration_seconds_bucket[$__rate_interval])))"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "claim p50 {{isolation}}",
+          "expr": "histogram_quantile(0.5, sum by (le, isolation) (rate(webhook_worker_claim_duration_seconds_bucket[$__rate_interval])))"
+        },
+        {
+          "refId": "C",
+          "legendFormat": "jobs in flight",
+          "expr": "sum(webhook_worker_in_flight)"
+        }
+      ],
+      "id": 41,
+      "description": "Claim transaction duration by isolation mode (the per-merchant claim serialises on an advisory lock), and jobs in flight across workers (right axis)."
+    },
+    {
+      "type": "timeseries",
+      "title": "PostgreSQL load",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 64
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "active: {{wait}}",
+          "expr": "sum by (wait) (postgresql_active_sessions)"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "backends",
+          "expr": "sum(postgresql_backends)"
+        },
+        {
+          "refId": "C",
+          "legendFormat": "commits/s",
+          "expr": "sum(rate(postgresql_commits_total[$__rate_interval]))"
+        },
+        {
+          "refId": "D",
+          "legendFormat": "dead rows (deliveries)",
+          "expr": "sum(postgresql_rows{state=\"dead\",postgresql_table_name=\"webhooks.deliveries\"})"
+        }
+      ],
+      "id": 42,
+      "description": "Active sessions by wait type (CPU = running), backends, commits/s and dead rows in the deliveries table. Lock waits growing with replicas mean the claim is the bottleneck."
+    },
+    {
+      "type": "row",
+      "title": "Merchant simulator (receiver side)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 72
+      },
+      "panels": [],
+      "id": 12
+    },
+    {
+      "type": "timeseries",
+      "title": "Webhooks received by profile and status",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 16,
+        "x": 0,
+        "y": 73
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{profile}} {{status}}",
+          "expr": "sum by (profile, status) (rate(simulator_webhooks_received_total[$__rate_interval]))"
+        }
+      ],
+      "id": 13
+    },
+    {
+      "type": "stat",
+      "title": "Duplicates received (time range)",
+      "description": "Accepted webhooks whose webhook-id was already accepted by that receiver.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 73
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "duplicates",
+          "expr": "sum(increase(simulator_webhooks_received_total{duplicate=\"true\"}[$__range])) or vector(0)"
+        }
+      ],
+      "id": 14
+    },
+    {
+      "type": "row",
+      "title": "Resources",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 81
+      },
+      "panels": [],
+      "id": 15
+    },
+    {
+      "type": "timeseries",
+      "title": "Database pools",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 82
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{service_name}} in use",
+          "expr": "sum by (service_name) (db_sql_connection_open{status=\"inuse\"})"
+        },
+        {
+          "refId": "B",
+          "legendFormat": "{{service_name}} open",
+          "expr": "sum by (service_name) (db_sql_connection_open)"
+        },
+        {
+          "refId": "C",
+          "legendFormat": "{{service_name}} waits/s",
+          "expr": "sum by (service_name) (rate(db_sql_connection_wait_total[$__rate_interval]))"
+        }
+      ],
+      "id": 16
+    },
+    {
+      "type": "timeseries",
+      "title": "Container CPU (cores)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 82
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{service_name}}",
+          "expr": "sum by (service_name) (rate(container_cpu_usage_nanoseconds_total{service_name!=\"\"}[$__rate_interval])) / 1e9"
+        }
+      ],
+      "id": 17,
+      "description": "CPU used per Compose service, from Docker stats collected by the OpenTelemetry Collector."
+    },
+    {
+      "type": "timeseries",
+      "title": "Container memory",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 82
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "{{service_name}}",
+          "expr": "sum by (service_name) (container_memory_usage_total_bytes{service_name!=\"\"})"
+        }
+      ],
+      "id": 18,
+      "description": "Memory used per Compose service (Docker stats)."
+    },
+    {
+      "type": "row",
+      "title": "Logs (VictoriaLogs)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 90
+      },
+      "panels": [],
+      "id": 19
+    },
+    {
+      "type": "logs",
+      "title": "Warnings and errors",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "victorialogs"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 91
+      },
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "instant",
+          "expr": "severity_text:in(warn, error) | sort by (_time) desc | limit 200"
+        }
+      ],
+      "id": 20,
+      "description": "Warn and error log lines of all services. Lines with a trace_id link to the trace in VictoriaTraces."
+    }
+  ]
+}

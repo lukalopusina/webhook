@@ -1,0 +1,92 @@
+\section{Od promene porudžbine do posrednika: izlazni red}
+\label{sec:outbox}
+
+\subsection{Upis događaja}
+\label{sec:outbox-upis}
+
+Kada bi API sam objavljivao događaje posle potvrde transakcije, svaki pad između
+potvrde i objavljivanja izgubio bi događaj bez traga. To je izmereno na ranijoj
+varijanti istog sistema bez izlaznog reda: pri 40 događaja u sekundi zbog
+prekida rada posrednika od 30 sekundi izgubljeno je u medijani 1.260 događaja po
+pokretanju. Sa izlaznim redom pri istom prekidu nije izgubljen nijedan.
+
+API zato otvara transakciju, menja porudžbinu i povećava njenu verziju, upisuje
+događaj u \texttt{commerce.outbox} i potvrđuje transakciju. Zapis izlaznog reda
+sadrži redni broj, identifikator događaja, subjekat za posrednika, sadržaj tačno
+onakav kakav će biti objavljen, zaglavlja sa kontekstom traga i vreme
+objavljivanja, koje je prazno dok se događaj ne objavi. Parcijalni indeks nad
+rednim brojem, ograničen na neobjavljene zapise, održava upit prenosioca brzim
+bez obzira na to koliko je objavljenih zapisa još u tabeli.
+
+\subsection{Prenosilac}
+\label{sec:prenosilac}
+
+Prenosilac ponavlja jedan krug, prikazan na listingu~\ref{lst:prenosilac}.
+Preuzima do 100 najstarijih neobjavljenih zapisa uz \texttt{FOR UPDATE SKIP
+LOCKED}, pa bi više prenosilaca moglo da radi, a da isti zapis ne objave dva
+puta. Sve poruke paketa šalje odjednom i zajedno čeka potvrde posrednika. Kao
+objavljeni označavaju se samo zapisi koje je posrednik potvrdio.
+
+\begin{lstlisting}[language=Go,float=htbp,texcl=true,caption={Jedan krug prenosioca (skraćeno)},label={lst:prenosilac}]
+tx, err := r.DB.BeginTxx(ctx, nil)
+defer tx.Rollback()
+
+recs, err := outbox.Claim(ctx, tx, r.BatchSize) // FOR UPDATE SKIP LOCKED
+acked, dups := r.publish(ctx, recs) // Nats-Msg-Id = ID događaja
+outbox.MarkPublished(ctx, tx, acked) // SET published\_at = now()
+tx.Commit()
+\end{lstlisting}
+
+Redosled koraka je bitan. Ako prenosilac padne posle objavljivanja, a pre
+potvrde transakcije, zapisi ostaju neobjavljeni i posle ponovnog pokretanja
+objavljuju se još jednom. Posrednik odbacuje ponovljene poruke ako stignu u
+okviru njegovog prozora od dva minuta, jer svaka nosi identifikator događaja kao
+\texttt{Nats-Msg-Id}. Označavanje pre objavljivanja izbeglo bi ponavljanje, ali
+bi moglo da izgubi događaje.
+
+Posle punog paketa sledeći krug počinje odmah. U suprotnom prenosilac čeka
+100~ms pre nego što ponovo pogleda. Događaj zato u proseku čeka oko 50~ms, što je
+neposredan deo latencije isporuke. Kraći interval smanjuje latenciju, ali povećava broj
+upita:
+izmereno pri 100 događaja u sekundi, medijana kašnjenja objavljivanja bila je
+54~ms pri intervalu od 100~ms i 8~ms pri intervalu od 10~ms. Signal
+\texttt{NOTIFY} baze PostgreSQL, koji može da se uključi, spustio ju je na 2,7~ms
+po cenu približno 0,6~ms latencije API-ja. U merenjima ovog rada zadržana je
+podrazumevana vrednost.
+
+Propusnost jednog prenosioca je najviše $B/T_r$, gde je $B$ veličina paketa, a
+$T_r$ trajanje kruga. Objavljeni zapisi brišu se posle jednog sata, u paketima od
+1.000, kako nijedna naredba ne bi dugo držala zaključavanja.
+
+\section{Od posrednika do poslova isporuke: ulazni red}
+\label{sec:inbox}
+
+Dispečer istovremeno obrađuje do 32 poruke. Ako radi u više instanci, sve koriste
+istog trajnog potrošača (engl.~durable consumer, odeljak~\ref{sec:jetstream}), pa
+svaku poruku dobija samo jedna od njih. Za svaku poruku izvršava se jedna
+transakcija, koja počinje upisom u ulazni red sa listinga~\ref{lst:inbox}.
+
+\begin{lstlisting}[language=SQL,float=htbp,caption={Upis u ulazni red},label={lst:inbox}]
+INSERT INTO webhooks.inbox (consumer, message_id) VALUES ($1, $2)
+ON CONFLICT (consumer, message_id) DO UPDATE
+  SET duplicates = webhooks.inbox.duplicates + 1, last_duplicate_at = now()
+RETURNING duplicates
+\end{lstlisting}
+
+Ako naredba vrati nulu, poruka je nova. Dispečer tada beleži događaj i po jedan
+posao za svaku uključenu krajnju tačku pretplaćenu na njegov tip, potvrđuje
+transakciju i tek posle toga potvrđuje poruku. Ako je broj veći od nule, poruka je
+već obrađena, pa se ništa ne pravi, a poruka se samo potvrđuje. Pad je bezbedan u
+svakom trenutku: pre potvrde transakcije ništa nije sačuvano i posrednik ponovo
+isporučuje poruku, a posle nje se ponovljena poruka prepoznaje.
+
+Odvojene naredbe \texttt{SELECT} i \texttt{INSERT} omogućile bi da dve konkurentne
+transakcije istovremeno utvrde da zapis ne postoji i nastave obradu iste poruke. Kada
+se provera i upis objedine u jednoj naredbi, druga transakcija čeka da se prva završi.
+
+Ulazni red štiti dok njegovi zapisi postoje. Zapisi se čuvaju 24 sata. Prema Litlovom
+zakonu, pri 1.000 događaja u sekundi red bi sadržao oko 86 miliona zapisa. Na manjim
+tabelama izmereno je 239--278 bajtova po zapisu, što daje procenu od 21 do 24~GB. Kod
+instalacije visoke propusnosti rok zadržavanja je zato podešavanje
+koje treba svesno izabrati. Mora biti duži od najkasnijeg očekivanog duplikata, a
+mnogo duži rok od toga ne donosi ništa.

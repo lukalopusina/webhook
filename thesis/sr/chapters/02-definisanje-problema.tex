@@ -1,0 +1,257 @@
+\chapter{Definisanje problema koji se rešava}
+\label{ch:problem}
+
+U ovom poglavlju opisani su webhook mehanizam i njegova primena u elektronskoj
+trgovini. Definisani su zahtevi, garancije sistema i pitanja na koja evaluacija
+odgovara, a zatim su prikazana srodna rešenja.
+
+\section{Webhook obaveštenja kao mehanizam integracije}
+\label{sec:webhooks}
+
+Webhook je HTTP zahtev, najčešće \texttt{POST}, koji platforma šalje na adresu
+koju je klijent unapred registrovao, u trenutku kada se događaj desi. Telo
+opisuje događaj, obično u formatu JSON, a klijent prijem potvrđuje statusnim
+kodom iz grupe 2xx \cite{rfc9110}. Alternativa je \term{polling}, u kojem
+klijent u pravilnim razmacima šalje zahtev i pita da li se nešto promenilo.
+Takvo proveravanje je jednostavno, ali većina zahteva ne donosi ništa novo, a promena se primećuje
+tek pri sledećem upitu. Kada se koristi webhook, platforma inicira komunikaciju čim
+nastane događaj.
+
+Time odgovornost za isporuku prelazi na platformu. Adresa na koju platforma
+šalje zahteve naziva se \term{endpoint}. Ona može biti spora ili privremeno
+nedostupna, može ograničavati broj zahteva ili vraćati greške, a zahtev koji
+istekne ostavlja platformu bez odgovora na pitanje da li je obrađen. To je
+\term{partialfailure}, tipičan otkaz distribuiranih sistema
+\cite{kleppmann2017ddia}. Uobičajeno je da se zahtevi potpisuju, a neuspeli pokušaji
+ponavljaju u sve dužim razmacima. Identifikator isporuke ostaje isti pri svakom
+pokušaju kako bi primalac mogao da prepozna duplikate.
+Specifikacija Standard Webhooks \cite{standardwebhooks} opisuje ove prakse na
+jedinstven način i ovaj rad je sledi.
+
+\section{Poslovni slučaj}
+\label{sec:poslovni-slucaj}
+
+Sistem je izgrađen oko pojednostavljene platforme za elektronsku trgovinu na
+kojoj posluje mnogo trgovaca. Svaki trgovac je jedan \term{tenant}: ima svoje
+porudžbine, krajnje tačke i istoriju isporuka, i nijedan trgovac ne sme da vidi
+podatke drugog. Jedini poslovni entitet je porudžbina. Svaka dozvoljena promena
+njenog stanja, kao što su kreiranje, plaćanje, slanje ili povraćaj novca,
+proizvodi tačno jedan događaj. Postoji sedam tipova događaja:
+\texttt{order.created}, \texttt{order.cancelled}, \texttt{payment.completed},
+\texttt{payment.failed}, \texttt{payment.refunded},
+\texttt{shipment.dispatched} i \texttt{shipment.delivered}.
+
+Događaji su nepromenljivi. Primer je dat na listingu~\ref{lst:dogadjaj}. Polje
+\texttt{id} je jedinstveno i može da se sortira po vremenu nastanka,
+\texttt{sequence} je redni broj promene porudžbine i raste sa svakom promenom,
+a \texttt{data} sadrži celo stanje porudžbine posle promene, a ne samo razliku.
+
+\begin{lstlisting}[language=json,float=htbp,caption={Primer događaja \texttt{payment.completed}},label={lst:dogadjaj}]
+{
+  "id": "evt_01jfz3k6x8q9w2m4n5p7r8s9t0",
+  "type": "payment.completed",
+  "merchant_id": "mer_01jfz3h2a4b6c8d0e2f4g6h8j0",
+  "occurred_at": "2026-12-21T10:30:00Z",
+  "sequence": 2,
+  "data": {
+    "order_id": "ord_01jfz3j5k7m9n1p3q5r7s9t1v3",
+    "status": "paid",
+    "amount_cents": 14999,
+    "currency": "EUR"
+  }
+}
+\end{lstlisting}
+
+Trgovac registruje jednu ili više krajnjih tačaka i svaku pretplaćuje na tipove
+događaja. Kada se događaj raspoređuje, platforma pravi po jednu
+\emph{isporuku} za svaku uključenu krajnju tačku tog trgovca koja je
+pretplaćena na njegov tip. Tri pojma se u celom radu razlikuju. \emph{Događaj}
+predstavlja promenu stanja porudžbine. \emph{Isporuka} predstavlja obavezu da se
+događaj dostavi jednoj krajnjoj tački. \emph{Pokušaj} je pojedinačan HTTP zahtev u
+okviru isporuke.
+Jedan događaj može imati više isporuka, a jedna isporuka više pokušaja.
+
+\section{Zahtevi}
+\label{sec:zahtevi}
+
+Funkcionalni zahtevi navedeni su u tabeli~\ref{tab:funkcionalni}, a
+nefunkcionalni u tabeli~\ref{tab:nefunkcionalni}, sa mestom na kome se svaki
+obrađuje.
+
+\begin{table}[ht]
+  \centering
+  \caption{Funkcionalni zahtevi}
+  \label{tab:funkcionalni}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+    \toprule
+    Oznaka & Zahtev & Odeljak \\
+    \midrule
+    FZ1 & Registracija trgovaca, njihovih krajnjih tačaka i pretplata na tipove događaja. & \ref{sec:arhitektura} \\
+    FZ2 & Promena porudžbine i njen događaj čuvaju se atomično: ili oboje, ili nijedno. & \ref{sec:outbox} \\
+    FZ3 & Po jedna isporuka za svaku uključenu krajnju tačku pretplaćenu na tip događaja. & \ref{sec:inbox} \\
+    FZ4 & Isporuka se izvršava van API zahteva koji je proizveo događaj. & \ref{sec:arhitektura} \\
+    FZ5 & Ponovljena poruka ne pravi nove isporuke i ne ponavlja završene. & \ref{sec:inbox} \\
+    FZ6 & Privremene greške se ponavljaju prema podesivoj strategiji, uz ograničen broj pokušaja. & \ref{sec:ponavljanje} \\
+    FZ7 & Svaki završen pokušaj se beleži, a trgovac može da ponovi neuspelu isporuku. & \ref{sec:poslovi}, \ref{sec:ponavljanje} \\
+    FZ8 & Svaki zahtev je potpisan, a svaki trgovac pristupa samo svojim podacima. & \ref{sec:bezbednost} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Pokušaj je uspešan samo ako krajnja tačka u okviru vremenskog ograničenja vrati
+kod iz grupe 2xx. Istekli zahtevi, mrežne greške, odgovori 5xx i kodovi 408, 425
+i 429 smatraju se privremenim greškama. Svi ostali odgovori, uključujući preusmerenja
+(3xx), označavaju trajnu grešku, pa se isporuka završava neuspešno bez novih pokušaja.
+
+Potrebna propusnost zavisi od veličine platforme. Stoga se u radu meri najveća održiva
+propusnost za zadatu hardversku konfiguraciju i ispituje kako se ona može povećati.
+
+\begin{table}[H]
+  \centering
+  \caption{Nefunkcionalni zahtevi i mesto njihove provere}
+  \label{tab:nefunkcionalni}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+    \toprule
+    Oznaka & Zahtev & Provera \\
+    \midrule
+    NZ1 & Propusnost: kapacitet raste dodavanjem radnika, a granica i njen uzrok su poznati. & \ref{sec:propusnost}, \ref{sec:skaliranje-rezultati} \\
+    NZ2 & Latencija: API ne čeka krajnje tačke trgovaca, a isporuke ostaju brze dok je sistem ispod svoje granice. & \ref{sec:propusnost} \\
+    NZ3 & Pouzdanost: nijedan potvrđen događaj se ne gubi pri padu ili ponovnom pokretanju komponente, dok baza čuva potvrđene podatke, a poruke ostaju u granicama posrednika. & \ref{sec:otkazi} \\
+    NZ4 & Oporavak: posle otkaza krajnje tačke zaostatak se isporučuje u ograničenom vremenu, bez njenog preplavljivanja. & \ref{sec:otkazi-odredista} \\
+    NZ5 & Izolacija: trgovac koji je spor, nedostupan ili ima mnogo događaja ne zaustavlja isporuke ostalih. & \ref{sec:izolacija-rezultati} \\
+    NZ6 & Obzervabilnost: stanje svake isporuke i zaostatak svakog reda su vidljivi. & \ref{sec:obzervabilnost} \\
+    NZ7 & Bezbednost: primalac može da proveri zahtev, a platforma ne može da se iskoristi za pristup internim adresama. & \ref{sec:bezbednost} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Garancije i njihove granice}
+\label{sec:garancije}
+
+\subsection{Isporuka najmanje jednom}
+\label{sec:semantika}
+
+Garancija sistema je \term{atleastonce}. Kada API potvrdi promenu
+porudžbine, svaka krajnja tačka pretplaćena u trenutku raspoređivanja događaja
+dobija isporuku koja se završava ili zabeleženim uspehom ili konačnim neuspehom
+vidljivim trgovcu. Ni događaj ni isporuka ne smeju da nestanu bez traga, čak ni
+kada komponenta padne usred obrade.
+
+Jača garancija, \term{exactlyonce}, nije moguća prema sistemu koji platforma ne
+kontroliše. Ako krajnja tačka obradi zahtev, a odgovor se izgubi, platforma
+može ili da odustane i rizikuje gubitak ili da ponovi zahtev i rizikuje
+duplikat. Ona ponavlja, jer u ovom domenu izgubljeno obaveštenje o plaćanju
+košta više od duplikata koji može da se prepozna. Prepoznavanje je zadatak
+primaoca: svaki pokušaj iste isporuke nosi isti \texttt{webhook-id}, a primalac
+treba da čuva obrađene identifikatore i da ponovljeni potvrdi bez ponovne
+primene. Svojstvo takve obrade naziva se \term{idempotency}
+\cite{helland2012idempotence}. Veliki pružaoci usluga, kao što je Stripe, daju
+svojim korisnicima isti savet \cite{stripewebhooks}.
+
+Duplikati mogu da nastanu na više mesta i sprečavaju ih različiti mehanizmi.
+Tabela~\ref{tab:duplikati} navodi vrste koje rad razlikuje, a testovi broje. Izlazni
+red (engl.~outbox) je tabela u kojoj događaji čekaju objavljivanje, a ulazni red
+(engl.~inbox) tabela u kojoj se pamte već primljeni događaji. Oba su detaljno opisana u
+odeljku~\ref{sec:obrasci}.
+
+\begin{table}[H]
+  \centering
+  \caption{Vrste duplikata i šta ih sprečava}
+  \label{tab:duplikati}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
+    \toprule
+    Vrsta & Definicija & Sprečava ga \\
+    \midrule
+    Duplirana poruka & Isti događaj ponovo stiže do dispečera. & Prozor deduplikacije
+      posrednika i ulazni red \\
+    Duplirana isporuka & Dva zapisa isporuke za jedan događaj i krajnju tačku. &
+      Ograničenje jedinstvenosti \\
+    Suvišan pokušaj & Ponovo se šalje isporuka čiji je uspeh već zabeležen. & Ulazni red,
+      zakupi i uslov pri upisu ishoda \\
+    Dupliran prijem & Trgovac dva puta prima istu isporuku. & Pošiljalac ne može
+      da ga spreči \\
+    Dupliran poslovni efekat & Trgovac dva puta izvršava operaciju. & Idempotentan
+      primalac \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Redosled}
+\label{sec:redosled}
+
+Sistem ne garantuje da događaji stižu redosledom kojim su nastali, jer ponovni
+pokušaji i paralelni radnici mogu da ga promene. Garancija redosleda tražila bi
+da se događaji jedne porudžbine ili krajnje tačke šalju jedan po jedan, pa bi
+jedan neuspešan događaj zadržao sve iza sebe. To bi štetilo i propusnosti i
+izolaciji. Umesto toga svaki događaj nosi svoj \texttt{sequence} i celo stanje
+porudžbine, pa primalac koji čuva najnovije stanje jednostavno odbacuje događaj
+sa manjim rednim brojem od onoga koji već ima. Primalac koji mora da obradi
+svaki događaj, na primer da proknjiži svako plaćanje, mora da ima sopstveno
+pravilo za događaje koji stignu prerano. Isti izbor napravio je i Stripe
+\cite{stripewebhooks}.
+
+\subsection{Zadržavanje i konačan neuspeh}
+\label{sec:zadrzavanje}
+
+Isporuka najmanje jednom ne znači da svaka isporuka na kraju uspe. Krajnja tačka
+može biti trajno ugašena, pa je broj pokušaja ograničen, a posle poslednjeg
+isporuka prelazi u stanje \texttt{failed}. Ostaje vidljiva sa istorijom svojih
+pokušaja, a trgovac može da je ponovi.
+
+Podaci koji se čuvaju zbog pouzdanosti ne mogu se čuvati zauvek, jer bi tabele
+neograničeno rasle. Objavljeni zapisi izlaznog reda brišu se posle jednog sata,
+zapisi ulaznog reda posle 24 sata, a završene isporuke posle sedam dana.
+Vrednosti se podešavaju, uz jedno pravilo: isporuke moraju da se čuvaju
+najmanje koliko i zapisi ulaznog reda, jer bi inače zakasneli duplikat mogao
+ponovo da napravi isporuku. Radnik odbija da se pokrene ako je pravilo
+prekršeno. Posrednik čuva poruke sedam dana. Garancija da nema gubitka je zato
+uslovna: baza mora da sačuva ono što je potvrdila, a nepotvrđene poruke moraju
+da ostanu u granicama skladišta posrednika.
+
+\section{Pitanja na koja evaluacija odgovara}
+\label{sec:pitanja}
+
+Evaluacija je organizovana oko tri inženjerska pitanja:
+
+\begin{description}
+  \item[P1 (kapacitet).] Koliku propusnost sistem može da održi i kolika je pritom
+    latencija od kreiranja porudžbine do odgovora sistema trgovca?
+  \item[P2 (usko grlo).] Šta ograničava propusnost i kako se to menja kada se
+    dodaju radnici?
+  \item[P3 (ispravnost i pravednost).] Da li sistem ostaje ispravan pri otkazu
+    komponenata i kako na ostale trgovce utiču spor odziv, nedostupnost ili znatno
+    veći obim saobraćaja jednog trgovca?
+\end{description}
+
+Na P1 se odgovara tako što se brzina porudžbina povećava korak po korak dok
+neki red ne počne da raste (odeljak~\ref{sec:propusnost}). Za P2 se radnici mere
+i sami, nad unapred pripremljenim zaostatkom, tako da komponente ispred njih ne
+mogu da ograniče rezultat (odeljak~\ref{sec:skaliranje-rezultati}). Na P3 se
+odgovara zaustavljanjem komponenti pod opterećenjem i poređenjem režima izolacije kada
+jedan trgovac opterećuje sistem (odeljci~\ref{sec:otkazi}
+do~\ref{sec:izolacija-rezultati}).
+
+\section{Povezani radovi}
+\label{sec:povezani-radovi}
+
+Pojedinačne tehnike u ovom radu su poznate. Helland je obrazložio da sistemi bez
+distribuiranih transakcija moraju da razmenjuju poruke koje se isporučuju
+najmanje jednom i da ih obrađuju idempotentno \cite{helland2007life}. Richardson
+\cite{richardson2018microservices} opisuje transakcioni izlazni red i
+idempotentnog potrošača, a Hohpe i Woolf \cite{hohpe2003eip} opšte obrasce za
+razmenu poruka, uključujući kanal za neisporučive poruke (engl.~dead letter channel), kome odgovara stanje
+\texttt{failed}. Brooker \cite{brooker2015backoff} simulacijom poredi
+strategije ponovnih pokušaja, a Bronson i saradnici
+\cite{bronson2021metastable} pokazuju kako ponovni pokušaji mogu da održavaju
+sistem preopterećenim i kada prvobitni uzrok nestane. Shue, Freedman i Shaikh
+\cite{shue2012pisces} pravedno dele kapacitet sistema za skladištenje između
+korisnika, što je ideja i jednog od režima izolacije u ovom radu.
+
+Isporuku webhook obaveštenja nude i gotovi sistemi, među njima Svix otvorenog
+koda \cite{svix}, napisan u jeziku Rust, i Convoy \cite{convoy}, napisan u
+jeziku Go. Pružaoci usluga kao što su Stripe \cite{stripewebhooks} i GitHub
+\cite{githubdeliveries} dokumentuju koliko dugo ponavljaju isporuke i koliko
+dugo čuvaju njihovu istoriju. Ti izvori opisuju ponašanje i garancije, ali oni
+koji su ovde navedeni ne iznose kontrolisana merenja propusnosti zajedno sa
+ponašanjem pri otkazima. Ovaj rad ne predlaže novu tehniku; on objedinjuje
+poznate u jednom sistemu i meri rezultat.

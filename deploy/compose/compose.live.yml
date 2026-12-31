@@ -1,0 +1,51 @@
+# `make live`: a stage with several instances of every service and a load
+# balancer in front of the API, for the web page. Services that the stage does
+# not use stay off, because their profile is off.
+# For demonstrations on one computer only; never used by the experiments.
+
+services:
+  # The pool the page switches on and off. `make live` stops some of them after
+  # the start, so that there is something to add.
+  commerce-api:
+    scale: 3
+    # Several instances cannot share one host port; the gateway takes it over.
+    ports: !reset []
+
+  outbox-relay:
+    scale: 2
+
+  webhook-dispatcher:
+    scale: 2
+
+  delivery-worker:
+    scale: 4
+
+  api-gateway:
+    image: nginx:1.29-alpine
+    profiles: ["live"]
+    volumes:
+      - ./live-gateway.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:${API_PORT:-18080}:8080"
+    depends_on:
+      commerce-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/gateway-healthz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  live-control:
+    environment:
+      API_URL: http://api-gateway:8080
+      LOAD_BALANCER: "true"
+      ORDERS_PAUSED: "false"
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+
+  web:
+    environment:
+      NUXT_API_BASE: http://api-gateway:8080

@@ -1,0 +1,154 @@
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Wed Dec 23 14:42:36 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+node/k3d-wp-agent-2 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/svclb-commerce-api-dc47fcb4-w467r, webhook-platform/otel-collector-4hz57
+evicting pod webhook-platform/webhook-dispatcher-546ff6c696-gzskn
+evicting pod webhook-platform/delivery-worker-dc9697bc7-88f98
+pod/webhook-dispatcher-546ff6c696-gzskn evicted
+pod/delivery-worker-dc9697bc7-88f98 evicted
+node/k3d-wp-agent-2 drained
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=59.15ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=20.17ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 400     9.980059/s
+    checks_succeeded...: 100.00% 400 out of 400
+    checks_failed......: 0.00%   0 out of 400
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=5.53ms  min=1.16ms med=3.05ms p(90)=9.83ms  p(95)=16.79ms p(99)=49.86ms max=119.95ms
+      { expected_response:true }...: avg=5.53ms  min=1.16ms med=3.05ms p(90)=9.83ms  p(95)=16.79ms p(99)=49.86ms max=119.95ms
+      { name:create order }........: avg=7.37ms  min=1.96ms med=3.67ms p(90)=11.82ms p(95)=21.01ms p(99)=59.15ms max=119.95ms
+      { name:pay order }...........: avg=3.65ms  min=1.16ms med=2.18ms p(90)=7.69ms  p(95)=10.78ms p(99)=20.17ms max=27.1ms  
+    http_req_failed................: 0.00%  0 out of 405
+    http_reqs......................: 405    10.104809/s
+
+    EXECUTION
+    iteration_duration.............: avg=12.47ms min=3.88ms med=6.95ms p(90)=20.71ms p(95)=41.28ms p(99)=94.83ms max=143.7ms 
+    iterations.....................: 200    4.990029/s
+    vus............................: 0      min=0        max=0 
+    vus_max........................: 10     min=10       max=10
+
+    NETWORK
+    data_received..................: 311 kB 7.8 kB/s
+    data_sent......................: 111 kB 2.8 kB/s
+
+
+
+node/k3d-wp-agent-2 uncordoned
+deployment.apps/commerce-api restarted
+deployment.apps/webhook-dispatcher restarted
+deployment.apps/outbox-relay restarted
+deployment.apps/delivery-worker restarted
+Waiting for deployment "commerce-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "commerce-api" rollout to finish: 1 old replicas are pending termination...
+deployment "commerce-api" successfully rolled out
+Waiting for deployment "webhook-dispatcher" rollout to finish: 1 old replicas are pending termination...
+deployment "webhook-dispatcher" successfully rolled out
+deployment "outbox-relay" successfully rolled out
+Waiting for deployment "delivery-worker" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "delivery-worker" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "delivery-worker" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "delivery-worker" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "delivery-worker" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "delivery-worker" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "delivery-worker" rollout to finish: 1 old replicas are pending termination...
+deployment "delivery-worker" successfully rolled out
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Wed Dec 23 14:43:56 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 3
+TEST SUITE: None
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=50.2ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=17.35ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 396     5.651088/s
+    checks_succeeded...: 100.00% 396 out of 396
+    checks_failed......: 0.00%   0 out of 396
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=5.86ms  min=1.33ms med=3.67ms p(90)=10.48ms p(95)=13ms    p(99)=28.75ms max=173.5ms 
+      { expected_response:true }...: avg=5.86ms  min=1.33ms med=3.67ms p(90)=10.48ms p(95)=13ms    p(99)=28.75ms max=173.5ms 
+      { name:create order }........: avg=7.63ms  min=2.44ms med=4.64ms p(90)=11.08ms p(95)=14.61ms p(99)=50.2ms  max=173.5ms 
+      { name:pay order }...........: avg=4.04ms  min=1.52ms med=2.65ms p(90)=7.86ms  p(95)=11.72ms p(99)=17.35ms max=38.33ms 
+    http_req_failed................: 0.00%  0 out of 401
+    http_reqs......................: 401    5.72244/s
+
+    EXECUTION
+    iteration_duration.............: avg=12.84ms min=4.49ms med=8.4ms  p(90)=21.46ms p(95)=25.4ms  p(99)=70.36ms max=188.89ms
+    iterations.....................: 198    2.825544/s
+    vus............................: 3      min=0        max=3 
+    vus_max........................: 10     min=10       max=10
+
+    NETWORK
+    data_received..................: 308 kB 4.4 kB/s
+    data_sent......................: 111 kB 1.6 kB/s
+
+
+
+deployment.apps/commerce-api restarted
+deployment.apps/webhook-dispatcher restarted
+deployment.apps/outbox-relay restarted
+deployment.apps/delivery-worker restarted
+Waiting for deployment "commerce-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "commerce-api" rollout to finish: 1 old replicas are pending termination...
+deployment "commerce-api" successfully rolled out
+deployment "webhook-dispatcher" successfully rolled out
+deployment "outbox-relay" successfully rolled out
+Waiting for deployment "delivery-worker" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "delivery-worker" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "delivery-worker" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "delivery-worker" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "delivery-worker" rollout to finish: 1 old replicas are pending termination...
+deployment "delivery-worker" successfully rolled out
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Wed Dec 23 14:45:55 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 4
+TEST SUITE: None

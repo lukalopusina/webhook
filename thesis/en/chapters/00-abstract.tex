@@ -1,0 +1,29 @@
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Platforms use webhooks to notify other systems of business events. For each such event,
+the platform sends an HTTP request to an address registered in advance. The receiving
+systems may respond slowly or be unavailable, and the platform has no control over them.
+Even under these conditions, notifications must not be lost at a load of more than a
+thousand deliveries per second.
+
+The thesis presents the design and implementation of a webhook delivery system in Go,
+using the PostgreSQL database and the NATS JetStream messaging system. The system combines
+a transactional outbox, an inbox, durable delivery jobs with leases and retries, and
+isolation between merchants. The whole pipeline was measured on dedicated machines in the
+AWS cloud, from the order to the merchant's response.
+
+With four vCPUs on the database server, the system sustained about 1,400 deliveries per
+second for ten minutes, with a median latency of about 200~ms. The bottleneck was the
+database server. With eight vCPUs it sustained about 2,600 deliveries per second at nearly
+the same latency, while more workers, a larger dispatcher, and changed database settings
+did not raise the sustainable throughput.
+
+In tests with crashes of the API, the relay, the dispatcher, and the workers, and with an
+outage of the broker, no event and no delivery was lost. After worker failures, receivers
+got a small number of notifications more than once and recognised the duplicates by the
+delivery identifier. When the endpoint of one merchant did not respond, only 6\,\% of the
+deliveries to the other merchants were completed by the end of the test without isolation,
+and all of them with it.
+
+\textbf{Keywords:} webhooks, high throughput, Go, PostgreSQL, NATS JetStream, Transactional Outbox, reliability, tenant isolation

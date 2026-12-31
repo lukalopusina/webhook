@@ -1,0 +1,9 @@
+simulator	x.x.x.x	10.40.0.65	c7g.xlarge	i-034d945126b9a8245
+nats	x.x.x.x	10.40.0.174	m7g.large	i-094332d0f14d4b834
+obs	x.x.x.x	10.40.0.172	m7g.xlarge	i-08f1fb4d39f2b0496
+k8s-node-1	x.x.x.x	10.40.0.107	c7g.2xlarge	i-04235159165858d0c
+k8s-node-3	x.x.x.x	10.40.0.131	c7g.2xlarge	i-0d1c039c8b3e40c30
+load	x.x.x.x	10.40.0.179	c7g.xlarge	i-0f247bc8110506c81
+db	x.x.x.x	10.40.0.139	m7g.xlarge	i-09d767d2799ed934f
+k8s-node-2	x.x.x.x	10.40.0.162	c7g.2xlarge	i-0476d37b338804d96
+k8s-server	x.x.x.x	10.40.0.49	m7g.large	i-0b28186f27ecb069d

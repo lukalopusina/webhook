@@ -1,0 +1,80 @@
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Wed Dec 23 14:46:53 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 5
+TEST SUITE: None
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=1.49s
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=88.22ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 800     19.959806/s
+    checks_succeeded...: 100.00% 800 out of 800
+    checks_failed......: 0.00%   0 out of 800
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=20.95ms min=1.23ms med=3.43ms p(90)=14.86ms p(95)=28.85ms  p(99)=267.79ms max=2.03s   
+      { expected_response:true }...: avg=20.95ms min=1.23ms med=3.43ms p(90)=14.86ms p(95)=28.85ms  p(99)=267.79ms max=2.03s   
+      { name:create order }........: avg=35.59ms min=2.22ms med=4.31ms p(90)=18.72ms p(95)=47.38ms  p(99)=1.49s    max=2.03s   
+      { name:pay order }...........: avg=6.45ms  min=1.23ms med=2.54ms p(90)=11.17ms p(95)=18.94ms  p(99)=88.22ms  max=178.03ms
+    http_req_failed................: 0.00%  0 out of 805
+    http_reqs......................: 805    20.084554/s
+
+    EXECUTION
+    iteration_duration.............: avg=43.17ms min=4.01ms med=7.75ms p(90)=33.6ms  p(95)=111.08ms p(99)=1.5s     max=2.04s   
+    iterations.....................: 400    9.979903/s
+    vus............................: 1      min=0        max=6 
+    vus_max........................: 20     min=20       max=20
+
+    NETWORK
+    data_received..................: 621 kB 16 kB/s
+    data_sent......................: 221 kB 5.5 kB/s
+
+
+
+deployment.apps/commerce-api restarted
+deployment.apps/webhook-dispatcher restarted
+deployment.apps/outbox-relay restarted
+deployment.apps/delivery-worker restarted
+Waiting for deployment "commerce-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "commerce-api" rollout to finish: 1 old replicas are pending termination...
+deployment "commerce-api" successfully rolled out
+Waiting for deployment "webhook-dispatcher" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "webhook-dispatcher" rollout to finish: 1 old replicas are pending termination...
+deployment "webhook-dispatcher" successfully rolled out
+Waiting for deployment "outbox-relay" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "outbox-relay" rollout to finish: 1 old replicas are pending termination...
+deployment "outbox-relay" successfully rolled out
+Waiting for deployment "delivery-worker" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "delivery-worker" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "delivery-worker" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "delivery-worker" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "delivery-worker" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "delivery-worker" rollout to finish: 1 old replicas are pending termination...
+deployment "delivery-worker" successfully rolled out
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Wed Dec 23 14:49:06 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 6
+TEST SUITE: None

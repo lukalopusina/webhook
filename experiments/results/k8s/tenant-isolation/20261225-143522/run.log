@@ -1,0 +1,750 @@
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:35:55 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 250
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:36:02 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 251
+TEST SUITE: None
+ Container webhook-platform-k6-run-fa834993afe5 Creating 
+ Container webhook-platform-k6-run-fa834993afe5 Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=3.67ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=3.65ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1324    22.060548/s
+    checks_succeeded...: 100.00% 1324 out of 1324
+    checks_failed......: 0.00%   0 out of 1324
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.41ms min=957.03µs med=2.36ms max=11.68ms p(90)=2.75ms p(95)=3.16ms
+      { expected_response:true }...: avg=2.41ms min=957.03µs med=2.36ms max=11.68ms p(90)=2.75ms p(95)=3.16ms
+      { scenario:healthy }.........: avg=2.42ms min=1.64ms   med=2.36ms max=11.68ms p(90)=2.75ms p(95)=3.16ms
+      { scenario:noisy }...........: avg=2.41ms min=1.62ms   med=2.38ms max=4.74ms  p(90)=2.74ms p(95)=3.16ms
+    http_req_failed................: 0.00%  0 out of 1329
+    http_reqs......................: 1329   22.143859/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.16ms min=3.88ms   med=5.03ms max=16.91ms p(90)=5.86ms p(95)=6.05ms
+    iterations.....................: 662    11.030274/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 22     min=22        max=22
+
+    NETWORK
+    data_received..................: 1.0 MB 17 kB/s
+    data_sent......................: 353 kB 5.9 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:37:52 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 252
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:38:00 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 253
+TEST SUITE: None
+ Container webhook-platform-k6-run-b4a8912c101f Creating 
+ Container webhook-platform-k6-run-b4a8912c101f Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=3.6ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=3.57ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1322    22.027889/s
+    checks_succeeded...: 100.00% 1322 out of 1322
+    checks_failed......: 0.00%   0 out of 1322
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.41ms min=933.42µs med=2.39ms max=4.16ms p(90)=2.75ms p(95)=3.11ms
+      { expected_response:true }...: avg=2.41ms min=933.42µs med=2.39ms max=4.16ms p(90)=2.75ms p(95)=3.11ms
+      { scenario:healthy }.........: avg=2.43ms min=1.86ms   med=2.39ms max=4.16ms p(90)=2.76ms p(95)=3.12ms
+      { scenario:noisy }...........: avg=2.41ms min=1.78ms   med=2.39ms max=3.91ms p(90)=2.73ms p(95)=3.04ms
+    http_req_failed................: 0.00%  0 out of 1327
+    http_reqs......................: 1327   22.111202/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.18ms min=4.34ms   med=5.06ms max=8.1ms  p(90)=5.82ms p(95)=6.08ms
+    iterations.....................: 661    11.013945/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 22     min=22        max=22
+
+    NETWORK
+    data_received..................: 1.0 MB 17 kB/s
+    data_sent......................: 353 kB 5.9 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:39:50 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 254
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:39:58 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 255
+TEST SUITE: None
+ Container webhook-platform-k6-run-7e70600b3880 Creating 
+ Container webhook-platform-k6-run-7e70600b3880 Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=3.58ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=3.69ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1320    21.996416/s
+    checks_succeeded...: 100.00% 1320 out of 1320
+    checks_failed......: 0.00%   0 out of 1320
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.41ms min=981.49µs med=2.36ms max=4.71ms p(90)=2.77ms p(95)=3.17ms
+      { expected_response:true }...: avg=2.41ms min=981.49µs med=2.36ms max=4.71ms p(90)=2.77ms p(95)=3.17ms
+      { scenario:healthy }.........: avg=2.42ms min=1.74ms   med=2.39ms max=4.24ms p(90)=2.77ms p(95)=3.07ms
+      { scenario:noisy }...........: avg=2.41ms min=1.8ms    med=2.35ms max=4.71ms p(90)=2.78ms p(95)=3.35ms
+    http_req_failed................: 0.00%  0 out of 1325
+    http_reqs......................: 1325   22.079736/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.17ms min=4.33ms   med=5.03ms max=7.61ms p(90)=5.89ms p(95)=6.11ms
+    iterations.....................: 660    10.998208/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 22     min=22        max=22
+
+    NETWORK
+    data_received..................: 1.0 MB 17 kB/s
+    data_sent......................: 352 kB 5.9 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:41:49 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 256
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:41:58 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 257
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:42:05 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 258
+TEST SUITE: None
+ Container webhook-platform-k6-run-25cdac3e48d5 Creating 
+ Container webhook-platform-k6-run-25cdac3e48d5 Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=3.54ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=3.63ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1320    21.996614/s
+    checks_succeeded...: 100.00% 1320 out of 1320
+    checks_failed......: 0.00%   0 out of 1320
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.39ms min=905.87µs med=2.37ms max=3.84ms p(90)=2.75ms p(95)=3.11ms
+      { expected_response:true }...: avg=2.39ms min=905.87µs med=2.37ms max=3.84ms p(90)=2.75ms p(95)=3.11ms
+      { scenario:healthy }.........: avg=2.39ms min=1.82ms   med=2.37ms max=3.8ms  p(90)=2.76ms p(95)=3.06ms
+      { scenario:noisy }...........: avg=2.4ms  min=1.89ms   med=2.38ms max=3.84ms p(90)=2.71ms p(95)=3.13ms
+    http_req_failed................: 0.00%  0 out of 1325
+    http_reqs......................: 1325   22.079935/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.12ms min=4.28ms   med=5.01ms max=6.82ms p(90)=5.8ms  p(95)=6.07ms
+    iterations.....................: 660    10.998307/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 22     min=22        max=22
+
+    NETWORK
+    data_received..................: 1.0 MB 17 kB/s
+    data_sent......................: 352 kB 5.9 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:43:57 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 259
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:44:05 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 260
+TEST SUITE: None
+ Container webhook-platform-k6-run-7b2cf85bcb28 Creating 
+ Container webhook-platform-k6-run-7b2cf85bcb28 Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=3.63ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=3.66ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1320    21.996557/s
+    checks_succeeded...: 100.00% 1320 out of 1320
+    checks_failed......: 0.00%   0 out of 1320
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.4ms  min=966.99µs med=2.35ms max=5.3ms  p(90)=2.81ms p(95)=3.29ms
+      { expected_response:true }...: avg=2.4ms  min=966.99µs med=2.35ms max=5.3ms  p(90)=2.81ms p(95)=3.29ms
+      { scenario:healthy }.........: avg=2.42ms min=1.86ms   med=2.37ms max=5.3ms  p(90)=2.88ms p(95)=3.36ms
+      { scenario:noisy }...........: avg=2.39ms min=1.86ms   med=2.35ms max=4.31ms p(90)=2.72ms p(95)=3.2ms 
+    http_req_failed................: 0.00%  0 out of 1325
+    http_reqs......................: 1325   22.079877/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.16ms min=4.4ms    med=5.03ms max=8.96ms p(90)=5.89ms p(95)=6.12ms
+    iterations.....................: 660    10.998279/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 22     min=22        max=22
+
+    NETWORK
+    data_received..................: 1.0 MB 17 kB/s
+    data_sent......................: 352 kB 5.9 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:45:55 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 261
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:46:03 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 262
+TEST SUITE: None
+ Container webhook-platform-k6-run-82b4a52730bf Creating 
+ Container webhook-platform-k6-run-82b4a52730bf Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=3.52ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=3.65ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1324    22.060802/s
+    checks_succeeded...: 100.00% 1324 out of 1324
+    checks_failed......: 0.00%   0 out of 1324
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.4ms  min=974.66µs med=2.36ms max=5.19ms p(90)=2.77ms p(95)=3.26ms
+      { expected_response:true }...: avg=2.4ms  min=974.66µs med=2.36ms max=5.19ms p(90)=2.77ms p(95)=3.26ms
+      { scenario:healthy }.........: avg=2.4ms  min=1.82ms   med=2.37ms max=5.19ms p(90)=2.75ms p(95)=3.16ms
+      { scenario:noisy }...........: avg=2.4ms  min=1.82ms   med=2.36ms max=3.99ms p(90)=2.81ms p(95)=3.33ms
+    http_req_failed................: 0.00%  0 out of 1329
+    http_reqs......................: 1329   22.144113/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.15ms min=4.45ms   med=5.02ms max=7.82ms p(90)=5.84ms p(95)=6.06ms
+    iterations.....................: 662    11.030401/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 22     min=22        max=22
+
+    NETWORK
+    data_received..................: 1.0 MB 17 kB/s
+    data_sent......................: 353 kB 5.9 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:47:53 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 263
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:48:01 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 264
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:48:08 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 265
+TEST SUITE: None
+ Container webhook-platform-k6-run-025221230e4a Creating 
+ Container webhook-platform-k6-run-025221230e4a Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=4.3ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=4.11ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6724    112.029564/s
+    checks_succeeded...: 100.00% 6724 out of 6724
+    checks_failed......: 0.00%   0 out of 6724
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.35ms min=945.11µs med=2.25ms max=5.85ms p(90)=2.83ms p(95)=3.21ms
+      { expected_response:true }...: avg=2.35ms min=945.11µs med=2.25ms max=5.85ms p(90)=2.83ms p(95)=3.21ms
+      { scenario:healthy }.........: avg=2.39ms min=1.82ms   med=2.2ms  max=5.43ms p(90)=3.22ms p(95)=3.41ms
+      { scenario:noisy }...........: avg=2.35ms min=1.77ms   med=2.26ms max=5.85ms p(90)=2.77ms p(95)=3.14ms
+    http_req_failed................: 0.00%  0 out of 6729
+    http_reqs......................: 6729   112.11287/s
+
+    EXECUTION
+    iteration_duration.............: avg=5ms    min=4.13ms   med=4.81ms max=9.31ms p(90)=5.74ms p(95)=6.29ms
+    iterations.....................: 3362   56.014782/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 112    min=112       max=112
+
+    NETWORK
+    data_received..................: 5.2 MB 87 kB/s
+    data_sent......................: 1.8 MB 30 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:49:59 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 266
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:50:07 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 267
+TEST SUITE: None
+ Container webhook-platform-k6-run-f3462d5bb114 Creating 
+ Container webhook-platform-k6-run-f3462d5bb114 Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=3.72ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=3.97ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6724    112.037399/s
+    checks_succeeded...: 100.00% 6724 out of 6724
+    checks_failed......: 0.00%   0 out of 6724
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.33ms min=1.39ms med=2.24ms max=7.84ms  p(90)=2.82ms p(95)=3.17ms
+      { expected_response:true }...: avg=2.33ms min=1.39ms med=2.24ms max=7.84ms  p(90)=2.82ms p(95)=3.17ms
+      { scenario:healthy }.........: avg=2.36ms min=1.77ms med=2.2ms  max=5.01ms  p(90)=3.16ms p(95)=3.33ms
+      { scenario:noisy }...........: avg=2.33ms min=1.71ms med=2.24ms max=7.84ms  p(90)=2.77ms p(95)=3.11ms
+    http_req_failed................: 0.00%  0 out of 6729
+    http_reqs......................: 6729   112.12071/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.97ms min=4.06ms med=4.78ms max=10.71ms p(90)=5.71ms p(95)=6.23ms
+    iterations.....................: 3362   56.018699/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 112    min=112       max=112
+
+    NETWORK
+    data_received..................: 5.2 MB 87 kB/s
+    data_sent......................: 1.8 MB 30 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:51:57 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 268
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:52:05 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 269
+TEST SUITE: None
+ Container webhook-platform-k6-run-b0eb50ae00ff Creating 
+ Container webhook-platform-k6-run-b0eb50ae00ff Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=4.18ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=4.36ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6724    112.033991/s
+    checks_succeeded...: 100.00% 6724 out of 6724
+    checks_failed......: 0.00%   0 out of 6724
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.39ms min=1.04ms med=2.28ms max=6.95ms p(90)=2.94ms p(95)=3.29ms
+      { expected_response:true }...: avg=2.39ms min=1.04ms med=2.28ms max=6.95ms p(90)=2.94ms p(95)=3.29ms
+      { scenario:healthy }.........: avg=2.39ms min=1.56ms med=2.21ms max=4.96ms p(90)=3.15ms p(95)=3.38ms
+      { scenario:noisy }...........: avg=2.39ms min=1.65ms med=2.29ms max=6.95ms p(90)=2.9ms  p(95)=3.26ms
+    http_req_failed................: 0.00%  0 out of 6729
+    http_reqs......................: 6729   112.1173/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.08ms min=3.8ms  med=4.85ms max=11ms   p(90)=5.93ms p(95)=6.54ms
+    iterations.....................: 3362   56.016996/s
+    vus............................: 0      min=0         max=1  
+    vus_max........................: 112    min=112       max=112
+
+    NETWORK
+    data_received..................: 5.2 MB 87 kB/s
+    data_sent......................: 1.8 MB 30 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:53:55 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 270
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:54:03 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 271
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:54:10 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 272
+TEST SUITE: None
+ Container webhook-platform-k6-run-c4ba1caaa928 Creating 
+ Container webhook-platform-k6-run-c4ba1caaa928 Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=3.62ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=4.1ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6722    112.005319/s
+    checks_succeeded...: 100.00% 6722 out of 6722
+    checks_failed......: 0.00%   0 out of 6722
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.39ms min=837.92µs med=2.29ms max=8.55ms  p(90)=2.97ms p(95)=3.27ms
+      { expected_response:true }...: avg=2.39ms min=837.92µs med=2.29ms max=8.55ms  p(90)=2.97ms p(95)=3.27ms
+      { scenario:healthy }.........: avg=2.42ms min=1.84ms   med=2.25ms max=5.08ms  p(90)=3.16ms p(95)=3.34ms
+      { scenario:noisy }...........: avg=2.39ms min=1.65ms   med=2.29ms max=8.55ms  p(90)=2.95ms p(95)=3.24ms
+    http_req_failed................: 0.00%  0 out of 6727
+    http_reqs......................: 6727   112.088632/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.09ms min=4.06ms   med=4.86ms max=11.07ms p(90)=5.95ms p(95)=6.49ms
+    iterations.....................: 3361   56.00266/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 112    min=112       max=112
+
+    NETWORK
+    data_received..................: 5.2 MB 87 kB/s
+    data_sent......................: 1.8 MB 30 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:56:00 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 273
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:56:09 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 274
+TEST SUITE: None
+ Container webhook-platform-k6-run-d8c2bef089df Creating 
+ Container webhook-platform-k6-run-d8c2bef089df Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=3.55ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=4.13ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6722    111.991486/s
+    checks_succeeded...: 100.00% 6722 out of 6722
+    checks_failed......: 0.00%   0 out of 6722
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.4ms  min=873.08µs med=2.3ms  max=7.23ms p(90)=2.98ms p(95)=3.26ms
+      { expected_response:true }...: avg=2.4ms  min=873.08µs med=2.3ms  max=7.23ms p(90)=2.98ms p(95)=3.26ms
+      { scenario:healthy }.........: avg=2.4ms  min=1.66ms   med=2.25ms max=4.17ms p(90)=3.11ms p(95)=3.28ms
+      { scenario:noisy }...........: avg=2.4ms  min=1.64ms   med=2.3ms  max=7.23ms p(90)=2.96ms p(95)=3.25ms
+    http_req_failed................: 0.00%  0 out of 6727
+    http_reqs......................: 6727   112.074789/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.11ms min=3.96ms   med=4.87ms max=11ms   p(90)=6.01ms p(95)=6.48ms
+    iterations.....................: 3361   55.995743/s
+    vus............................: 0      min=0         max=1  
+    vus_max........................: 112    min=112       max=112
+
+    NETWORK
+    data_received..................: 5.2 MB 87 kB/s
+    data_sent......................: 1.8 MB 30 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:57:59 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 275
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:58:07 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 276
+TEST SUITE: None
+ Container webhook-platform-k6-run-a54204a069bd Creating 
+ Container webhook-platform-k6-run-a54204a069bd Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:healthy}
+    ✓ 'p(99)<60000' p(99)=3.8ms
+
+    http_req_duration{scenario:noisy}
+    ✓ 'p(99)<60000' p(99)=3.99ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6722    112.004262/s
+    checks_succeeded...: 100.00% 6722 out of 6722
+    checks_failed......: 0.00%   0 out of 6722
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.37ms min=936.91µs med=2.27ms max=5.89ms p(90)=2.95ms p(95)=3.23ms
+      { expected_response:true }...: avg=2.37ms min=936.91µs med=2.27ms max=5.89ms p(90)=2.95ms p(95)=3.23ms
+      { scenario:healthy }.........: avg=2.41ms min=1.65ms   med=2.22ms max=5.68ms p(90)=3.18ms p(95)=3.36ms
+      { scenario:noisy }...........: avg=2.37ms min=1.75ms   med=2.27ms max=5.89ms p(90)=2.91ms p(95)=3.2ms 
+    http_req_failed................: 0.00%  0 out of 6727
+    http_reqs......................: 6727   112.087574/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.04ms min=3.87ms   med=4.81ms max=9.09ms p(90)=5.94ms p(95)=6.39ms
+    iterations.....................: 3361   56.002131/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 112    min=112       max=112
+
+    NETWORK
+    data_received..................: 5.2 MB 87 kB/s
+    data_sent......................: 1.8 MB 30 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 14:59:57 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 277
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 15:00:05 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 278
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 15:00:12 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 279
+TEST SUITE: None

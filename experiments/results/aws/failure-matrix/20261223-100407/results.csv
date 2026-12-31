@@ -1,0 +1,10 @@
+stage,case,rep,crashes,recovery_s,stale_results,orders,expected_events,missing_events,outbox_unpublished,duplicate_business,duplicate_broker,expected_deliveries,missing_deliveries,duplicate_records,succeeded,failed,open,attempts,attempts_after_success,attempts_unrecorded,receipts_after_accepted,duplicate_effects,accepted_failed,accepted_open,succeeded_without_receipt,unknown_receipts,not_delivered
+stage1-sync,none,1,0,,0,1200,2400,0,0,0,0,2400,0,0,2400,0,0,2400,0,0,0,0,0,0,0,0,0
+stage1-sync,none,2,0,,0,1200,2400,0,0,0,0,2400,0,0,2400,0,0,2400,0,0,0,0,0,0,0,0,0
+stage1-sync,none,3,0,,0,1201,2402,0,0,0,0,2402,0,0,2402,0,0,2402,0,0,0,0,0,0,0,0,0
+stage1-sync,api:after-db-commit,1,5,,0,1167,2332,5,0,0,0,2327,0,0,2325,0,2,2325,0,0,0,0,0,0,0,0,2
+stage1-sync,api:after-db-commit,2,6,,0,1150,2295,7,0,0,0,2288,0,0,2282,0,6,2282,0,0,0,0,0,0,0,0,6
+stage1-sync,api:after-db-commit,3,7,,0,1146,2286,8,0,0,0,2278,0,0,2275,0,3,2275,0,0,0,0,0,0,0,0,3
+stage1-sync,api:after-record-before-send,1,5,,0,1157,2309,0,0,0,0,2309,0,0,2299,0,10,2299,0,0,0,0,0,0,0,0,10
+stage1-sync,api:after-record-before-send,2,5,,0,1177,2349,0,0,0,0,2349,0,0,2340,0,9,2340,0,0,0,0,0,0,0,0,9
+stage1-sync,api:after-record-before-send,3,5,,0,1176,2348,0,0,0,0,2348,0,0,2340,0,8,2340,0,0,0,0,0,0,0,0,8

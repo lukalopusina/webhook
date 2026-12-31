@@ -1,0 +1,100 @@
+\chapter{How to Run}
+\label{app:pokretanje}
+
+Running the system locally requires only Docker with the Docker Compose plugin
+and Make. A machine with four cores and 8~GB of memory available to Docker is
+enough for trying it out. All commands are run from the root of the repository,
+and \texttt{make help} lists them.
+
+\begin{lstlisting}[language=bash,texcl=true]
+make up STAGE=stage6-scaling       # the complete system
+make seed                          # demo merchants and endpoints
+make scale WORKERS=4               # number of delivery workers
+make load RATE=20 DURATION=1m SCENARIO=baseline
+make down                          # stop, keep the data
+make clean                         # stop and delete the data
+\end{lstlisting}
+
+The seed tool prints the API key of every merchant. The simulation dashboard is
+then at \nolinkurl{http://localhost:13000}, Grafana at
+\nolinkurl{http://localhost:13001}, and the API at
+\nolinkurl{http://localhost:18080}.
+
+The experiments run with one command each. The same scripts run locally and in
+the cloud, where they need AWS credentials and create machines that are charged
+for until they are deleted:
+
+\begin{lstlisting}[language=bash,texcl=true]
+make experiment NAME=tenant-isolation    # locally
+make infra-up && make infra-push         # machines and images in the cloud
+EXP_TARGET=aws experiments/capacity-suite.sh  # Section~\ref{sec:propusnost}
+make infra-down                          # delete the machines
+\end{lstlisting}
+
+The settings that matter most for throughput are listed in
+Table~\ref{tab:konfiguracija}.
+
+\begin{table}[ht]
+  \centering
+  \caption{Settings that affect throughput}
+  \label{tab:konfiguracija}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lr>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Setting & Default & Meaning \\
+    \midrule
+    \texttt{WORKER\_CONCURRENCY} & 32 & slots of one worker \\
+    \texttt{WORKER\_POLL\_INTERVAL} & 100~ms & wait of a worker that found too few jobs \\
+    \texttt{WORKER\_LEASE} & 30~s & duration of a lease \\
+    \texttt{WEBHOOK\_TIMEOUT} & 10~s & longest wait for an endpoint \\
+    \texttt{DISPATCHER\_CONCURRENCY} & 32 & messages one dispatcher processes at a time \\
+    \texttt{OUTBOX\_BATCH\_SIZE} & 100 & events per relay round \\
+    \texttt{OUTBOX\_POLL\_INTERVAL} & 100~ms & wait of the relay after a round that was not full \\
+    \texttt{DB\_MAX\_CONNS} & per service & database connections of one instance \\
+    \texttt{ISOLATION\_MODE} & \texttt{none} & tenant isolation \\
+    \texttt{INBOX\_RETENTION} & 24~h & how long processed messages are remembered \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\chapter{Raw Results}
+\label{app:rezultati}
+
+Every run of an experiment has its own directory
+\nolinkurl{experiments/results/<environment>/<experiment>/<time>}. It contains
+\texttt{results.csv} with one row per run, \texttt{summary.csv} with the median,
+minimum, and maximum, the output of the load generator and of the loss check, and
+the directory \texttt{manifest} with the settings, image versions, and machines.
+Table~\ref{tab:pokretanja} lists the runs behind the tables and figures.
+
+\begin{table}[ht]
+  \centering
+  \caption[Runs behind the tables and figures]{Runs behind the tables and
+    figures, under \nolinkurl{experiments/results}}
+  \label{tab:pokretanja}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Tables and figures & Runs \\
+    \midrule
+    \ref{tab:propusnost}, \ref{fig:propusnost} & \texttt{aws/capacity/}: 20261224-222335,
+      20261228-101721, 20261228-104003, 20261228-111547, 20261228-115111; eight vCPUs:
+      20261228-130726, 20261228-134255 \\
+    \ref{tab:deset-minuta} & \texttt{aws/capacity/}: 20261228-121932, 20261228-123444,
+      20261228-135639, 20261228-141206, 20261228-143625 \\
+    Larger dispatcher in Section~\ref{sec:usko-grlo} & \texttt{aws/capacity/20261228-124815} \\
+    \ref{tab:skaliranje}, \ref{fig:skaliranje} & \texttt{aws/scaling/}: 20261224-182220,
+      20261224-200729; \texttt{k8s/scaling/20261225-115559} \\
+    \ref{tab:otkazi} & \texttt{aws/failure-matrix/20261224-105417};
+      Kubernetes: \texttt{k8s/k8s-failures/20261225-124115} \\
+    \ref{tab:otkaz-odredista} & \texttt{aws/retry-strategies/20261224-122028} \\
+    \ref{tab:izolacija}, \ref{fig:izolacija} & \texttt{aws/tenant-isolation/20261224-203430};
+      Kubernetes: \texttt{k8s/tenant-isolation/}, six runs 20261225-134625 to
+      20261225-155015 \\
+    \addlinespace
+    Outbox figures in Section~\ref{sec:outbox} & \texttt{aws/outbox-cost/20261224-014441},
+      \texttt{aws/failure-matrix/20261223-211058} \\
+    Inbox row size in Section~\ref{sec:inbox} & \texttt{aws/inbox-cost/20261224-063242} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

@@ -1,0 +1,38 @@
+# Thesis toolchain: LaTeX build, Mermaid diagrams and result charts.
+# Used from the repository root through `make thesis` and related targets.
+name: webhook-platform
+
+services:
+  thesis:
+    build:
+      context: ../../thesis
+    image: webhook-platform/thesis:local
+    profiles: ["thesis"]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /work/thesis
+    volumes:
+      - ../..:/work
+    command: ["make", "all"]
+
+  mermaid:
+    image: minlag/mermaid-cli:11.4.2
+    profiles: ["thesis"]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      HOME: /tmp
+    working_dir: /work/thesis
+    volumes:
+      - ../..:/work
+    entrypoint: ["/bin/sh", "tools/render-diagrams.sh"]
+
+  charts:
+    build:
+      context: ../../thesis/tools
+      dockerfile: charts.Dockerfile
+    image: webhook-platform/thesis-charts:local
+    profiles: ["thesis"]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /work/thesis
+    volumes:
+      - ../..:/work
+    entrypoint: ["python3", "tools/charts.py"]

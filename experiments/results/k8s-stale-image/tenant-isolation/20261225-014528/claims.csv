@@ -1,0 +1,13 @@
+scenario,mode,rep,workers,merchants,claim_p95_ms,claims,claim_p95_raw_ms,lock_wait_sessions,placement
+slow,concurrency,1,1,4,5.343,0,,0,k8s-node-1:1
+slow,concurrency,2,1,4,5.359,0,,0,k8s-node-1:1
+slow,concurrency,3,1,4,5.374,0,,0,k8s-node-1:1
+slow,fair,1,1,4,5.493,0,,0,k8s-node-1:1
+slow,fair,2,1,4,5.49,0,,0,k8s-node-1:1
+slow,fair,3,1,4,5.433,0,,0,k8s-node-1:1
+volume,concurrency,1,1,4,9.946,0,,0,k8s-node-1:1
+volume,concurrency,2,1,4,9.951,0,,0,k8s-node-1:1
+volume,concurrency,3,1,4,10.076,0,,0,k8s-node-1:1
+volume,fair,1,1,4,5.575,0,,0,k8s-node-1:1
+volume,fair,2,1,4,5.526,0,,0,k8s-node-1:1
+volume,fair,3,1,4,5.542,0,,0,k8s-node-1:1

@@ -1,0 +1,1050 @@
+ Container webhook-platform-k6-run-650b023a0bc8 Creating 
+ Container webhook-platform-k6-run-650b023a0bc8 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.4ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=2.98ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4800    39.99655/s
+    checks_succeeded...: 100.00% 4800 out of 4800
+    checks_failed......: 0.00%   0 out of 4800
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.24ms min=1.02ms med=2.2ms  p(90)=2.57ms p(95)=2.72ms p(99)=3.25ms max=8.05ms 
+      { expected_response:true }...: avg=2.24ms min=1.02ms med=2.2ms  p(90)=2.57ms p(95)=2.72ms p(99)=3.25ms max=8.05ms 
+      { name:create order }........: avg=2.44ms min=1.85ms med=2.42ms p(90)=2.63ms p(95)=2.81ms p(99)=3.4ms  max=7.57ms 
+      { name:pay order }...........: avg=2.04ms min=1.58ms med=2.02ms p(90)=2.21ms p(95)=2.47ms p(99)=2.98ms max=8.05ms 
+    http_req_failed................: 0.00%  0 out of 4805
+    http_reqs......................: 4805   40.038213/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.82ms min=3.94ms med=4.75ms p(90)=5.22ms p(95)=5.56ms p(99)=6.13ms max=10.72ms
+    iterations.....................: 2400   19.998275/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-59d7d7bd80bc Creating 
+ Container webhook-platform-reconcile-run-59d7d7bd80bc Created 
+ Container webhook-platform-k6-run-74097e769ea7 Creating 
+ Container webhook-platform-k6-run-74097e769ea7 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.58ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.04ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4800    39.996399/s
+    checks_succeeded...: 100.00% 4800 out of 4800
+    checks_failed......: 0.00%   0 out of 4800
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.32ms min=868.84µs med=2.32ms p(90)=2.62ms p(95)=2.78ms p(99)=3.35ms max=18.12ms
+      { expected_response:true }...: avg=2.32ms min=868.84µs med=2.32ms p(90)=2.62ms p(95)=2.78ms p(99)=3.35ms max=18.12ms
+      { name:create order }........: avg=2.52ms min=1.91ms   med=2.47ms p(90)=2.68ms p(95)=2.9ms  p(99)=3.58ms max=18.12ms
+      { name:pay order }...........: avg=2.12ms min=1.59ms   med=2.07ms p(90)=2.27ms p(95)=2.62ms p(99)=3.04ms max=4.07ms 
+    http_req_failed................: 0.00%  0 out of 4805
+    http_reqs......................: 4805   40.038062/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.98ms min=3.93ms   med=4.87ms p(90)=5.45ms p(95)=5.75ms p(99)=6.32ms max=20.29ms
+    iterations.....................: 2400   19.9982/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-b70d762f0ab7 Creating 
+ Container webhook-platform-reconcile-run-b70d762f0ab7 Created 
+ Container webhook-platform-k6-run-e5d715ebd26e Creating 
+ Container webhook-platform-k6-run-e5d715ebd26e Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.46ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.08ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4802    40.011775/s
+    checks_succeeded...: 100.00% 4802 out of 4802
+    checks_failed......: 0.00%   0 out of 4802
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.29ms min=1.05ms med=2.28ms p(90)=2.59ms p(95)=2.79ms p(99)=3.34ms max=6.15ms 
+      { expected_response:true }...: avg=2.29ms min=1.05ms med=2.28ms p(90)=2.59ms p(95)=2.79ms p(99)=3.34ms max=6.15ms 
+      { name:create order }........: avg=2.49ms min=1.98ms med=2.44ms p(90)=2.66ms p(95)=2.93ms p(99)=3.46ms max=6.15ms 
+      { name:pay order }...........: avg=2.1ms  min=1.64ms med=2.05ms p(90)=2.22ms p(95)=2.53ms p(99)=3.08ms max=3.86ms 
+    http_req_failed................: 0.00%  0 out of 4807
+    http_reqs......................: 4807   40.053437/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.92ms min=4.08ms med=4.84ms p(90)=5.39ms p(95)=5.67ms p(99)=6.24ms max=10.28ms
+    iterations.....................: 2401   20.005888/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-0f87fe1a517a Creating 
+ Container webhook-platform-reconcile-run-0f87fe1a517a Created 
+ Container webhook-platform-k6-run-20c90db0fd36 Creating 
+ Container webhook-platform-k6-run-20c90db0fd36 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.21ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=2.91ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4802    40.011522/s
+    checks_succeeded...: 100.00% 4802 out of 4802
+    checks_failed......: 0.00%   0 out of 4802
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.29ms min=867.75µs med=2.28ms p(90)=2.59ms p(95)=2.68ms p(99)=3.07ms max=4.26ms
+      { expected_response:true }...: avg=2.29ms min=867.75µs med=2.28ms p(90)=2.59ms p(95)=2.68ms p(99)=3.07ms max=4.26ms
+      { name:create order }........: avg=2.49ms min=2.05ms   med=2.46ms p(90)=2.65ms p(95)=2.75ms p(99)=3.21ms max=4.06ms
+      { name:pay order }...........: avg=2.09ms min=1.6ms    med=2.07ms p(90)=2.21ms p(95)=2.28ms p(99)=2.91ms max=4.26ms
+    http_req_failed................: 0.00%  0 out of 4807
+    http_reqs......................: 4807   40.053183/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.91ms min=3.93ms   med=4.86ms p(90)=5.25ms p(95)=5.47ms p(99)=6.03ms max=9.2ms 
+    iterations.....................: 2401   20.005761/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-479b451bd365 Creating 
+ Container webhook-platform-reconcile-run-479b451bd365 Created 
+ Container webhook-platform-k6-run-c6f75c4206df Creating 
+ Container webhook-platform-k6-run-c6f75c4206df Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.35ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=2.92ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4800    39.995933/s
+    checks_succeeded...: 100.00% 4800 out of 4800
+    checks_failed......: 0.00%   0 out of 4800
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.29ms min=1.57ms med=2.28ms p(90)=2.6ms  p(95)=2.71ms p(99)=3.18ms max=5.72ms
+      { expected_response:true }...: avg=2.29ms min=1.57ms med=2.28ms p(90)=2.6ms  p(95)=2.71ms p(99)=3.18ms max=5.72ms
+      { name:create order }........: avg=2.49ms min=2.01ms med=2.46ms p(90)=2.67ms p(95)=2.8ms  p(99)=3.35ms max=4.72ms
+      { name:pay order }...........: avg=2.08ms min=1.73ms med=2.05ms p(90)=2.21ms p(95)=2.29ms p(99)=2.92ms max=5.72ms
+    http_req_failed................: 0.00%  0 out of 4805
+    http_reqs......................: 4805   40.037595/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.92ms min=4.21ms med=4.84ms p(90)=5.35ms p(95)=5.56ms p(99)=6.12ms max=8.71ms
+    iterations.....................: 2400   19.997967/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-1b09dbb01da1 Creating 
+ Container webhook-platform-reconcile-run-1b09dbb01da1 Created 
+ Container webhook-platform-k6-run-c7b845a06237 Creating 
+ Container webhook-platform-k6-run-c7b845a06237 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.3ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=2.86ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4800    39.995991/s
+    checks_succeeded...: 100.00% 4800 out of 4800
+    checks_failed......: 0.00%   0 out of 4800
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.27ms min=827.66µs med=2.27ms p(90)=2.57ms p(95)=2.67ms p(99)=3.15ms max=4.46ms 
+      { expected_response:true }...: avg=2.27ms min=827.66µs med=2.27ms p(90)=2.57ms p(95)=2.67ms p(99)=3.15ms max=4.46ms 
+      { name:create order }........: avg=2.47ms min=1.99ms   med=2.44ms p(90)=2.64ms p(95)=2.76ms p(99)=3.3ms  max=4.04ms 
+      { name:pay order }...........: avg=2.07ms min=1.78ms   med=2.04ms p(90)=2.19ms p(95)=2.27ms p(99)=2.86ms max=4.46ms 
+    http_req_failed................: 0.00%  0 out of 4805
+    http_reqs......................: 4805   40.037653/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.88ms min=4.1ms    med=4.81ms p(90)=5.25ms p(95)=5.47ms p(99)=6.03ms max=11.21ms
+    iterations.....................: 2400   19.997995/s
+    vus............................: 0      min=0         max=1  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-014d40bdf5f9 Creating 
+ Container webhook-platform-reconcile-run-014d40bdf5f9 Created 
+ Container webhook-platform-k6-run-821b033b9084 Creating 
+ Container webhook-platform-k6-run-821b033b9084 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.62ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.16ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4800    39.996407/s
+    checks_succeeded...: 100.00% 4800 out of 4800
+    checks_failed......: 0.00%   0 out of 4800
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.35ms min=862.01µs med=2.36ms p(90)=2.68ms p(95)=2.84ms p(99)=3.49ms max=6.17ms
+      { expected_response:true }...: avg=2.35ms min=862.01µs med=2.36ms p(90)=2.68ms p(95)=2.84ms p(99)=3.49ms max=6.17ms
+      { name:create order }........: avg=2.57ms min=2.04ms   med=2.52ms p(90)=2.75ms p(95)=3.02ms p(99)=3.62ms max=5.44ms
+      { name:pay order }...........: avg=2.14ms min=1.75ms   med=2.09ms p(90)=2.29ms p(95)=2.65ms p(99)=3.16ms max=6.17ms
+    http_req_failed................: 0.00%  0 out of 4805
+    http_reqs......................: 4805   40.03807/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.05ms min=4.27ms   med=4.95ms p(90)=5.55ms p(95)=5.85ms p(99)=6.42ms max=9.24ms
+    iterations.....................: 2400   19.998204/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-aeac6f4a540f Creating 
+ Container webhook-platform-reconcile-run-aeac6f4a540f Created 
+ Container webhook-platform-k6-run-dee8fe2e393f Creating 
+ Container webhook-platform-k6-run-dee8fe2e393f Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.44ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.13ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4800    39.996444/s
+    checks_succeeded...: 100.00% 4800 out of 4800
+    checks_failed......: 0.00%   0 out of 4800
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.35ms min=1.05ms med=2.36ms p(90)=2.66ms p(95)=2.82ms p(99)=3.4ms  max=7.28ms 
+      { expected_response:true }...: avg=2.35ms min=1.05ms med=2.36ms p(90)=2.66ms p(95)=2.82ms p(99)=3.4ms  max=7.28ms 
+      { name:create order }........: avg=2.55ms min=2.09ms med=2.51ms p(90)=2.72ms p(95)=2.95ms p(99)=3.44ms max=7.28ms 
+      { name:pay order }...........: avg=2.15ms min=1.69ms med=2.1ms  p(90)=2.28ms p(95)=2.62ms p(99)=3.13ms max=4.98ms 
+    http_req_failed................: 0.00%  0 out of 4805
+    http_reqs......................: 4805   40.038107/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.04ms min=4.23ms med=4.94ms p(90)=5.51ms p(95)=5.8ms  p(99)=6.45ms max=12.57ms
+    iterations.....................: 2400   19.998222/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-94c1252cc1fa Creating 
+ Container webhook-platform-reconcile-run-94c1252cc1fa Created 
+ Container webhook-platform-k6-run-d4ead3899df2 Creating 
+ Container webhook-platform-k6-run-d4ead3899df2 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.59ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=2.98ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4800    39.996231/s
+    checks_succeeded...: 100.00% 4800 out of 4800
+    checks_failed......: 0.00%   0 out of 4800
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.33ms min=867.65µs med=2.34ms p(90)=2.64ms p(95)=2.81ms p(99)=3.4ms  max=4.9ms  
+      { expected_response:true }...: avg=2.33ms min=867.65µs med=2.34ms p(90)=2.64ms p(95)=2.81ms p(99)=3.4ms  max=4.9ms  
+      { name:create order }........: avg=2.55ms min=2.03ms   med=2.5ms  p(90)=2.72ms p(95)=2.97ms p(99)=3.59ms max=4.9ms  
+      { name:pay order }...........: avg=2.12ms min=1.63ms   med=2.08ms p(90)=2.25ms p(95)=2.54ms p(99)=2.98ms max=4.22ms 
+    http_req_failed................: 0.00%  0 out of 4805
+    http_reqs......................: 4805   40.037894/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.01ms min=4.05ms   med=4.92ms p(90)=5.46ms p(95)=5.78ms p(99)=6.29ms max=12.82ms
+    iterations.....................: 2400   19.998115/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-1a617b80d945 Creating 
+ Container webhook-platform-reconcile-run-1a617b80d945 Created 
+ Container webhook-platform-k6-run-48184b54114b Creating 
+ Container webhook-platform-k6-run-48184b54114b Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.45ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.03ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4800    39.996514/s
+    checks_succeeded...: 100.00% 4800 out of 4800
+    checks_failed......: 0.00%   0 out of 4800
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.35ms min=901.55µs med=2.36ms p(90)=2.67ms p(95)=2.8ms  p(99)=3.32ms max=4.28ms
+      { expected_response:true }...: avg=2.35ms min=901.55µs med=2.36ms p(90)=2.67ms p(95)=2.8ms  p(99)=3.32ms max=4.28ms
+      { name:create order }........: avg=2.56ms min=2.03ms   med=2.52ms p(90)=2.73ms p(95)=2.92ms p(99)=3.45ms max=4.28ms
+      { name:pay order }...........: avg=2.13ms min=1.78ms   med=2.09ms p(90)=2.25ms p(95)=2.48ms p(99)=3.03ms max=4.11ms
+    http_req_failed................: 0.00%  0 out of 4805
+    http_reqs......................: 4805   40.038177/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.03ms min=4.3ms    med=4.95ms p(90)=5.46ms p(95)=5.77ms p(99)=6.54ms max=8.83ms
+    iterations.....................: 2400   19.998257/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-f2ea5da31c42 Creating 
+ Container webhook-platform-reconcile-run-f2ea5da31c42 Created 
+ Container webhook-platform-k6-run-f52066fe0282 Creating 
+ Container webhook-platform-k6-run-f52066fe0282 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.5ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.19ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4802    40.011426/s
+    checks_succeeded...: 100.00% 4802 out of 4802
+    checks_failed......: 0.00%   0 out of 4802
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.34ms min=990.09µs med=2.34ms p(90)=2.65ms p(95)=2.79ms p(99)=3.42ms max=6.8ms 
+      { expected_response:true }...: avg=2.34ms min=990.09µs med=2.34ms p(90)=2.65ms p(95)=2.79ms p(99)=3.42ms max=6.8ms 
+      { name:create order }........: avg=2.54ms min=2.01ms   med=2.51ms p(90)=2.7ms  p(95)=2.87ms p(99)=3.5ms  max=6.8ms 
+      { name:pay order }...........: avg=2.13ms min=1.72ms   med=2.08ms p(90)=2.27ms p(95)=2.53ms p(99)=3.19ms max=3.82ms
+    http_req_failed................: 0.00%  0 out of 4807
+    http_reqs......................: 4807   40.053087/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.01ms min=4.22ms   med=4.91ms p(90)=5.44ms p(95)=5.83ms p(99)=6.74ms max=9.24ms
+    iterations.....................: 2401   20.005713/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-fe853f4681bb Creating 
+ Container webhook-platform-reconcile-run-fe853f4681bb Created 
+ Container webhook-platform-k6-run-4f8d5aded847 Creating 
+ Container webhook-platform-k6-run-4f8d5aded847 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.54ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.12ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4802    40.010574/s
+    checks_succeeded...: 100.00% 4802 out of 4802
+    checks_failed......: 0.00%   0 out of 4802
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.32ms min=885.16µs med=2.3ms  p(90)=2.62ms p(95)=2.76ms p(99)=3.33ms max=17.26ms
+      { expected_response:true }...: avg=2.32ms min=885.16µs med=2.3ms  p(90)=2.62ms p(95)=2.76ms p(99)=3.33ms max=17.26ms
+      { name:create order }........: avg=2.51ms min=1.93ms   med=2.46ms p(90)=2.67ms p(95)=2.85ms p(99)=3.54ms max=17.26ms
+      { name:pay order }...........: avg=2.13ms min=1.71ms   med=2.08ms p(90)=2.25ms p(95)=2.55ms p(99)=3.12ms max=7.36ms 
+    http_req_failed................: 0.00%  0 out of 4807
+    http_reqs......................: 4807   40.052235/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.98ms min=4.03ms   med=4.86ms p(90)=5.43ms p(95)=5.75ms p(99)=6.77ms max=19.57ms
+    iterations.....................: 2401   20.005287/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-881073d77664 Creating 
+ Container webhook-platform-reconcile-run-881073d77664 Created 
+ Container webhook-platform-k6-run-3e0199b68aff Creating 
+ Container webhook-platform-k6-run-3e0199b68aff Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.15ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=2.83ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4800    39.996436/s
+    checks_succeeded...: 100.00% 4800 out of 4800
+    checks_failed......: 0.00%   0 out of 4800
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.25ms min=976.14µs med=2.24ms p(90)=2.52ms p(95)=2.61ms p(99)=3.04ms max=5.39ms 
+      { expected_response:true }...: avg=2.25ms min=976.14µs med=2.24ms p(90)=2.52ms p(95)=2.61ms p(99)=3.04ms max=5.39ms 
+      { name:create order }........: avg=2.42ms min=1.85ms   med=2.4ms  p(90)=2.59ms p(95)=2.67ms p(99)=3.15ms max=5.29ms 
+      { name:pay order }...........: avg=2.08ms min=1.66ms   med=2.06ms p(90)=2.2ms  p(95)=2.28ms p(99)=2.83ms max=5.39ms 
+    http_req_failed................: 0.00%  0 out of 4805
+    http_reqs......................: 4805   40.038099/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.84ms min=4.17ms   med=4.77ms p(90)=5.22ms p(95)=5.37ms p(99)=5.93ms max=12.75ms
+    iterations.....................: 2400   19.998218/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-6e8f5aceb7dc Creating 
+ Container webhook-platform-reconcile-run-6e8f5aceb7dc Created 
+ Container webhook-platform-k6-run-926a8e6aec8f Creating 
+ Container webhook-platform-k6-run-926a8e6aec8f Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=2.88ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=2.69ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4800    39.99541/s
+    checks_succeeded...: 100.00% 4800 out of 4800
+    checks_failed......: 0.00%   0 out of 4800
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.23ms min=1.04ms med=2.22ms p(90)=2.48ms p(95)=2.56ms p(99)=2.83ms max=6.08ms
+      { expected_response:true }...: avg=2.23ms min=1.04ms med=2.22ms p(90)=2.48ms p(95)=2.56ms p(99)=2.83ms max=6.08ms
+      { name:create order }........: avg=2.38ms min=1.99ms med=2.36ms p(90)=2.54ms p(95)=2.6ms  p(99)=2.88ms max=6.08ms
+      { name:pay order }...........: avg=2.07ms min=1.8ms  med=2.04ms p(90)=2.19ms p(95)=2.28ms p(99)=2.69ms max=3.93ms
+    http_req_failed................: 0.00%  0 out of 4805
+    http_reqs......................: 4805   40.037072/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.8ms  min=4.14ms med=4.73ms p(90)=5.16ms p(95)=5.31ms p(99)=5.75ms max=9.93ms
+    iterations.....................: 2400   19.997705/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-1abc7708c213 Creating 
+ Container webhook-platform-reconcile-run-1abc7708c213 Created 
+ Container webhook-platform-k6-run-18092166205b Creating 
+ Container webhook-platform-k6-run-18092166205b Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.4ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=2.85ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4802    40.011453/s
+    checks_succeeded...: 100.00% 4802 out of 4802
+    checks_failed......: 0.00%   0 out of 4802
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.22ms min=985.75µs med=2.2ms  p(90)=2.46ms p(95)=2.55ms p(99)=3.04ms max=6.62ms 
+      { expected_response:true }...: avg=2.22ms min=985.75µs med=2.2ms  p(90)=2.46ms p(95)=2.55ms p(99)=3.04ms max=6.62ms 
+      { name:create order }........: avg=2.37ms min=1.94ms   med=2.34ms p(90)=2.53ms p(95)=2.63ms p(99)=3.4ms  max=6.62ms 
+      { name:pay order }...........: avg=2.07ms min=1.59ms   med=2.04ms p(90)=2.18ms p(95)=2.27ms p(99)=2.85ms max=5.15ms 
+    http_req_failed................: 0.00%  0 out of 4807
+    http_reqs......................: 4807   40.053115/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.78ms min=3.99ms   med=4.71ms p(90)=5.16ms p(95)=5.35ms p(99)=6.19ms max=11.02ms
+    iterations.....................: 2401   20.005727/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-0da61d139a36 Creating 
+ Container webhook-platform-reconcile-run-0da61d139a36 Created 
+ Container webhook-platform-k6-run-3802d4f0a0db Creating 
+ Container webhook-platform-k6-run-3802d4f0a0db Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.47ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.07ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4802    40.011099/s
+    checks_succeeded...: 100.00% 4802 out of 4802
+    checks_failed......: 0.00%   0 out of 4802
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.28ms min=1.51ms med=2.25ms p(90)=2.55ms p(95)=2.71ms p(99)=3.32ms max=8.92ms 
+      { expected_response:true }...: avg=2.28ms min=1.51ms med=2.25ms p(90)=2.55ms p(95)=2.71ms p(99)=3.32ms max=8.92ms 
+      { name:create order }........: avg=2.44ms min=1.92ms med=2.4ms  p(90)=2.6ms  p(95)=2.79ms p(99)=3.47ms max=8.92ms 
+      { name:pay order }...........: avg=2.11ms min=1.76ms med=2.07ms p(90)=2.24ms p(95)=2.48ms p(99)=3.07ms max=4.04ms 
+    http_req_failed................: 0.00%  0 out of 4807
+    http_reqs......................: 4807   40.052759/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.9ms  min=4.18ms med=4.8ms  p(90)=5.33ms p(95)=5.66ms p(99)=6.41ms max=12.77ms
+    iterations.....................: 2401   20.005549/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-2fcdffdf1603 Creating 
+ Container webhook-platform-reconcile-run-2fcdffdf1603 Created 
+ Container webhook-platform-k6-run-6b10e687a538 Creating 
+ Container webhook-platform-k6-run-6b10e687a538 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.44ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.08ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4802    40.011098/s
+    checks_succeeded...: 100.00% 4802 out of 4802
+    checks_failed......: 0.00%   0 out of 4802
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.3ms  min=1.44ms med=2.29ms p(90)=2.59ms p(95)=2.76ms p(99)=3.31ms max=9.08ms 
+      { expected_response:true }...: avg=2.3ms  min=1.44ms med=2.29ms p(90)=2.59ms p(95)=2.76ms p(99)=3.31ms max=9.08ms 
+      { name:create order }........: avg=2.48ms min=1.96ms med=2.43ms p(90)=2.64ms p(95)=2.87ms p(99)=3.44ms max=6.56ms 
+      { name:pay order }...........: avg=2.11ms min=1.68ms med=2.06ms p(90)=2.26ms p(95)=2.55ms p(99)=3.08ms max=9.08ms 
+    http_req_failed................: 0.00%  0 out of 4807
+    http_reqs......................: 4807   40.052758/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.94ms min=4.26ms med=4.83ms p(90)=5.38ms p(95)=5.77ms p(99)=6.5ms  max=23.74ms
+    iterations.....................: 2401   20.005549/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-4d8fc09767f2 Creating 
+ Container webhook-platform-reconcile-run-4d8fc09767f2 Created 
+ Container webhook-platform-k6-run-ae3e21fddab9 Creating 
+ Container webhook-platform-k6-run-ae3e21fddab9 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.41ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.07ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4802    40.01142/s
+    checks_succeeded...: 100.00% 4802 out of 4802
+    checks_failed......: 0.00%   0 out of 4802
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.26ms min=993.19µs med=2.23ms p(90)=2.52ms p(95)=2.71ms p(99)=3.29ms max=24.17ms
+      { expected_response:true }...: avg=2.26ms min=993.19µs med=2.23ms p(90)=2.52ms p(95)=2.71ms p(99)=3.29ms max=24.17ms
+      { name:create order }........: avg=2.43ms min=1.92ms   med=2.38ms p(90)=2.58ms p(95)=2.8ms  p(99)=3.41ms max=24.17ms
+      { name:pay order }...........: avg=2.1ms  min=1.62ms   med=2.06ms p(90)=2.23ms p(95)=2.45ms p(99)=3.07ms max=4.94ms 
+    http_req_failed................: 0.00%  0 out of 4807
+    http_reqs......................: 4807   40.053081/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.87ms min=4.07ms   med=4.76ms p(90)=5.31ms p(95)=5.62ms p(99)=6.35ms max=27.69ms
+    iterations.....................: 2401   20.00571/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-4a3a3e195a69 Creating 
+ Container webhook-platform-reconcile-run-4a3a3e195a69 Created 
+ Container webhook-platform-k6-run-9d39fb25d148 Creating 
+ Container webhook-platform-k6-run-9d39fb25d148 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.34ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.01ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4800    39.996713/s
+    checks_succeeded...: 100.00% 4800 out of 4800
+    checks_failed......: 0.00%   0 out of 4800
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.25ms min=983.89µs med=2.23ms p(90)=2.53ms p(95)=2.71ms p(99)=3.21ms max=12.25ms
+      { expected_response:true }...: avg=2.25ms min=983.89µs med=2.23ms p(90)=2.53ms p(95)=2.71ms p(99)=3.21ms max=12.25ms
+      { name:create order }........: avg=2.43ms min=1.89ms   med=2.39ms p(90)=2.6ms  p(95)=2.82ms p(99)=3.34ms max=12.25ms
+      { name:pay order }...........: avg=2.08ms min=1.54ms   med=2.04ms p(90)=2.21ms p(95)=2.5ms  p(99)=3.01ms max=3.89ms 
+    http_req_failed................: 0.00%  0 out of 4805
+    http_reqs......................: 4805   40.038376/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.85ms min=3.85ms   med=4.76ms p(90)=5.27ms p(95)=5.58ms p(99)=6.09ms max=15.1ms 
+    iterations.....................: 2400   19.998357/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-55f5ee8f3490 Creating 
+ Container webhook-platform-reconcile-run-55f5ee8f3490 Created 
+ Container webhook-platform-k6-run-ebc091311b33 Creating 
+ Container webhook-platform-k6-run-ebc091311b33 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.38ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.09ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4802    40.011793/s
+    checks_succeeded...: 100.00% 4802 out of 4802
+    checks_failed......: 0.00%   0 out of 4802
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.27ms min=894.55µs med=2.25ms p(90)=2.55ms p(95)=2.74ms p(99)=3.26ms max=6.14ms 
+      { expected_response:true }...: avg=2.27ms min=894.55µs med=2.25ms p(90)=2.55ms p(95)=2.74ms p(99)=3.26ms max=6.14ms 
+      { name:create order }........: avg=2.43ms min=1.93ms   med=2.38ms p(90)=2.6ms  p(95)=2.81ms p(99)=3.38ms max=6.14ms 
+      { name:pay order }...........: avg=2.12ms min=1.65ms   med=2.06ms p(90)=2.25ms p(95)=2.65ms p(99)=3.09ms max=4.89ms 
+    http_req_failed................: 0.00%  0 out of 4807
+    http_reqs......................: 4807   40.053455/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.88ms min=4.1ms    med=4.78ms p(90)=5.34ms p(95)=5.63ms p(99)=6.29ms max=10.56ms
+    iterations.....................: 2401   20.005897/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-1bb816f467f3 Creating 
+ Container webhook-platform-reconcile-run-1bb816f467f3 Created 
+ Container webhook-platform-k6-run-1c9c777171d9 Creating 
+ Container webhook-platform-k6-run-1c9c777171d9 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=3.32ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=3.1ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4800    39.996782/s
+    checks_succeeded...: 100.00% 4800 out of 4800
+    checks_failed......: 0.00%   0 out of 4800
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.27ms min=861.23µs med=2.24ms p(90)=2.54ms p(95)=2.76ms p(99)=3.24ms max=13.68ms
+      { expected_response:true }...: avg=2.27ms min=861.23µs med=2.24ms p(90)=2.54ms p(95)=2.76ms p(99)=3.24ms max=13.68ms
+      { name:create order }........: avg=2.43ms min=1.99ms   med=2.37ms p(90)=2.61ms p(95)=2.89ms p(99)=3.32ms max=13.68ms
+      { name:pay order }...........: avg=2.12ms min=1.7ms    med=2.07ms p(90)=2.24ms p(95)=2.57ms p(99)=3.1ms  max=3.74ms 
+    http_req_failed................: 0.00%  0 out of 4805
+    http_reqs......................: 4805   40.038446/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.89ms min=4.07ms   med=4.79ms p(90)=5.34ms p(95)=5.65ms p(99)=6.41ms max=16.31ms
+    iterations.....................: 2400   19.998391/s
+    vus............................: 0      min=0         max=0  
+    vus_max........................: 500    min=500       max=500
+
+    NETWORK
+    data_received..................: 3.7 MB 31 kB/s
+    data_sent......................: 1.3 MB 11 kB/s
+
+
+
+ Container webhook-platform-reconcile-run-caaed2d00154 Creating 
+ Container webhook-platform-reconcile-run-caaed2d00154 Created 

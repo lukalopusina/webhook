@@ -1,0 +1,87 @@
+\chapter{Conclusion}
+\label{ch:zakljucak}
+
+The thesis designed and implemented a webhook delivery system in Go and measured
+it as a whole. An order change and its event are stored in one transaction, a
+relay publishes the event to NATS JetStream, a dispatcher turns it into durable
+delivery jobs, and any number of workers complete the jobs with retries, leases,
+and tenant isolation. All state that must survive a crash is in PostgreSQL or in
+the broker.
+
+\section{Answers to the Questions}
+\label{sec:odgovori}
+
+\textbf{Q1 (capacity).} With PostgreSQL on four processors, the whole pipeline
+sustained about 1,400 deliveries per second for ten minutes, with half of the
+deliveries completed within about 200~ms and 95\,\% within 260~ms. With eight
+processors it sustained about 2,600 per second at nearly the same latency
+(Section~\ref{sec:odrzana-brzina}).
+
+\textbf{Q2 (bottleneck).} One or two workers are the limit themselves. From four
+workers on the limit is the database server, most likely its processors: doubling
+them raised the sustained rate 1.86 times, while more workers, a larger
+dispatcher, and tuned settings did not raise it
+(Sections~\ref{sec:usko-grlo} and~\ref{sec:podesavanje-baze}). Measured alone,
+the workers scale almost linearly up to eight instances
+(Section~\ref{sec:skaliranje-rezultati}).
+
+\textbf{Q3 (correctness and fairness).} No event and no delivery was lost in any
+of the injected failures. Crashes of workers caused duplicate receipts, at most
+21 in about 7,200 deliveries, which the receiver recognises by the
+\texttt{webhook-id} (Section~\ref{sec:otkazi}). Without isolation, one merchant
+whose endpoint hangs left only 6\,\% of the other merchants' deliveries
+completed by the end of the test. With either isolation mode all of them were completed
+(Section~\ref{sec:izolacija-rezultati}).
+
+\section{Requirements Revisited}
+\label{sec:zahtevi-ispunjenost}
+
+The system implements all functional requirements in
+Table~\ref{tab:funkcionalni}. The non-functional ones in
+Table~\ref{tab:nefunkcionalni} are met as follows:
+
+\begin{itemize}
+  \item \textbf{NFR1} (throughput) is met up to the limit of the database.
+    Workers add capacity until the database is exhausted, and after that a larger
+    database does.
+  \item \textbf{NFR2} (latency) is met below the limit. The API does not wait for
+    the endpoints: with the default settings 95\,\% of its requests took at most
+    about 20~ms, even in the steps in which the backlog grew.
+  \item \textbf{NFR3} (reliability) is met in all tested failures.
+  \item \textbf{NFR4} (recovery) is met in part. With the recovery limit the
+    backlog of a 60-second outage was delivered 44~s after recovery, but the
+    endpoints still received a peak of 3.3 times the usual rate.
+  \item \textbf{NFR5} (isolation) is met by both modes in the tested cases, with
+    different latency and use of capacity.
+  \item \textbf{NFR6} (observability) and \textbf{NFR7} (security) are met by the
+    mechanisms of Sections~\ref{sec:obzervabilnost} and~\ref{sec:bezbednost}. They were used throughout the
+    work but not measured.
+\end{itemize}
+
+\section{Future Work}
+\label{sec:dalji-razvoj}
+
+The system has not carried real traffic, and production use would need further
+work. The most important steps are:
+
+\begin{itemize}
+  \item \textbf{High availability.} PostgreSQL with a synchronous replica and
+    automatic failover, and NATS JetStream with three nodes, followed by a new
+    measurement of throughput and of the failures of these servers.
+  \item \textbf{Less database work per delivery.} Recording several results in one
+    transaction, and partitioning the job table by time so that old rows are
+    removed without deletes.
+  \item \textbf{Splitting by merchant.} Several databases with a part of the
+    merchants each, once one server is no longer enough.
+  \item \textbf{Longer and more varied tests.} Runs of several hours, a mix of
+    slow and failing endpoints at high rates, and crashes at the highest
+    sustained rate.
+  \item \textbf{Automatic scaling.} The number of workers could follow the age of
+    the oldest due job instead of being fixed.
+\end{itemize}
+
+The main lesson is that high throughput and reliability do not exclude each
+other. A single PostgreSQL server, used with short transactions and
+\texttt{SKIP LOCKED}, was enough for a durable queue that completes thousands of
+deliveries per second, and measuring the whole pipeline was the only way to
+learn where its limit is.

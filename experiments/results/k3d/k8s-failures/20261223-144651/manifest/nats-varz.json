@@ -1,0 +1,100 @@
+{
+  "server_id": "NAFGIVFD2QUCKOOZI4HPSES2ZPNEWSDKQUS24PQWR6DEOLYYEMRUCU22",
+  "server_name": "nats-1",
+  "version": "2.12.15",
+  "proto": 1,
+  "git_commit": "8460a42",
+  "go": "go1.25.12",
+  "host": "0.0.0.0",
+  "port": 4222,
+  "max_connections": 65536,
+  "ping_interval": 120000000000,
+  "ping_max": 2,
+  "http_host": "0.0.0.0",
+  "http_port": 8222,
+  "http_base_path": "",
+  "https_port": 0,
+  "auth_timeout": 2,
+  "max_control_line": 4096,
+  "max_payload": 1048576,
+  "max_pending": 67108864,
+  "cluster": {},
+  "gateway": {},
+  "leaf": {},
+  "mqtt": {},
+  "websocket": {},
+  "jetstream": {
+    "config": {
+      "max_memory": 12559171584,
+      "max_storage": 3789889536,
+      "store_dir": "/data/jetstream",
+      "sync_interval": 120000000000,
+      "strict": true
+    },
+    "stats": {
+      "memory": 0,
+      "storage": 389544,
+      "reserved_memory": 0,
+      "reserved_storage": 0,
+      "accounts": 1,
+      "ha_assets": 0,
+      "api": {
+        "level": 3,
+        "total": 53,
+        "errors": 1
+      }
+    },
+    "limits": {}
+  },
+  "tls_timeout": 2,
+  "write_deadline": 10000000000,
+  "start": "2026-12-23T13:42:01.584837008Z",
+  "now": "2026-12-23T13:46:51.783444211Z",
+  "uptime": "4m50s",
+  "mem": 22708224,
+  "cores": 12,
+  "gomaxprocs": 12,
+  "cpu": 1,
+  "connections": 2,
+  "total_connections": 153,
+  "routes": 0,
+  "remotes": 0,
+  "leafnodes": 0,
+  "in_msgs": 1697,
+  "in_bytes": 330977,
+  "in_client_msgs": 1697,
+  "in_client_bytes": 330977,
+  "out_msgs": 1656,
+  "out_bytes": 386370,
+  "out_client_msgs": 1656,
+  "out_client_bytes": 386370,
+  "slow_consumers": 0,
+  "stale_connections": 0,
+  "stalled_clients": 0,
+  "subscriptions": 71,
+  "http_req_stats": {
+    "/jsz": 18,
+    "/varz": 2
+  },
+  "config_load_time": "2026-12-23T13:42:01.584837008Z",
+  "config_digest": "",
+  "system_account": "$SYS",
+  "slow_consumer_stats": {
+    "clients": 0,
+    "routes": 0,
+    "gateways": 0,
+    "leafs": 0
+  },
+  "stale_connection_stats": {
+    "clients": 0,
+    "routes": 0,
+    "gateways": 0,
+    "leafs": 0
+  },
+  "disk_io_wait_stats": {
+    "waiters": 0,
+    "waits": 0,
+    "wait_time": 0,
+    "max_wait_time": 0
+  }
+}

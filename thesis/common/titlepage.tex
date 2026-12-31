@@ -1,0 +1,60 @@
+% Cover page following the faculty template (common/Diplomski_TEMPLATE.docx):
+% a header table with the logo, the faculty address and the registry fields,
+% and a framed box with the study programme, title and candidate details.
+\newcommand{\thesisheadcell}[3][c]{\parbox[c][2.9cm][#1]{#2}{#3}}
+\begin{titlepage}
+\setstretch{1.0}
+\noindent
+\ifsr{%
+  \begin{tabularx}{\linewidth}{|@{}c@{}|>{\centering\arraybackslash}X|@{\hspace{4pt}}l@{}|}
+    \hline
+    \thesisheadcell{2.8cm}{\centering\includegraphics[width=2.3cm]{raf-logo}} &
+    \thesisheadcell{\linewidth}{\centering
+      {\small UNIVERZITET „UNION“\par}\vspace{3pt}
+      {\large RAČUNARSKI FAKULTET\par}\vspace{3pt}
+      {\small Knez Mihailova 6/VI\par 11000 BEOGRAD\par}} &
+    \thesisheadcell[t]{3cm}{\small\vspace{6pt}
+      Broj: \rule{1.7cm}{0.4pt}\par\vspace{8pt}
+      Datum: \rule{1.5cm}{0.4pt}\par} \\
+    \hline
+  \end{tabularx}%
+}{%
+  \begin{tabularx}{\linewidth}{|@{}c@{}|>{\centering\arraybackslash}X|}
+    \hline
+    \thesisheadcell{2.8cm}{\centering\includegraphics[width=2.3cm]{raf-logo}} &
+    \thesisheadcell{\linewidth}{\centering
+      {\small UNION UNIVERSITY\par}\vspace{3pt}
+      {\large SCHOOL OF COMPUTING\par}\vspace{3pt}
+      {\small Knez Mihailova 6/VI\par 11000 Belgrade, Serbia\par}} \\
+    \hline
+  \end{tabularx}%
+}\par
+\vspace{0.4cm}
+\noindent\fbox{%
+  \begin{minipage}[t][17.5cm][t]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+    \centering
+    \begin{minipage}[t][17cm][t]{\dimexpr\linewidth-1.6cm\relax}
+      \centering
+      \vspace{0.8cm}
+      {\bfseries \ifsr{OSNOVNE AKADEMSKE STUDIJE}{UNDERGRADUATE ACADEMIC STUDIES}\par}
+      \vspace{0.4em}
+      {\bfseries \ifsr{Računarske nauke}{Computer Science}\par}
+      \vspace{2.2cm}
+      {\fontsize{20}{24}\selectfont\bfseries \ifsr{DIPLOMSKI RAD}{BACHELOR'S THESIS}\par}
+      \vspace{1.4cm}
+      {\large\bfseries \thesistitle\par}
+      \vspace{2.4cm}
+      {\raggedright
+        \textbf{\ifsr{Kandidat}{Candidate}: \thesisauthor}\par
+        \vspace{0.5em}
+        \ifsr{Broj indeksa}{Student ID}: \thesisindex\par
+        \vspace{1.2em}
+        \ifsr{Mentor}{Supervisor}: \thesismentor\par}
+      \vfill
+      {\bfseries \ifsr{Beograd, \thesisyear.}{Belgrade, \thesisyear}\par}
+      \vspace{0.8cm}
+    \end{minipage}
+  \end{minipage}}
+\end{titlepage}
+% The cover counts as page 1; the abstract starts on page 2.
+\setcounter{page}{2}

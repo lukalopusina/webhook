@@ -1,0 +1,94 @@
+\section{Fairness Between Merchants}
+\label{sec:izolacija-rezultati}
+
+The last test puts one problematic merchant beside three healthy ones. The
+capacity is small on purpose, one worker with four slots, so that one merchant
+alone can occupy it. The healthy merchants together receive 12 deliveries per
+second. The fourth merchant is, in turn, \emph{slow} (its endpoint answers after
+1--3~s), \emph{high-volume} (100 deliveries per second to a healthy endpoint),
+or \emph{hanging} (its endpoint never answers, so each attempt lasts the full
+ten seconds). The load lasts one minute, and 30~s later the test counts which
+deliveries are complete. The total throughput is taken over all 90 seconds, so it is
+lower than the sending rate. Without a neighbour, all four merchants share the same 12
+deliveries per second. In the mode \texttt{concurrency} the limit is $K=2$.
+
+\begin{table}[ht]
+  \centering
+  \caption[Healthy merchants beside a problematic one]{Deliveries of the
+    healthy merchants beside a problematic one, and the total number of
+    deliveries completed per second over the 90 seconds of the test (median of
+    three runs). Latency covers completed deliveries only.}
+  \label{tab:izolacija}
+  \small
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    & & \multicolumn{3}{c}{Healthy merchants} & Total \\
+    \cmidrule(lr){3-5}
+    Neighbour & Mode & completed & p50 (s) & p95 (s) & per second \\
+    \midrule
+    none        & \texttt{none}        & 100\,\% & 0.15 & 0.21 & 7.9 \\
+    \addlinespace
+    slow        & \texttt{none}        & 29\,\%  & 35.9 & 68.9 & 4.2 \\
+                & \texttt{concurrency} & 100\,\% & 0.15 & 0.22 & 8.9 \\
+                & \texttt{fair}        & 100\,\% & 0.47 & 1.43 & 9.7 \\
+    \addlinespace
+    high-volume & \texttt{none}        & 100\,\% & 3.43 & 6.37 & 73.8 \\
+                & \texttt{concurrency} & 100\,\% & 0.11 & 0.16 & 55.0 \\
+                & \texttt{fair}        & 100\,\% & 0.11 & 0.16 & 73.7 \\
+    \addlinespace
+    hanging     & \texttt{none}        & 6\,\%   & 38.9 & 86.9 & 0.5 \\
+                & \texttt{concurrency} & 100\,\% & 0.15 & 0.22 & 7.9 \\
+                & \texttt{fair}        & 100\,\% & 4.65 & 9.10 & 7.9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{isolation-cdf}
+  \caption{Share of all deliveries of the healthy merchants completed within a
+    given time, by isolation mode, for each kind of neighbour}
+  \label{fig:izolacija}
+\end{figure}
+
+Table~\ref{tab:izolacija} and Figure~\ref{fig:izolacija} show that without
+isolation one merchant can stop everyone. Beside a hanging endpoint only
+6\,\% of the healthy deliveries were completed by the end of the test, although the healthy
+merchants had done nothing unusual. Four slots, each blocked for ten seconds,
+complete at most 0.4 attempts per second.
+
+Both isolation modes completed every healthy delivery in every case, but they
+make different trade-offs:
+
+\begin{itemize}
+  \item \texttt{concurrency} gives the lowest latency. Two slots are always out
+    of the noisy merchant's reach, so the healthy ones do not notice it. The
+    price is idle capacity: beside the high-volume neighbour the total was 55.0
+    deliveries per second instead of 73.8, and 28\,\% of that merchant's own
+    deliveries were not completed by the end of the test.
+  \item \texttt{fair} wastes almost nothing, 73.7 against 73.8 deliveries per
+    second. It keeps no slot in reserve, however, so a new healthy job may have
+    to wait until some request in progress ends. Beside a hanging neighbour
+    that wait reached seconds.
+\end{itemize}
+
+\begin{unbroken}
+The test was repeated on Kubernetes with one, three, and six workers and with
+4 and 16 merchants, with the slow and the high-volume neighbour. Every healthy
+delivery was again completed in all 72 runs. More workers also remove the
+weakness of \texttt{fair} beside a slow neighbour: the healthy median fell from
+0.46~s with one worker to 0.14~s with six, because a free slot is then almost
+always available. The cost of the lock also became visible there. With 16
+merchants and six workers, 95\,\% of the claims in the mode
+\texttt{concurrency} took up to 50~ms beside the high-volume neighbour,
+compared with about 5~ms with four merchants and one worker. The increase
+was not regular, since the same merchants with three workers stayed at about
+5~ms, so how this cost develops on a larger installation remains open.
+\end{unbroken}
+
+For a platform with many merchants and many slots, \texttt{fair} is the better
+default, together with a short request timeout. The mode \texttt{concurrency}
+suits platforms where low latency for well-behaved merchants matters more than
+using every slot. The isolation modes were not measured at the rates of
+Section~\ref{sec:propusnost}, and since their claims run one at a time, their
+highest throughput can be lower than that of the mode \texttt{none}.

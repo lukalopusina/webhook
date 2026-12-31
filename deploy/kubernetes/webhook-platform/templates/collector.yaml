@@ -1,0 +1,144 @@
+{{- if .Values.collector.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: otel-collector
+data:
+  config.yaml: |
+    {{- .Files.Get "files/collector.yaml" | nindent 4 }}
+  host.yaml: |
+    {{- .Files.Get "files/host.yaml" | nindent 4 }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: otel-collector
+---
+# kubeletstats reads the kubelet's stats endpoint.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Release.Namespace }}-otel-collector
+rules:
+  - apiGroups: [""]
+    resources: [nodes/stats, nodes/proxy]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ .Release.Namespace }}-otel-collector
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ .Release.Namespace }}-otel-collector
+subjects:
+  - kind: ServiceAccount
+    name: otel-collector
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: otel-collector
+  labels:
+    {{- include "wp.labels" "otel-collector" | nindent 4 }}
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: otel-collector
+  template:
+    metadata:
+      labels:
+        {{- include "wp.labels" "otel-collector" | nindent 8 }}
+      annotations:
+        checksum/config: {{ .Files.Get "files/collector.yaml" | sha256sum }}
+    spec:
+      serviceAccountName: otel-collector
+      affinity:
+        {{- include "wp.nodeAffinity" (dict "root" . "nodes" (list)) | nindent 8 }}
+      containers:
+        - name: otel-collector
+          image: {{ .Values.collector.image }}
+          args:
+            - --config=/etc/otelcol/config.yaml
+            {{- if .Values.collector.hostMetrics }}
+            - --config=/etc/otelcol/host.yaml
+            {{- end }}
+          # Root to read the pod log files and the host's /proc.
+          securityContext:
+            runAsUser: 0
+          env:
+            - name: K8S_NODE_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: HOST_ROLE
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          ports:
+            - name: otlp-http
+              containerPort: 4318
+            - name: otlp-grpc
+              containerPort: 4317
+          resources:
+            requests:
+              cpu: {{ .Values.collector.resources.cpu }}
+              memory: {{ .Values.collector.resources.memory }}
+            limits:
+              cpu: {{ .Values.collector.resources.cpu }}
+              memory: {{ .Values.collector.resources.memory }}
+          volumeMounts:
+            - name: config
+              mountPath: /etc/otelcol
+            - name: pod-logs
+              mountPath: /var/log/pods
+              readOnly: true
+            - name: state
+              mountPath: /var/lib/otelcol
+            {{- if .Values.collector.hostMetrics }}
+            - name: hostfs
+              mountPath: /hostfs
+              readOnly: true
+              mountPropagation: HostToContainer
+            {{- end }}
+      volumes:
+        - name: config
+          configMap:
+            name: otel-collector
+        - name: pod-logs
+          hostPath:
+            path: /var/log/pods
+        # Read offsets of the log files survive collector restarts.
+        - name: state
+          hostPath:
+            path: /var/lib/otelcol
+            type: DirectoryOrCreate
+        {{- if .Values.collector.hostMetrics }}
+        - name: hostfs
+          hostPath:
+            path: /
+        {{- end }}
+---
+# Services send OTLP to the collector on their own node.
+apiVersion: v1
+kind: Service
+metadata:
+  name: otel-collector
+spec:
+  selector:
+    app.kubernetes.io/name: otel-collector
+  internalTrafficPolicy: Local
+  ports:
+    - name: otlp-http
+      port: 4318
+      targetPort: otlp-http
+    - name: otlp-grpc
+      port: 4317
+      targetPort: otlp-grpc
+{{- end }}

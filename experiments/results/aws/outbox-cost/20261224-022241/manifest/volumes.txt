@@ -1,0 +1,12 @@
+None	gp3	30	3000	125
+webhook-platform-bench-compose-db-data	gp3	100	6000	250
+webhook-platform-bench-compose-nats-data	gp3	50	3000	250
+None	gp3	30	3000	125
+None	gp3	30	3000	125
+None	gp3	100	3000	125
+None	gp3	30	3000	125
+None	gp3	30	3000	125
+None	gp3	30	3000	125
+None	gp3	30	3000	125
+None	gp3	30	3000	125
+None	gp3	30	3000	125

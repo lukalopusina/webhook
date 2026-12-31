@@ -1,0 +1,13 @@
+scenario,mode,group,deliveries,finished,unfinished,p50_s,p95_s,max_s,finished_per_s
+slow,none,healthy,722,207,515,49.856,71.081,73.907,2.2
+slow,none,noisy,602,171,431,50.235,71.670,74.039,1.9
+slow,concurrency,healthy,722,722,0,0.157,0.734,3.769,7.8
+slow,concurrency,noisy,602,85,517,55.619,80.021,82.820,0.9
+slow,fair,healthy,722,722,0,0.523,1.721,2.652,7.7
+slow,fair,noisy,602,166,436,51.501,72.802,75.201,1.8
+volume,none,healthy,722,722,0,8.598,13.822,15.136,7.8
+volume,none,noisy,6000,6000,0,8.607,13.807,15.205,65.1
+volume,concurrency,healthy,722,722,0,0.173,1.539,3.812,7.6
+volume,concurrency,noisy,6000,1672,4328,50.455,72.522,75.093,17.7
+volume,fair,healthy,722,722,0,0.118,0.275,1.099,7.9
+volume,fair,noisy,6002,6002,0,10.770,16.304,16.503,65.3

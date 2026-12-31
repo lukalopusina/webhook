@@ -1,0 +1,10 @@
+key,workers,concurrency,rep,placement
+A,8,16,1,platform:8
+A,8,16,2,platform:8
+A,8,16,3,platform:8
+A,16,16,1,platform:16
+A,16,16,2,platform:16
+A,16,16,3,platform:16
+A,24,16,1,platform:24
+A,24,16,2,platform:24
+A,24,16,3,platform:24

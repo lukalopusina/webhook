@@ -1,0 +1,16 @@
+%%{init: {"themeVariables": {"fontSize": "22px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 26, "padding": 10, "wrappingWidth": 310, "subGraphTitleMargin": {"top": 4, "bottom": 12}}}}%%
+flowchart LR
+    subgraph P["Event publication"]
+        direction TB
+        K["k6 / workload generator"] --> API["Go commerce API"]
+        API --> TX[("PostgreSQL:<br>business data + outbox")]
+        TX --> R["Outbox relay"]
+        R --> N["NATS JetStream"]
+    end
+    subgraph D["Webhook delivery"]
+        direction TB
+        DI["Event dispatcher"] --> J[("PostgreSQL: inbox +<br>subscriptions + delivery jobs")]
+        J --> W@{ shape: procs, label: "Delivery workers 1..N" }
+        W --> M["Merchant HTTP endpoints"]
+    end
+    P --> D

@@ -1,0 +1,18 @@
+%%{init: {"themeCSS": ".grid .tick line { stroke: #dddddd; } .grid .tick text { font-size: 16px; } .grid path { stroke-width: 0; }", "gantt": {"fontSize": 18, "sectionFontSize": 18, "barHeight": 28, "barGap": 6, "leftPadding": 120, "useWidth": 820}}}%%
+gantt
+    dateFormat x
+    axisFormat %-L ms
+    tickInterval 25millisecond
+    section API
+        POST /orders (transakcija) :a1, 0, 2
+    section prenosilac
+        čekanje na krug prenosioca :done, w1, 2, 30
+        publish EVENTS :a2, 30, 31
+    section dispečer
+        process EVENTS i upis posla :a3, 32, 73
+    section radnik
+        čekanje na preuzimanje :done, w2, 73, 157
+        deliver order.created :a4, 157, 209
+        POST webhook :a5, 158, 207
+    section simulator
+        POST /hooks :a6, 162, 206

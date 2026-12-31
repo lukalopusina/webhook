@@ -1,0 +1,5 @@
+# Pinned so that every run uses the same Kubernetes and containerd.
+k3s_version: v1.37.4+k3s1
+# Benchmark nodes carry bench/node=<n> (k8s-node-<n>); the chart schedules
+# platform pods only there and uses the value for placement.
+k3s_node_label: bench/node

@@ -1,0 +1,237 @@
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 08:57:36 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+ Container webhook-platform-k6-run-f11b58d1e38f Creating 
+ Container webhook-platform-k6-run-f11b58d1e38f Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:create order}
+    ✓ 'p(99)<60000' p(99)=6.69ms
+
+    http_req_duration{name:pay order}
+    ✓ 'p(99)<60000' p(99)=5.93ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 24002   399.914314/s
+    checks_succeeded...: 100.00% 24002 out of 24002
+    checks_failed......: 0.00%   0 out of 24002
+
+    ✓ status is 201
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=2.51ms min=1.16ms med=2.11ms p(90)=3.59ms p(95)=4.68ms p(99)=6.33ms  max=42.4ms 
+      { expected_response:true }...: avg=2.51ms min=1.16ms med=2.11ms p(90)=3.59ms p(95)=4.68ms p(99)=6.33ms  max=42.4ms 
+      { name:create order }........: avg=2.65ms min=1.6ms  med=2.19ms p(90)=3.91ms p(95)=4.96ms p(99)=6.69ms  max=42.4ms 
+      { name:pay order }...........: avg=2.37ms min=1.49ms med=2.03ms p(90)=3.28ms p(95)=4.35ms p(99)=5.93ms  max=21.01ms
+    http_req_failed................: 0.00%  0 out of 24007
+    http_reqs......................: 24007  399.997623/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.27ms min=3.43ms med=4.54ms p(90)=7.83ms p(95)=9.33ms p(99)=11.67ms max=47.75ms
+    iterations.....................: 12001  199.957157/s
+    vus............................: 1      min=1          max=2  
+    vus_max........................: 400    min=400        max=400
+
+    NETWORK
+    data_received..................: 19 MB  310 kB/s
+    data_sent......................: 6.4 MB 106 kB/s
+
+
+
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 08:58:44 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 3
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 08:58:51 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 4
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:03:46 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 5
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:04:03 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 6
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:09:12 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 7
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:09:29 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 8
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:14:37 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 9
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:14:55 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 10
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:17:32 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 11
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:17:51 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 12
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:20:28 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 13
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:20:48 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 14
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:23:26 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 15
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:23:45 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 16
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:25:07 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 17
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:25:27 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 18
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:26:47 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 19
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:27:07 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 20
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:28:29 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 21
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:28:48 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 22
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:29:32 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 23
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:29:51 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 24
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:30:35 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 25
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:30:55 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 26
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:31:06 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 27
+TEST SUITE: None
+Release "webhook-platform" has been upgraded. Happy Helming!
+NAME: webhook-platform
+LAST DEPLOYED: Fri Dec 25 09:31:16 2026
+NAMESPACE: webhook-platform
+STATUS: deployed
+REVISION: 28
+TEST SUITE: None

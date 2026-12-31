@@ -1,0 +1,60 @@
+\section{Izolacija trgovaca}
+\label{sec:izolacija}
+
+Svi trgovci dele radnike, a svaki radnik ima ograničen broj mesta, odnosno
+zahteva koje može da šalje istovremeno. Mesto je zauzeto dok krajnja tačka ne
+odgovori ili dok ne istekne vremensko ograničenje. Trgovac čija krajnja tačka
+odgovara sporo zato dugo drži mesta koja su potrebna i drugima. Podešavanje
+\texttt{ISOLATION\_MODE} određuje čije poslove radnik uzima kada ih je dospelo
+više nego što ima mesta.
+
+Tri režima objašnjena su na istom primeru: radnik ima četiri slobodna mesta i
+nijednu isporuku u toku, trgovac A ima 50 dospelih poslova, a trgovac B jedan,
+koji je dospeo poslednji.
+
+\begin{description}
+  \item[\texttt{none}] uzima najstarije dospele poslove, čiji god da su. U
+    primeru A dobija sva četiri mesta, a B čeka. To je najbrže preuzimanje i
+    koristi se u merenjima propusnosti, ali jedan trgovac može da zauzme sva
+    mesta.
+  \item[\texttt{concurrency}] dozvoljava svakom trgovcu najviše $K$ isporuka u
+    toku, na svim radnicima zajedno (\texttt{MERCHANT\_MAX\_IN\_FLIGHT},
+    podrazumevano 4). U primeru sa $K=2$, A dobija dva mesta, B jedno, a jedno
+    ostaje prazno iako A ima još poslova. To je cena ovog režima, ali zato spor
+    trgovac nikada ne može da zauzme više od $K$ mesta.
+  \item[\texttt{fair}] deli mesta po maks-min pravednosti (engl.~max-min
+    fairness) \cite{demers1989}: dodeljuje ih jedno po jedno, naizmenično,
+    trgovcima koji još imaju poslova. U primeru B dobija jedno mesto, koliko mu i
+    treba, a A preostala tri. U okviru jednog preuzimanja nijedno mesto ne ostaje
+    prazno dok iko ima posla, pa je to \term{workconserving}. Režim, međutim, ne
+    čuva mesta u rezervi: da je posao imao samo A, dobio bi sva četiri, a B bi po
+    dolasku čekao da se neko oslobodi.
+\end{description}
+
+U poslednja dva režima preuzimanje je jedna transakcija sa četiri koraka:
+
+\begin{enumerate}
+  \item Radnik uzima zaključavanje baze PostgreSQL koje se naziva
+    \term{advisorylock} i koje dozvoljava samo jedno preuzimanje u datom
+    trenutku. Bez njega bi, na primer, u režimu \texttt{concurrency} dva radnika
+    mogla istovremeno da vide da trgovac ima manje od $K$ isporuka u toku i da
+    zajedno preuzmu više nego što sme. Zaključavanje se drži nekoliko milisekundi
+    i nikada tokom HTTP zahteva.
+  \item Za svakog trgovca čita koliko poslova je dospelo i koliko ih je u toku na
+    svim radnicima.
+  \item Funkcija \texttt{Allocate} računa koliko poslova treba uzeti od svakog
+    trgovca. Ne pristupa bazi, pa može da se proveri jediničnim testovima
+    (engl.~unit tests), bez pokretanja ostatka sistema.
+  \item Poslovi se preuzimaju jednim upitom, sa istim zakupom i brojem pokušaja
+    kao u odeljku~\ref{sec:preuzimanje}.
+\end{enumerate}
+
+Radnik u ovim režimima ponovo preuzima poslove čim se jedno njegovo mesto
+oslobodi, umesto da čeka kraj intervala od 100~ms. Preuzimanje koje vrati malo
+poslova ovde ne znači da je red prazan: u režimu \texttt{concurrency} trgovac
+možda ima još poslova, ali već ima $K$ isporuka u toku. Čekanje bi zato bez
+razloga ostavljalo mesta neiskorišćena.
+
+Zaključavanje serijalizuje preuzimanje poslova. U
+odeljku~\ref{sec:izolacija-rezultati} izmeren je uticaj oba režima izolacije na
+latenciju i iskorišćenost kapaciteta.

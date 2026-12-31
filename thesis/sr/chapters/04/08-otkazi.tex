@@ -1,0 +1,120 @@
+\section{Ispravnost pri otkazima}
+\label{sec:otkazi}
+
+\subsection{Padovi komponenti}
+\label{sec:otkazi-komponenti}
+
+Svaki slučaj u tabeli~\ref{tab:otkazi} traje tri minuta pri 40 isporuka u sekundi,
+što je oko 7.200 isporuka, sa dva radnika i krajnjim tačkama uobičajenog odziva. Tačke pada
+postavljene su u najnepovoljnije trenutke, tačno između dva koraka koja ne mogu
+da se izvrše kao jedna nedeljiva celina, a proces koji tu padne odmah izlazi i ponovo se pokreće. U
+poslednja dva slučaja radnik se spolja prekida otprilike svakih 18~s ili se
+zamrzava na 25~s, duže od svog zakupa, koji je u ovom eksperimentu skraćen na
+10~s. Krajnje tačke tada odgovaraju za 500~ms, tako da radnik uvek ima zahteve u
+toku. Izolacija je isključena.
+
+\begin{table}[ht]
+  \centering
+  \caption[Otkazi komponenti]{Otkazi komponenti, oko 7.200 isporuka po
+    pokretanju (medijana tri pokretanja, sa rasponom u zagradama gde se
+    pokretanja razlikuju). Nijedno pokretanje nije izgubilo događaj ni isporuku
+    i nijedno nije imalo dupliran zapis isporuke ni dupliran poslovni efekat.}
+  \label{tab:otkazi}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+    \toprule
+    & & & Poruke koje je & Duplirani \\
+    Otkaz & Otkazi & Izgubljeno & uhvatio ulazni red & prijemi \\
+    \midrule
+    bez otkaza & 0 & 0 & 0 & 0 \\
+    pad API-ja posle potvrde & 18 [15--18] & 0 & 0 & 0 \\
+    pad prenosioca posle objavljivanja, pre označavanja & 15 [13--20] & 0 & 0 & 0 \\
+    posrednik nedostupan 30~s & 1 & 0 & 0 & 0 \\
+    pad dispečera pre potvrde poruke & 16 [9--20] & 0 & 25 [10--68] & 0 \\
+    pad radnika posle slanja, pre upisa & 18 [14--18] & 0 & 0 & 20 [16--21] \\
+    prekid radnika otprilike svakih 18~s & 10 & 0 & 0 & 4 [0--4] \\
+    radnik zamrznut 25~s & 1 & 0 & 0 & 10 [9--13] \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Ni u jednom od 24 pokretanja nije izgubljen nijedan događaj ni isporuka. Svaki
+mehanizam vidi se u redu za koji je napravljen:
+
+\begin{itemize}
+  \item Posle \textbf{pada API-ja} događaj je već u izlaznom redu, pa ga prenosilac
+    objavljuje iako API više ne radi.
+  \item Posle \textbf{pada prenosioca} isti događaji objavljuju se ponovo, a
+    posrednik ih odbacuje u svom prozoru deduplikacije, pa ulazni red nema šta da
+    uhvati.
+  \item Tokom \textbf{prekida rada posrednika} događaji čekaju u izlaznom redu. Svi
+    su isporučeni u roku od oko 3~s posle njegovog povratka.
+  \item Posle \textbf{pada dispečera} posrednik ponovo isporučuje poruke. Ulazni
+    red je prepoznao između 10 i 68 poruka po pokretanju i nijedna nije izazvala
+    drugu isporuku.
+  \item Posle \textbf{otkaza radnika} poslovi se vraćaju kada zakup istekne, a
+    završava ih drugi radnik. Kada se zamrznuti radnik probudio, provera vrednosti
+    \emph{fencing tokena} sprečila je sve zastarele upise (medijana 10, raspon 9--13).
+\end{itemize}
+
+Duplirani prijemi javljaju se samo tamo gde je radnik otkazao sa zahtevima u toku.
+Trgovac je prihvatio zahtev, ali radnik nije stigao da ga zabeleži, pa ga je drugi
+radnik ponovo poslao. U najgorem slučaju to je bila 21 od oko 7.200 isporuka. Nijedan
+mehanizam na strani pošiljaoca ne može to da spreči, a simulator je svaki od njih
+prepoznao po zaglavlju \texttt{webhook-id}.
+
+Suvišnih pokušaja nije bilo: nijedna isporuka nije poslata pošto je njen uspeh već
+zabeležen. U slučaju zamrznutog radnika 3--4 isporuke po pokretanju imaju još jedan pokušaj
+posle uspešnog, ali je on poslat pre nego što je taj uspeh upisan, pa spada u duplirane
+prijeme.
+
+Sistem je pokrenut i sa šest radnika na klasteru Kubernetes od tri čvora, gde je
+radnik uklonjen redovno i prisilno, svi radnici ponovo pokrenuti jedan za drugim,
+svi servisi premešteni sa jednog čvora (engl.~drain), a jedan čvor isključen. U svih 18 pokretanja ništa nije izgubljeno i
+ništa nije isporučeno dva puta. Za razliku od testova iz tabele~\ref{tab:otkazi}, u
+ovim scenarijima nijedan radnik nije prekinut tokom obrade zahteva.
+
+\subsection{Otkaz krajnjih tačaka}
+\label{sec:otkazi-odredista}
+
+U drugom testu platforma radi bez prekida, a otkazuju krajnje tačke trgovaca. Pri opterećenju od 20 isporuka
+u sekundi sve četiri krajnje tačke tokom 60 sekundi vraćaju 503. Radi jedan radnik
+sa podrazumevanim podešavanjima ponovnih pokušaja, jednom bez ograničenja pri
+oporavku iz odeljka~\ref{sec:ponavljanje}, a jednom sa ograničenjem od 10 zahteva
+u sekundi po krajnjoj tački. Rezultati su u tabeli~\ref{tab:otkaz-odredista}.
+
+\begin{table}[ht]
+  \centering
+  \caption[Otkaz svih krajnjih tačaka od 60 sekundi]{Otkaz svih krajnjih tačaka od
+    60 sekundi, eksponencijalno odlaganje sa punim nasumičnim odstupanjem
+    (medijana tri pokretanja)}
+  \label{tab:otkaz-odredista}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}
+    \toprule
+    & Bez ograničenja & Ograničenje 10/s \\
+    \midrule
+    Konačno neuspele isporuke & 4,5\,\% & 0 \\
+    Pokušaji po isporuci & 3,01 & 1,68 \\
+    Zahtevi u sekundi tokom otkaza & 121 & 40 \\
+    Vrh posle oporavka u odnosu na ponuđenu brzinu & 6,1$\times$ & 3,3$\times$ \\
+    Poslednja pogođena isporuka završena posle oporavka & 57,8~s & 44,4~s \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{unbroken}
+Bez ograničenja, ponovni pokušaji umnožili su opterećenje krajnjih tačaka koje su
+već otkazivale: 121 zahtev u sekundi umesto 20. Neposredno po oporavku krajnje tačke
+primile su šest puta više zahteva nego u redovnom radu. Uz to je 4,5\,\% isporuka potrošilo
+svojih osam pokušaja pre kraja otkaza, jer su njihova slučajna odlaganja ispala
+kratka. One nisu izgubljene, jer se vide kao neuspele i mogu da se ponove, ali bi
+trgovac morao nešto da preduzme.
+\end{unbroken}
+
+Ograničenje je poboljšalo sve pokazatelje iz tabele~\ref{tab:otkaz-odredista}. Odloženi poslovi ne troše
+pokušaje, pa u dva od tri pokretanja nijedna isporuka nije konačno propala, a u
+trećem je propalo 0,03\,\%. Vrh je gotovo prepolovljen. Cena je da i
+isporuke koje bi posle oporavka uspele iz prvog pokušaja čekaju svoj red. Za
+trgovce čiji su sistemi osetljivi na naglo opterećenje bolje je uključiti
+ograničenje. Test obuhvata jedan otkaz jednog trajanja, sa jednim radnikom.

@@ -1,0 +1,13 @@
+/webhook-platform-delivery-worker-1 image=webhook-platform/go:local image_id=sha256:27936fa645bddb95ce01be986f7241b5f2f66072a28311cccfad07c9bcd07f08 nano_cpus=1000000000 memory=268435456 restarts=0
+/webhook-platform-web-1 image=webhook-platform/web:local image_id=sha256:2ec4987f021f4589b6a589a8b0247bf34fae6a372196e04b0e390c4ab786039b nano_cpus=0 memory=0 restarts=0
+/webhook-platform-webhook-dispatcher-1 image=webhook-platform/go:local image_id=sha256:27936fa645bddb95ce01be986f7241b5f2f66072a28311cccfad07c9bcd07f08 nano_cpus=1000000000 memory=268435456 restarts=0
+/webhook-platform-outbox-relay-1 image=webhook-platform/go:local image_id=sha256:27936fa645bddb95ce01be986f7241b5f2f66072a28311cccfad07c9bcd07f08 nano_cpus=1000000000 memory=268435456 restarts=0
+/webhook-platform-commerce-api-1 image=webhook-platform/go:local image_id=sha256:27936fa645bddb95ce01be986f7241b5f2f66072a28311cccfad07c9bcd07f08 nano_cpus=1000000000 memory=268435456 restarts=0
+/webhook-platform-otel-collector-1 image=otel/opentelemetry-collector-contrib:0.167.0 image_id=sha256:e4bfaeffac22b64c96d74855b948addf8a37cc0c5b3187223d6cf87f3dbf3417 nano_cpus=0 memory=0 restarts=0
+/webhook-platform-grafana-1 image=grafana/grafana:13.3.3 image_id=sha256:98893a9886c4d14898695365e5843c3a4f1651f1d3ee9f1d457ad0eb837e0484 nano_cpus=0 memory=0 restarts=0
+/webhook-platform-postgres-1 image=postgres:17-alpine image_id=sha256:8ee7c900f4de054e8f0a3b42b8f5da38b8fba57c3ccd7c1a02be28cb0b06494f nano_cpus=2000000000 memory=1073741824 restarts=0
+/webhook-platform-victoriametrics-1 image=victoriametrics/victoria-metrics:v1.159.0 image_id=sha256:1d4cda8c9b5c2ee02c734f50e7df88ed9dfc25e78f0f121000d6f97fc795afd4 nano_cpus=0 memory=0 restarts=0
+/webhook-platform-merchant-simulator-1 image=webhook-platform/go:local image_id=sha256:27936fa645bddb95ce01be986f7241b5f2f66072a28311cccfad07c9bcd07f08 nano_cpus=2000000000 memory=268435456 restarts=0
+/webhook-platform-victorialogs-1 image=victoriametrics/victoria-logs:v1.56.0 image_id=sha256:7be47c91bdc083eb6a05d57a883619fb576c8065ce12c37832982941b1af05d6 nano_cpus=0 memory=0 restarts=0
+/webhook-platform-nats-1 image=nats:2.12-alpine image_id=sha256:3050faf8121e66a65fda010f7fa3d3d280a81c5c9e5e01fa2da4d2fa87ff7b6f nano_cpus=1000000000 memory=536870912 restarts=0
+/webhook-platform-victoriatraces-1 image=victoriametrics/victoria-traces:v0.13.0 image_id=sha256:2ac46b8c95172b0b54f45fc6b20fac19a6708b9a7e8da4d0a4abf1e0d91a8788 nano_cpus=0 memory=0 restarts=0

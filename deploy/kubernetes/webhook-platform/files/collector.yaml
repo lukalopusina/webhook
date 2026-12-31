@@ -1,0 +1,151 @@
+# OpenTelemetry Collector on each benchmark node (DaemonSet). The Kubernetes
+# counterpart of observability/otel-collector/config.yaml: the same OTLP
+# pipelines and exporters, with the kubelet instead of the Docker socket for
+# container CPU and memory and /var/log/pods instead of Docker's log files.
+# host.yaml (host metrics) is merged over it as on the compose hosts.
+
+extensions:
+  file_storage:
+    directory: /var/lib/otelcol/file_storage
+    create_directory: true
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+  # Per-container CPU time and memory of this node's pods.
+  kubelet_stats:
+    collection_interval: 5s
+    auth_type: serviceAccount
+    endpoint: https://${env:K8S_NODE_IP}:10250
+    insecure_skip_verify: true
+    metric_groups: [container]
+
+  # CRI log files: /var/log/pods/<namespace>_<pod>_<uid>/<container>/<n>.log
+  file_log/containers:
+    include: ["/var/log/pods/${env:POD_NAMESPACE}_*/*/*.log"]
+    include_file_path: true
+    start_at: beginning
+    poll_interval: 500ms
+    storage: file_storage
+    operators:
+      # Sets k8s.namespace.name, k8s.pod.name, k8s.container.name.
+      - type: container
+        id: cri
+      - type: copy
+        from: resource["k8s.container.name"]
+        to: resource["service.name"]
+      - type: copy
+        from: resource["k8s.pod.name"]
+        to: resource["service.instance.id"]
+      - type: remove
+        field: attributes["log.file.path"]
+      # Zap JSON from the Go services: fields become attributes, msg the body.
+      - type: json_parser
+        id: zap
+        if: 'body matches "^\\s*\\{"'
+        parse_from: body
+        parse_to: attributes
+        timestamp:
+          parse_from: attributes.time
+          layout_type: gotime
+          layout: "2006-01-02T15:04:05.999999999Z07:00"
+        severity:
+          parse_from: attributes.level
+      - type: move
+        if: 'attributes.msg != nil'
+        from: attributes.msg
+        to: body
+      - type: trace_parser
+        trace_id:
+          parse_from: attributes.trace_id
+        span_id:
+          parse_from: attributes.span_id
+      - type: remove
+        if: 'attributes.time != nil'
+        field: attributes.time
+      - type: remove
+        if: 'attributes.service != nil'
+        field: attributes.service
+      - type: remove
+        if: 'attributes.level != nil'
+        field: attributes.level
+      - type: remove
+        if: 'attributes.trace_id != nil'
+        field: attributes.trace_id
+      - type: remove
+        if: 'attributes.span_id != nil'
+        field: attributes.span_id
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 400
+    spike_limit_mib: 100
+
+  # The node name (k8s-node-1, ...) in place of the compose host role.
+  resource/host:
+    attributes:
+      - key: host.role
+        value: ${env:HOST_ROLE}
+        action: upsert
+
+  transform/logs:
+    log_statements:
+      - set(log.severity_text, "info") where log.severity_text == ""
+  filter/blank-logs:
+    logs:
+      log_record:
+        - IsString(log.body) and IsMatch(log.body, "^\\s*$")
+
+  # Only this release's containers, named by their container (= service) name,
+  # so per-service queries (service_name="delivery-worker") match Compose.
+  filter/containers:
+    metrics:
+      metric:
+        - resource.attributes["k8s.namespace.name"] != "${env:POD_NAMESPACE}"
+        - resource.attributes["k8s.container.name"] == nil
+  transform/containers:
+    metric_statements:
+      - set(resource.attributes["service.name"], resource.attributes["k8s.container.name"])
+      - set(resource.attributes["service.instance.id"], resource.attributes["k8s.pod.name"])
+
+exporters:
+  otlp_http/victoriatraces:
+    traces_endpoint: http://victoriatraces:10428/insert/opentelemetry/v1/traces
+    sending_queue: &queue
+      batch:
+        flush_timeout: 1s
+  otlp_http/victoriametrics:
+    metrics_endpoint: http://victoriametrics:8428/opentelemetry/v1/metrics
+    sending_queue: *queue
+  otlp_http/victorialogs:
+    logs_endpoint: http://victorialogs:9428/insert/opentelemetry/v1/logs
+    sending_queue: *queue
+
+service:
+  extensions: [file_storage]
+  telemetry:
+    logs:
+      level: info
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, resource/host]
+      exporters: [otlp_http/victoriatraces]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, resource/host]
+      exporters: [otlp_http/victoriametrics]
+    metrics/containers:
+      receivers: [kubelet_stats]
+      processors: [memory_limiter, filter/containers, transform/containers, resource/host]
+      exporters: [otlp_http/victoriametrics]
+    logs:
+      receivers: [file_log/containers]
+      processors: [memory_limiter, transform/logs, filter/blank-logs, resource/host]
+      exporters: [otlp_http/victorialogs]
