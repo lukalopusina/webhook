@@ -62,6 +62,8 @@ make live ISOLATION_MODE=fair        # stage 6 with tenant isolation
 make live-down
 ```
 
+![The live system in stage 6, fitted to the screen: orders flow from the load balancer through the API, outbox, NATS, dispatchers and workers to five merchants](web/live-system.png)
+
 `localhost:13000` shows the running stage: its services, their queues and the
 data between them, refreshed every second. The totals are at the top, together
 with the menu of scenarios under the page title, which also explains the stage.
